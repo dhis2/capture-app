@@ -49,7 +49,6 @@ export const useValidateOrgUnitScopedUniqueValues = ({
     const dispatch = useDispatch();
     const store = useStore();
     const dataEngine = useDataEngine();
-    // Generated values are reserved as unique, so they are not checked again
     const orgUnitScopedDataElements = useMemo(() => (formFoundation?.getElements() ?? [])
         .filter(dataElement =>
             dataElement.unique?.scope === dataElementUniqueScope.ORGANISATION_UNIT && !dataElement.unique.generatable),
