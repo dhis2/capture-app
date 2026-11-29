@@ -593,6 +593,8 @@ export class EnrollmentDataEntryComponent extends React.Component<PreEnrollmentD
                 onUpdateDataEntryField={this.handleUpdateDataEntryField}
                 onUpdateFormFieldAsync={this.handleStartAsyncUpdateField}
                 orgUnitIdFieldValue={orgUnitFieldValue?.id}
+                // Shared form fields read orgUnitId, e.g. to center coordinate maps (clean up in DHIS2-22219)
+                orgUnitId={orgUnitFieldValue?.id}
                 {...passOnProps}
             />
         );

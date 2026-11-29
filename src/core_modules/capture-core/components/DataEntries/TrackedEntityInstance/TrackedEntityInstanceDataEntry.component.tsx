@@ -198,6 +198,7 @@ export class PreTeiDataEntry extends React.Component<PreTeiDataEntryProps> {
                 onUpdateFormField={onUpdateField}
                 onUpdateFormFieldAsync={onStartAsyncUpdateField}
                 teiRegistrationMetadata={teiRegistrationMetadata}
+                orgUnitId={orgUnitFieldValue?.id}
                 {...passOnProps}
             />
         );
