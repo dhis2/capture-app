@@ -7,7 +7,10 @@ import { useLifecycle } from './hooks';
 import { useCoreOrgUnit } from '../../../metadataRetrieval/coreOrgUnit';
 import { dataEntryHasChanges } from '../../DataEntry/common/dataEntryHasChanges';
 import { getDataEntryKey } from '../../DataEntry/common/getDataEntryKey';
-import { useGenerateOrgUnitCodeValues } from '../common/TEIAndEnrollment/useGenerateOrgUnitCodeValues';
+import {
+    useGenerateOrgUnitCodeValues,
+    useValidateOrgUnitScopedUniqueValues,
+} from '../common/TEIAndEnrollment/uniqueValues';
 import {
     useBuildEnrollmentPayload,
 } from './hooks/useBuildEnrollmentPayload';
@@ -45,6 +48,15 @@ export const EnrollmentRegistrationEntry: ComponentType<OwnProps> = ({
         formFoundation,
         formId: dataEntryKey,
         orgUnitId: orgUnitFieldValue?.id,
+        ready,
+    });
+    useValidateOrgUnitScopedUniqueValues({
+        formFoundation,
+        formId: dataEntryKey,
+        orgUnitId: orgUnitFieldValue?.id,
+        programId: selectedScopeId,
+        trackedEntityTypeId: enrollmentMetadata?.trackedEntityType?.id,
+        teiId,
         ready,
     });
     const { buildTeiWithEnrollment } = useBuildEnrollmentPayload({

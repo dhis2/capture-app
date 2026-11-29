@@ -1,4 +1,4 @@
-export { getGeneratedUniqueValuesAsync, getUniqueValuesForAttributesWithoutValue } from './getGeneratedUniqueValuesAsync';
+export { getGeneratedUniqueValuesAsync, getUniqueValuesForAttributesWithoutValue } from './uniqueValues';
 export { geometryType, getPossibleTetFeatureTypeKey, buildGeometryProp } from './geometry';
 export {
     useMetadataForRegistrationForm,
