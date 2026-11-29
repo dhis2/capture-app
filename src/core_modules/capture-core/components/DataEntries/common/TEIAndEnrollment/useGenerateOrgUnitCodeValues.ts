@@ -37,19 +37,23 @@ export const useGenerateOrgUnitCodeValues = ({ formFoundation, formId, orgUnitId
     const orgUnitCode = orgUnit?.code;
 
     useEffect(() => {
-        if (!ready || !orgUnitCode) {
+        if (!ready) {
             return undefined;
         }
         const formValues = (store.getState() as any).formsValues[formId] || {};
-        const dataElements = orgUnitCodeDataElements.filter(dataElement =>
-            !formValues[dataElement.id] || formValues[dataElement.id] === generatedValuesRef.current[dataElement.id]);
+        const dataElements = orgUnitCodeDataElements.filter(({ id }) => (formValues[id] ?
+            formValues[id] === generatedValuesRef.current[id] :
+            !!orgUnitCode));
         if (dataElements.length === 0) {
             return undefined;
         }
 
         const request = { active: true };
         const querySingleResource = makeQuerySingleResource(dataEngine.query.bind(dataEngine));
-        getGeneratedOrgUnitCodeValuesAsync(dataElements, orgUnitCode, querySingleResource)
+        const valuesPromise = orgUnitCode ?
+            getGeneratedOrgUnitCodeValuesAsync(dataElements, orgUnitCode, querySingleResource) :
+            Promise.resolve(dataElements.map(dataElement => ({ dataElement, value: null })));
+        valuesPromise
             .then(values => Promise.all(values
                 .filter(({ dataElement, value }) => value || generatedValuesRef.current[dataElement.id])
                 .map(async ({ dataElement, value }) => ({
