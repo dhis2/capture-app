@@ -121,7 +121,7 @@ export const openEventForEditInDataEntry = ({
         {
             id: 'orgUnit',
             type: 'ORGANISATION_UNIT',
-            validatorContainers: getOrgUnitValidatorContainers(orgUnitLabel),
+            validatorContainers: getOrgUnitValidatorContainers(orgUnitLabel, eventContainer.event.programId),
         },
         {
             clientId: 'geometry',

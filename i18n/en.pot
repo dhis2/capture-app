@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-10-05T10:05:05.847Z\n"
-"PO-Revision-Date: 2026-10-05T10:05:05.847Z\n"
+"POT-Creation-Date: 2026-11-29T20:31:04.879Z\n"
+"PO-Revision-Date: 2026-11-29T20:31:04.879Z\n"
 
 msgid "The application could not be loaded."
 msgstr "The application could not be loaded."
@@ -243,6 +243,9 @@ msgstr "Please add or cancel the {{noteLabel}} before saving the {{eventLabel}}"
 
 msgid "Please provide a valid {{orgUnitLabel}}"
 msgstr "Please provide a valid {{orgUnitLabel}}"
+
+msgid "The selected {{orgUnitLabel}} can't collect data for {{programName}}"
+msgstr "The selected {{orgUnitLabel}} can't collect data for {{programName}}"
 
 msgid "Save and add another"
 msgstr "Save and add another"

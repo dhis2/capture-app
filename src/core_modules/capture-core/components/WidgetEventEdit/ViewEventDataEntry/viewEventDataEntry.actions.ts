@@ -76,7 +76,7 @@ export const loadViewEventDataEntry =
             {
                 id: 'orgUnit',
                 type: 'ORGANISATION_UNIT',
-                validatorContainers: getOrgUnitValidatorContainers(orgUnitLabel),
+                validatorContainers: getOrgUnitValidatorContainers(orgUnitLabel, program.id),
             },
             {
                 clientId: 'geometry',
