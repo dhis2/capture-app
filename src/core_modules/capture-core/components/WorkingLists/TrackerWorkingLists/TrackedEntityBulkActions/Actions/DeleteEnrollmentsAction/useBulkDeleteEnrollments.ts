@@ -134,7 +134,7 @@ export const useBulkDeleteEnrollments = ({
 
     const mutationFn = useCallback(
         () => dataEngine.mutate({
-            resource: 'tracker?async=false&importStrategy=DELETE',
+            resource: 'tracker?async=false&importStrategy=DELETE&atomicMode=OBJECT',
             type: 'create',
             data: {
                 enrollments: (enrollments ?? [])
