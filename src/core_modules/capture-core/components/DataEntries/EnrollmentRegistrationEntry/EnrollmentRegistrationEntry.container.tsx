@@ -7,8 +7,10 @@ import { useLifecycle } from './hooks';
 import { useCoreOrgUnit } from '../../../metadataRetrieval/coreOrgUnit';
 import { dataEntryHasChanges } from '../../DataEntry/common/dataEntryHasChanges';
 import { getDataEntryKey } from '../../DataEntry/common/getDataEntryKey';
-import { useGenerateOrgUnitCodeValues } from '../common/TEIAndEnrollment/useGenerateOrgUnitCodeValues';
-import { useValidateOrgUnitScopedUniqueValues } from '../common/TEIAndEnrollment/useValidateOrgUnitScopedUniqueValues';
+import {
+    useGenerateOrgUnitCodeValues,
+    useValidateOrgUnitScopedUniqueValues,
+} from '../common/TEIAndEnrollment/uniqueValues';
 import {
     useBuildEnrollmentPayload,
 } from './hooks/useBuildEnrollmentPayload';

@@ -10,8 +10,10 @@ import { TeiRegistrationEntryComponent } from './TeiRegistrationEntry.component'
 import { useFormValuesFromSearchTerms } from './hooks/useFormValuesFromSearchTerms';
 import { dataEntryHasChanges } from '../../DataEntry/common/dataEntryHasChanges';
 import { useMetadataForRegistrationForm } from '../common/TEIAndEnrollment/useMetadataForRegistrationForm';
-import { useGenerateOrgUnitCodeValues } from '../common/TEIAndEnrollment/useGenerateOrgUnitCodeValues';
-import { useValidateOrgUnitScopedUniqueValues } from '../common/TEIAndEnrollment/useValidateOrgUnitScopedUniqueValues';
+import {
+    useGenerateOrgUnitCodeValues,
+    useValidateOrgUnitScopedUniqueValues,
+} from '../common/TEIAndEnrollment/uniqueValues';
 import { useBuildTeiPayload } from './hooks/useBuildTeiPayload';
 import type { InputAttribute } from '../EnrollmentRegistrationEntry/hooks/useFormValues';
 

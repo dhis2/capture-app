@@ -4,11 +4,11 @@ import { useDataEngine } from '@dhis2/app-runtime';
 import { v4 as uuid } from 'uuid';
 import log from 'loglevel';
 import { errorCreator } from 'capture-core-utils';
-import { useCoreOrgUnit } from '../../../../metadataRetrieval/coreOrgUnit';
-import { makeQuerySingleResource } from '../../../../utils/api';
-import { getValidators, validateValue } from '../../../../utils/validation';
-import { updateFieldFromAsync } from '../../../D2Form/asyncHandlerHOC/actions';
-import type { DataElement, RenderFoundation } from '../../../../metaData';
+import { useCoreOrgUnit } from '../../../../../metadataRetrieval/coreOrgUnit';
+import { makeQuerySingleResource } from '../../../../../utils/api';
+import { getValidators, validateValue } from '../../../../../utils/validation';
+import { updateFieldFromAsync } from '../../../../D2Form/asyncHandlerHOC/actions';
+import type { DataElement, RenderFoundation } from '../../../../../metaData';
 import { getGeneratedOrgUnitCodeValuesAsync } from './getGeneratedUniqueValuesAsync';
 
 type Props = {

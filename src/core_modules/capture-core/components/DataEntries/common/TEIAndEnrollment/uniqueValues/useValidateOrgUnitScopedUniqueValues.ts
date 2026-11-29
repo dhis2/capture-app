@@ -4,12 +4,12 @@ import { useDataEngine } from '@dhis2/app-runtime';
 import i18n from '@dhis2/d2-i18n';
 import log from 'loglevel';
 import { errorCreator } from 'capture-core-utils';
-import { makeQuerySingleResource } from '../../../../utils/api';
-import { getValidators, validateValue } from '../../../../utils/validation';
-import type { ValidatorContainer } from '../../../../utils/validation';
-import { fieldsValidated } from '../../../D2Form/asyncHandlerHOC/actions';
-import { dataElementUniqueScope } from '../../../../metaData';
-import type { RenderFoundation } from '../../../../metaData';
+import { makeQuerySingleResource } from '../../../../../utils/api';
+import { getValidators, validateValue } from '../../../../../utils/validation';
+import type { ValidatorContainer } from '../../../../../utils/validation';
+import { fieldsValidated } from '../../../../D2Form/asyncHandlerHOC/actions';
+import { dataElementUniqueScope } from '../../../../../metaData';
+import type { RenderFoundation } from '../../../../../metaData';
 
 type Props = {
     formFoundation?: RenderFoundation | null;
