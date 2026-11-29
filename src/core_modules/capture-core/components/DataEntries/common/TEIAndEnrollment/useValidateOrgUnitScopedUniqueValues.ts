@@ -1,8 +1,12 @@
 import { useEffect, useMemo } from 'react';
 import { useDispatch, useStore } from 'react-redux';
 import { useDataEngine } from '@dhis2/app-runtime';
+import i18n from '@dhis2/d2-i18n';
+import log from 'loglevel';
+import { errorCreator } from 'capture-core-utils';
 import { makeQuerySingleResource } from '../../../../utils/api';
 import { getValidators, validateValue } from '../../../../utils/validation';
+import type { ValidatorContainer } from '../../../../utils/validation';
 import { fieldsValidated } from '../../../D2Form/asyncHandlerHOC/actions';
 import { dataElementUniqueScope } from '../../../../metaData';
 import type { RenderFoundation } from '../../../../metaData';
@@ -17,7 +21,22 @@ type Props = {
     ready: boolean;
 };
 
-// Checks the values that are unique per org unit again for the org unit selected in the form
+const getUiState = async (validators: Array<ValidatorContainer>, value: any, validationContext: any) => {
+    try {
+        const validation = await validateValue({ validators, value, validationContext });
+        return { errorMessage: null, errorType: null, errorData: null, ...validation, touched: true };
+    } catch (error) {
+        log.error(errorCreator('Could not validate org unit scoped unique value')({ error }));
+        return {
+            valid: false,
+            errorMessage: [i18n.t('error encountered during field validation')],
+            errorType: i18n.t('error'),
+            errorData: null,
+            touched: true,
+        };
+    }
+};
+
 export const useValidateOrgUnitScopedUniqueValues = ({
     formFoundation,
     formId,
@@ -53,22 +72,22 @@ export const useValidateOrgUnitScopedUniqueValues = ({
         Promise.all(dataElements.map(async (dataElement) => {
             const value = formValues[dataElement.id];
             const validators = getValidators(dataElement, querySingleResource);
-            const validation = await validateValue({ validators, value, validationContext });
-            return { id: dataElement.id, value, uiState: { ...validation, touched: true } };
+            return { id: dataElement.id, value, uiState: await getUiState(validators, value, validationContext) };
         }))
             .then((results) => {
                 if (!request.active) {
                     return;
                 }
-                // A value changed meanwhile is validated by the form itself
                 const currentFormValues = getFormValues();
                 const fieldsUI = results
                     .filter(({ id, value }) => currentFormValues[id] === value)
                     .reduce((acc, { id, uiState }) => ({ ...acc, [id]: uiState }), {});
                 dispatch(fieldsValidated(fieldsUI, formId, formId, []));
+            })
+            .catch((error) => {
+                log.error(errorCreator('Could not validate org unit scoped unique values')({ error }));
             });
 
-        // A newer org unit replaces this result
         return () => {
             request.active = false;
         };

@@ -11,9 +11,7 @@ import { useFormValuesFromSearchTerms } from './hooks/useFormValuesFromSearchTer
 import { dataEntryHasChanges } from '../../DataEntry/common/dataEntryHasChanges';
 import { useMetadataForRegistrationForm } from '../common/TEIAndEnrollment/useMetadataForRegistrationForm';
 import { useGenerateOrgUnitCodeValues } from '../common/TEIAndEnrollment/useGenerateOrgUnitCodeValues';
-import {
-    useValidateOrgUnitScopedUniqueValues,
-} from '../common/TEIAndEnrollment/useValidateOrgUnitScopedUniqueValues';
+import { useValidateOrgUnitScopedUniqueValues } from '../common/TEIAndEnrollment/useValidateOrgUnitScopedUniqueValues';
 import { useBuildTeiPayload } from './hooks/useBuildTeiPayload';
 import type { InputAttribute } from '../EnrollmentRegistrationEntry/hooks/useFormValues';
 

@@ -8,9 +8,7 @@ import { useCoreOrgUnit } from '../../../metadataRetrieval/coreOrgUnit';
 import { dataEntryHasChanges } from '../../DataEntry/common/dataEntryHasChanges';
 import { getDataEntryKey } from '../../DataEntry/common/getDataEntryKey';
 import { useGenerateOrgUnitCodeValues } from '../common/TEIAndEnrollment/useGenerateOrgUnitCodeValues';
-import {
-    useValidateOrgUnitScopedUniqueValues,
-} from '../common/TEIAndEnrollment/useValidateOrgUnitScopedUniqueValues';
+import { useValidateOrgUnitScopedUniqueValues } from '../common/TEIAndEnrollment/useValidateOrgUnitScopedUniqueValues';
 import {
     useBuildEnrollmentPayload,
 } from './hooks/useBuildEnrollmentPayload';
