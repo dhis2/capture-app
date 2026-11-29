@@ -63,7 +63,6 @@ async function generateUniqueValueAsync(
     return generatedValue;
 }
 
-// Values using the org unit code can only be generated once an org unit is selected
 const canGenerate = (dataElement: DataElement, staticPatternValues: StaticPatternValues) =>
     !!dataElement.unique?.generatable && (!dataElement.unique.usesOrgUnitCode || !!staticPatternValues.orgUnitCode);
 
@@ -116,7 +115,6 @@ export function getGeneratedUniqueValuesAsync(
         .all(itemContainerPromises);
 }
 
-// Generates the values using the org unit code, for the org unit selected in the form
 export const getGeneratedOrgUnitCodeValuesAsync = async (
     dataElements: Array<DataElement>,
     orgUnitCode: string,
