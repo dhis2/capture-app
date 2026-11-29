@@ -77,8 +77,8 @@ class ErrorAndWarningDialogPlain extends React.Component<Props & WithStyles<type
             <div>
                 <div>
                     {errorElements.length > 1 ?
-                        i18n.t('The following errors were found:') :
-                        i18n.t('The following error was found:')
+                        i18n.t('The following errors were found{{escape}}', { escape: ':' }) :
+                        i18n.t('The following error was found{{escape}}', { escape: ':' })
                     }
                 </div>
                 <div
@@ -90,8 +90,8 @@ class ErrorAndWarningDialogPlain extends React.Component<Props & WithStyles<type
                     className={classes.warningsLabel}
                 >
                     {warningElements.length > 1 ?
-                        i18n.t('The following warnings were found:') :
-                        i18n.t('The following warning was found:')
+                        i18n.t('The following warnings were found{{escape}}', { escape: ':' }) :
+                        i18n.t('The following warning was found{{escape}}', { escape: ':' })
                     }
                 </div>
                 <div
