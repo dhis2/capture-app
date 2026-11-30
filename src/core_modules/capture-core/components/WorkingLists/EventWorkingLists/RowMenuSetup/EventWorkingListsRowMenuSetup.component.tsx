@@ -14,7 +14,7 @@ import { isValidPeriod, isWithinCompleteEventsExpiry } from '../../../../utils/v
 import { useAuthority, Authorities } from '../../../../utils/authority';
 import { getProgramEventAccess } from '../../../../metaData';
 import { getReadOnlyMessage } from '../../../ReadOnlyBadge';
-import { updateEventStatus } from '../../../EventOverflowMenu';
+import { updateEventStatus, isCompletableStatus } from '../../../EventOverflowMenu';
 import { removeEventChangelogQueries } from '../../../WidgetsChangelog';
 import { DeleteEventModal } from './DeleteEventModal';
 import { LabelKeys, useTermLabel } from '../../../../customLabels';
@@ -103,7 +103,7 @@ export const EventWorkingListsRowMenuSetup = ({
             });
         };
 
-        return [{
+        const toggleCompletionItem = {
             key: 'toggleCompletionItem',
             clickHandler: row => updateCompletionStatus({
                 eventId: row.id,
@@ -114,7 +114,10 @@ export const EventWorkingListsRowMenuSetup = ({
             tooltipContent: row => getCompletionReadOnlyMessage(row) || null,
             tooltipEnabled: row => !!getCompletionReadOnlyMessage(row),
             disabled: row => !!getCompletionReadOnlyMessage(row),
-        }, {
+            hidden: row => !isCompletableStatus(records?.[row?.id]?.status),
+        };
+
+        return [...(canEditProgramStage ? [toggleCompletionItem] : []), {
             key: 'deleteEventItem',
             clickHandler: ({ id }) => handleOpenDeleteModal(id),
             icon: <IconDelete24 color={colors.red400} />,

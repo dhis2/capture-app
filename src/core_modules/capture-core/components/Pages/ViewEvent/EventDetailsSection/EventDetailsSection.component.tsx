@@ -21,7 +21,7 @@ import { NoticeBox } from '../../../NoticeBox';
 import { EventChangelogWrapper } from '../../../WidgetEventEdit/EventChangelogWrapper';
 import { OverflowButton } from '../../../Buttons';
 import { removeEventChangelogQueries } from '../../../WidgetsChangelog';
-import { ChangelogMenuItem, CompletionMenuItem } from '../../../EventOverflowMenu';
+import { ChangelogMenuItem, CompletionMenuItem, isCompletableStatus } from '../../../EventOverflowMenu';
 import { getReadOnlyMessage } from '../../../ReadOnlyBadge';
 import { changeEventFromUrl, eventStatusUpdated } from '../ViewEventComponent/viewEvent.actions';
 import { pageKeys } from '../../../App/withAppUrlSync';
@@ -104,7 +104,7 @@ const EventDetailsSectionPlain = (props: PlainProps & { classes: any }) => {
         completedAtClient: loadedValues?.eventContainer?.event?.completedAt,
         scheduledAtClient: loadedValues?.eventContainer?.event?.scheduledAt,
     });
-    const showCompletionMenuItem = eventAccess.write && !isEditEventPage;
+    const showCompletionMenuItem = eventAccess.write && !isEditEventPage && isCompletableStatus(eventStatus);
     const hasMenuActions = changelogEnabled || showCompletionMenuItem;
     const { eventLabel, programStageLabel, programStagesLabel, enrollmentLabel } = useTermLabel(
         [

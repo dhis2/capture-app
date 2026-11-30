@@ -15,7 +15,9 @@ export const RowMenu = (props: Props) => {
         setActionsIsOpen(prev => !prev);
     };
 
-    const renderMenuItems = () => customRowMenuContents.map((content) => {
+    const isHidden = content => typeof content.hidden === 'function' && content.hidden(row);
+
+    const renderMenuItems = () => customRowMenuContents.filter(content => !isHidden(content)).map((content) => {
         const tooltipContent = typeof content.tooltipContent === 'function'
             ? content.tooltipContent(row)
             : null;

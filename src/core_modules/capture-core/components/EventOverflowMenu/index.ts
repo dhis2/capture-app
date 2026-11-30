@@ -7,4 +7,4 @@ export {
     ChangelogMenuItem,
     SkipMenuItem,
 } from './MenuItems';
-export { EventOverflowMenu } from './EventOverflowMenu';
+export { EventOverflowMenu, isCompletableStatus } from './EventOverflowMenu';

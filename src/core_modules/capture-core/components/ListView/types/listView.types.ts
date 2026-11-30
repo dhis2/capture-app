@@ -63,6 +63,7 @@ export type CustomRowMenuContent = {
     tooltipContent?: (rowData: DataSourceItem) => string | null;
     tooltipEnabled?: (rowData: DataSourceItem) => boolean;
     disabled?: (rowData: DataSourceItem) => boolean;
+    hidden?: (rowData: DataSourceItem) => boolean;
 };
 export type CustomRowMenuContents = Array<CustomRowMenuContent>;
 
