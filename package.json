@@ -1,7 +1,7 @@
 {
     "name": "capture-app",
     "homepage": ".",
-    "version": "107.9.7",
+    "version": "107.9.9",
     "cacheVersion": "4",
     "license": "BSD-3-Clause",
     "private": true,
@@ -15,7 +15,7 @@
         "@dhis2/data-engine": "^3.17.4",
         "@dhis2/multi-calendar-dates": "^3.2.1",
         "@dhis2/rule-engine": "^3.8.5",
-        "@dhis2/rules-engine-javascript": "107.9.7",
+        "@dhis2/rules-engine-javascript": "107.9.9",
         "@dhis2/ui": "^10.19.3",
         "@emotion/css": "^11.13.5",
         "@emotion/react": "^11.14.0",
@@ -134,7 +134,7 @@
         "patch-package": "^8.0.1",
         "postinstall-postinstall": "^2.1.0",
         "redux-devtools-extension": "^2.13.9",
-        "serve": "^14.2.7",
+        "serve": "^14.2.8",
         "typescript": "^5.8.2",
         "wait-on": "^9.5.1"
     },
