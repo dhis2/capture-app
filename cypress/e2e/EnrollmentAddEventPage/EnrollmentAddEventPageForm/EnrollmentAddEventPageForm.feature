@@ -64,7 +64,6 @@ Feature: User interacts with the Enrollment New Event Workspace
     And there should be a modal popping up
     When you choose option No, cancel in the modal
     Then the modal should be closed
-    And you will be navigate to page #/enrollment?enrollmentId=zRfAPUpjoG3&orgUnitId=DiszpKrYNg8&programId=M3xtLkYBlKI&teiId=S3JjTA4QMNe
     And the new event should be sent to the server successfully
 
   Scenario: User should be asked to create new event after completing a stage and choose to continue

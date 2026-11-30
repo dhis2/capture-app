@@ -1,4 +1,5 @@
-import * as React from 'react';
+import React from 'react';
+import type { ComponentType } from 'react';
 import type { RenderFoundation } from '../../metaData';
 import { statusTypes } from '../../events/statusTypes';
 import { addEventSaveTypes } from '../WidgetEnrollmentEventNew/DataEntry/addEventSaveTypes';
@@ -16,48 +17,50 @@ type Props = {
     relatedStageRef?: { current: RelatedStageRefPayload | null };
 };
 
-// The question itself is asked on the enrollment dashboard after the event has been saved
-const askToCreateNewComponent = (InnerComponent: React.ComponentType<any>) =>
-    class AskToCreateNewHOC extends React.Component<Props> {
-        innerInstance: any;
-        constructor(props: Props) {
-            super(props);
-            this.handleOnSave = this.handleOnSave.bind(this);
-        }
+const getAskToCreateNew = (InnerComponent: ComponentType<any>) => (props: Props) => {
+    const {
+        onSave,
+        onSaveAndAskToCreateNew,
+        isCompleted,
+        ...passOnProps
+    } = props;
+    const {
+        allowGenerateNextVisit,
+        askCompleteEnrollmentOnEventComplete,
+        availableProgramStages,
+        eventStatus,
+        relatedStageRef,
+    } = passOnProps;
 
-        getWrappedInstance() {
-            return this.innerInstance;
-        }
+    const handleOnSave = (
+        eventId: string,
+        dataEntryId: string,
+        formFoundation: RenderFoundation,
+        saveType?: string,
+    ) => {
+        const { linkMode } = relatedStageRef?.current?.getLinkedStageValues() ?? {};
+        const isCompletingEvent = (isCompleted || saveType === addEventSaveTypes.COMPLETE) &&
+            eventStatus !== statusTypes.COMPLETED;
+        const shouldAskToCreateNew = allowGenerateNextVisit &&
+            !!availableProgramStages?.length &&
+            isCompletingEvent &&
+            !askCompleteEnrollmentOnEventComplete &&
+            linkMode !== relatedStageActions.ENTER_DATA;
 
-        handleOnSave(eventId: string, dataEntryId: string, formFoundation: RenderFoundation, saveType?: string) {
-            const { linkMode } = this.props.relatedStageRef?.current?.getLinkedStageValues() ?? {};
-            if (this.props.allowGenerateNextVisit &&
-                this.props.availableProgramStages &&
-                this.props.availableProgramStages.length > 0 &&
-                (this.props.isCompleted || saveType === addEventSaveTypes.COMPLETE) &&
-                this.props.eventStatus !== statusTypes.COMPLETED &&
-                !this.props.askCompleteEnrollmentOnEventComplete &&
-                linkMode !== relatedStageActions.ENTER_DATA
-            ) {
-                this.props.onSaveAndAskToCreateNew(eventId, dataEntryId, formFoundation);
-            } else {
-                this.props.onSave(eventId, dataEntryId, formFoundation, saveType);
-            }
-        }
-
-        render() {
-            const { onSave, onSaveAndAskToCreateNew, isCompleted, ...passOnProps } = this.props;
-
-            return (
-                <InnerComponent
-                    ref={(innerInstance: any) => { this.innerInstance = innerInstance; }}
-                    onSave={this.handleOnSave}
-                    {...passOnProps}
-                />
-            );
+        if (shouldAskToCreateNew) {
+            onSaveAndAskToCreateNew(eventId, dataEntryId, formFoundation);
+        } else {
+            onSave(eventId, dataEntryId, formFoundation, saveType);
         }
     };
 
+    return (
+        <InnerComponent
+            {...passOnProps}
+            onSave={handleOnSave}
+        />
+    );
+};
 
-export const withAskToCreateNew = () => (InnerComponent: React.ComponentType<any>) =>
-    askToCreateNewComponent(InnerComponent);
+export const withAskToCreateNew = () => (InnerComponent: ComponentType<any>) =>
+    getAskToCreateNew(InnerComponent);

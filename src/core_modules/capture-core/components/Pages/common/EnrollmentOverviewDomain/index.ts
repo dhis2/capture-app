@@ -1,5 +1,4 @@
-export type { HideWidgets, WidgetEffects } from './enrollmentOverviewDomain.types';
-export type { AskToCreateNewPayload } from './enrollment.actions';
+export type { HideWidgets, WidgetEffects, AskToCreateNewPayload } from './enrollmentOverviewDomain.types';
 export {
     enrollmentSiteActionTypes,
     updateEnrollmentEvent,

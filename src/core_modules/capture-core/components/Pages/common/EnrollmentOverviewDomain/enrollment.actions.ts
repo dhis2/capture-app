@@ -1,5 +1,6 @@
 import { actionCreator } from '../../../../actions/actions.utils';
 import type { AttributeValue, EnrollmentData } from './useCommonEnrollmentDomainData';
+import type { AskToCreateNewPayload } from './enrollmentOverviewDomain.types';
 
 export const enrollmentSiteActionTypes = {
     COMMON_ENROLLMENT_SITE_DATA_SET: 'EnrollmentSite.SetCommonData',
@@ -141,15 +142,6 @@ export const setExternalEnrollmentStatus = (status: string) =>
 
 export const addPersistedEnrollmentEvents = ({ events }: { events: Array<Record<string, unknown>> }) =>
     actionCreator(enrollmentSiteActionTypes.ADD_PERSISTED_ENROLLMENT_EVENTS)({ events });
-
-export type AskToCreateNewPayload = {
-    enrollmentId: string;
-    programId: string;
-    teiId: string;
-    orgUnitId?: string;
-    stageId: string;
-    availableProgramStageIds: Array<string>;
-};
 
 export const setAskToCreateNew = (askToCreateNew: AskToCreateNewPayload) =>
     actionCreator(enrollmentSiteActionTypes.SET_ASK_TO_CREATE_NEW)(askToCreateNew);
