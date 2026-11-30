@@ -1,3 +1,10 @@
+## [107.9.10](https://github.com/dhis2/capture-app/compare/v107.9.9...v107.9.10) (2026-11-30)
+
+
+### Bug Fixes
+
+* [DHIS2-22198] make strings with trailing colon translatable ([#4860](https://github.com/dhis2/capture-app/issues/4860)) ([000d99b](https://github.com/dhis2/capture-app/commit/000d99bd1539ae802f694cd77b7be14e4e7abb2d))
+
 ## [107.9.9](https://github.com/dhis2/capture-app/compare/v107.9.8...v107.9.9) (2026-11-30)
 
 
