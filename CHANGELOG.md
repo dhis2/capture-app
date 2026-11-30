@@ -1,3 +1,17 @@
+## [107.9.9](https://github.com/dhis2/capture-app/compare/v107.9.8...v107.9.9) (2026-11-30)
+
+
+### Bug Fixes
+
+* [DHIS2-22619] Pin Chrome to 157 in Cypress CI workflows ([#4858](https://github.com/dhis2/capture-app/issues/4858)) ([c4257a2](https://github.com/dhis2/capture-app/commit/c4257a2afede5b98663f17eb0f958a3cd81b4669))
+
+## [107.9.8](https://github.com/dhis2/capture-app/compare/v107.9.7...v107.9.8) (2026-11-25)
+
+
+### Bug Fixes
+
+* [DHIS2-21306] show all attribute filters in working lists without an org unit ([#4827](https://github.com/dhis2/capture-app/issues/4827)) ([26a0047](https://github.com/dhis2/capture-app/commit/26a0047911033b92725c629d9e79674a35afc569))
+
 ## [107.9.7](https://github.com/dhis2/capture-app/compare/v107.9.6...v107.9.7) (2026-11-23)
 
 
