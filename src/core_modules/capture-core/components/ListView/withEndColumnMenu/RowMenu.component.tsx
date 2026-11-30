@@ -28,6 +28,14 @@ export const RowMenu = (props: Props) => {
             ? content.disabled(row)
             : false;
 
+        const label = typeof content.label === 'function'
+            ? content.label(row)
+            : content.label;
+
+        const icon = typeof content.icon === 'function'
+            ? content.icon(row)
+            : content.icon;
+
         return (
             <ConditionalTooltip
                 key={content.key}
@@ -45,8 +53,8 @@ export const RowMenu = (props: Props) => {
                         }
                     }}
                     disabled={!content.clickHandler || !!isDisabled}
-                    label={content.label}
-                    icon={content.icon}
+                    label={label}
+                    icon={icon}
                     suffix=""
                 />
             </ConditionalTooltip>
