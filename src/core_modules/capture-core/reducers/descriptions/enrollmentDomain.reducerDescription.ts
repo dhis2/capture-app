@@ -338,14 +338,12 @@ export const enrollmentDomainDesc = createReducerDescription(
             const { eventSaveInProgress, ...newState } = state;
             return newState;
         },
-        // Used to ask the user to create a new event once they are back on the enrollment dashboard
-        [SET_ASK_TO_CREATE_NEW]: (state, { payload }) => ({
+        [SET_ASK_TO_CREATE_NEW]: (state, { payload: { askToCreateNew } }) => ({
             ...state,
-            askToCreateNew: payload,
+            askToCreateNew,
         }),
         [CLEAR_ASK_TO_CREATE_NEW]: clearAskToCreateNew,
         [enrollmentPageActionTypes.PAGE_CLOSE]: clearAskToCreateNew,
-        // Don't ask to create a new event if saving the completed event failed
         [addEnrollmentEventPageDefaultActionTypes.EVENT_SAVE_ERROR]: clearAskToCreateNew,
         [editEventActionTypes.SAVE_EDIT_EVENT_DATA_ENTRY_FAILED]: clearAskToCreateNew,
         // Assignee

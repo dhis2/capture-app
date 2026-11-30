@@ -17,13 +17,12 @@ type Props = {
     relatedStageRef?: { current: RelatedStageRefPayload | null };
 };
 
-const getAskToCreateNew = (InnerComponent: ComponentType<any>) => (props: Props) => {
-    const {
-        onSave,
-        onSaveAndAskToCreateNew,
-        isCompleted,
-        ...passOnProps
-    } = props;
+const getAskToCreateNew = (InnerComponent: ComponentType<any>) => ({
+    onSave,
+    onSaveAndAskToCreateNew,
+    isCompleted,
+    ...passOnProps
+}: Props) => {
     const {
         allowGenerateNextVisit,
         askCompleteEnrollmentOnEventComplete,
@@ -41,25 +40,21 @@ const getAskToCreateNew = (InnerComponent: ComponentType<any>) => (props: Props)
         const { linkMode } = relatedStageRef?.current?.getLinkedStageValues() ?? {};
         const isCompletingEvent = (isCompleted || saveType === addEventSaveTypes.COMPLETE) &&
             eventStatus !== statusTypes.COMPLETED;
-        const shouldAskToCreateNew = allowGenerateNextVisit &&
-            !!availableProgramStages?.length &&
+
+        if (
+            allowGenerateNextVisit &&
+            availableProgramStages?.length &&
             isCompletingEvent &&
             !askCompleteEnrollmentOnEventComplete &&
-            linkMode !== relatedStageActions.ENTER_DATA;
-
-        if (shouldAskToCreateNew) {
+            linkMode !== relatedStageActions.ENTER_DATA
+        ) {
             onSaveAndAskToCreateNew(eventId, dataEntryId, formFoundation);
-        } else {
-            onSave(eventId, dataEntryId, formFoundation, saveType);
+            return;
         }
+        onSave(eventId, dataEntryId, formFoundation, saveType);
     };
 
-    return (
-        <InnerComponent
-            {...passOnProps}
-            onSave={handleOnSave}
-        />
-    );
+    return <InnerComponent {...passOnProps} onSave={handleOnSave} />;
 };
 
 export const withAskToCreateNew = () => (InnerComponent: ComponentType<any>) =>

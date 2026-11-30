@@ -144,7 +144,7 @@ export const addPersistedEnrollmentEvents = ({ events }: { events: Array<Record<
     actionCreator(enrollmentSiteActionTypes.ADD_PERSISTED_ENROLLMENT_EVENTS)({ events });
 
 export const setAskToCreateNew = (askToCreateNew: AskToCreateNewPayload) =>
-    actionCreator(enrollmentSiteActionTypes.SET_ASK_TO_CREATE_NEW)(askToCreateNew);
+    actionCreator(enrollmentSiteActionTypes.SET_ASK_TO_CREATE_NEW)({ askToCreateNew });
 
 export const clearAskToCreateNew = () =>
     actionCreator(enrollmentSiteActionTypes.CLEAR_ASK_TO_CREATE_NEW)();
