@@ -64,6 +64,8 @@ export const DeleteEventsAction = ({
     );
 
     const closeModal = () => setIsModalOpen(false);
+    const deletedCount = validationError?.stats?.deleted ?? 0;
+    const failedCount = new Set(validationError?.validationReport.errorReports.map(e => e.uid)).size;
 
     return (
         <>
@@ -117,11 +119,18 @@ export const DeleteEventsAction = ({
 
             {isModalOpen && validationError && (
                 <BulkActionErrorModal
-                    title={i18n.t('Error deleting {{eventsLabel}}', { eventsLabel })}
-                    introText={i18n.t(
-                        'There was an error while deleting the {{eventsLabel}}. Please see the details below.',
-                        { eventsLabel },
-                    )}
+                    title={deletedCount > 0
+                        ? i18n.t('Some {{eventsLabel}} could not be deleted', { eventsLabel })
+                        : i18n.t('Error deleting {{eventsLabel}}', { eventsLabel })}
+                    introText={deletedCount > 0
+                        ? i18n.t(
+                            '{{deletedCount}} deleted, {{failedCount}} could not be deleted. Please see the details below.',
+                            { deletedCount, failedCount },
+                        )
+                        : i18n.t(
+                            'There was an error while deleting the {{eventsLabel}}. Please see the details below.',
+                            { eventsLabel },
+                        )}
                     errorReports={validationError.validationReport.errorReports}
                     getRecordHref={getRecordHref}
                     onClose={closeModal}

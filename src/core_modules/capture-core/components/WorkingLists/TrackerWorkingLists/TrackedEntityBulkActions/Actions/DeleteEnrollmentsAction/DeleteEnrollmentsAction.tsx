@@ -92,6 +92,8 @@ const DeleteEnrollmentsActionPlain = ({
     }
 
     const closeModal = () => setIsModalOpen(false);
+    const deletedCount = validationError?.stats?.deleted ?? 0;
+    const failedCount = new Set(validationError?.validationReport.errorReports.map(e => e.uid)).size;
 
     const canShowDelete = !isError && !isLoading && !!enrollmentCounts;
 
@@ -173,11 +175,18 @@ const DeleteEnrollmentsActionPlain = ({
         if (validationError) {
             return (
                 <BulkActionErrorModal
-                    title={i18n.t('Error deleting {{enrollmentsLabel}}', { enrollmentsLabel })}
-                    introText={i18n.t(
-                        'There was an error while deleting the {{enrollmentsLabel}}. Please see the details below.',
-                        { enrollmentsLabel },
-                    )}
+                    title={deletedCount > 0
+                        ? i18n.t('Some {{enrollmentsLabel}} could not be deleted', { enrollmentsLabel })
+                        : i18n.t('Error deleting {{enrollmentsLabel}}', { enrollmentsLabel })}
+                    introText={deletedCount > 0
+                        ? i18n.t(
+                            '{{deletedCount}} deleted, {{failedCount}} could not be deleted. Please see the details below.',
+                            { deletedCount, failedCount },
+                        )
+                        : i18n.t(
+                            'There was an error while deleting the {{enrollmentsLabel}}. Please see the details below.',
+                            { enrollmentsLabel },
+                        )}
                     errorReports={validationError.validationReport.errorReports}
                     getRecordHref={getRecordHref}
                     onClose={closeModal}
