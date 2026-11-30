@@ -1,3 +1,129 @@
+## [107.9.9](https://github.com/dhis2/capture-app/compare/v107.9.8...v107.9.9) (2026-11-30)
+
+
+### Bug Fixes
+
+* [DHIS2-22619] Pin Chrome to 157 in Cypress CI workflows ([#4858](https://github.com/dhis2/capture-app/issues/4858)) ([c4257a2](https://github.com/dhis2/capture-app/commit/c4257a2afede5b98663f17eb0f958a3cd81b4669))
+
+## [107.9.8](https://github.com/dhis2/capture-app/compare/v107.9.7...v107.9.8) (2026-11-25)
+
+
+### Bug Fixes
+
+* [DHIS2-21306] show all attribute filters in working lists without an org unit ([#4827](https://github.com/dhis2/capture-app/issues/4827)) ([26a0047](https://github.com/dhis2/capture-app/commit/26a0047911033b92725c629d9e79674a35afc569))
+
+## [107.9.7](https://github.com/dhis2/capture-app/compare/v107.9.6...v107.9.7) (2026-11-23)
+
+
+### Bug Fixes
+
+* [DHIS2-22493] Program stage working lists deleted right after saving goes to the TEI endpoint ([#4836](https://github.com/dhis2/capture-app/issues/4836)) ([b6e1e23](https://github.com/dhis2/capture-app/commit/b6e1e231b1724c12097f756541ddb512da5d36cc))
+
+## [107.9.6](https://github.com/dhis2/capture-app/compare/v107.9.5...v107.9.6) (2026-11-23)
+
+
+### Bug Fixes
+
+* **translations:** sync translations from transifex (master) ([#4846](https://github.com/dhis2/capture-app/issues/4846)) ([35baaed](https://github.com/dhis2/capture-app/commit/35baaed17bcd504599182406f108b051249d4ec4))
+
+## [107.9.5](https://github.com/dhis2/capture-app/compare/v107.9.4...v107.9.5) (2026-11-19)
+
+
+### Bug Fixes
+
+* [DHIS2-21654] mark hidden fields as untouched ([#4831](https://github.com/dhis2/capture-app/issues/4831)) ([3ab692d](https://github.com/dhis2/capture-app/commit/3ab692d465a3c96fa5eebf0d7bbeda0c792d8797))
+
+## [107.9.4](https://github.com/dhis2/capture-app/compare/v107.9.3...v107.9.4) (2026-11-18)
+
+
+### Bug Fixes
+
+* [LIBS-763][DHIS2-21183] tackle slow typing in date fields ([#4786](https://github.com/dhis2/capture-app/issues/4786)) ([937d2d5](https://github.com/dhis2/capture-app/commit/937d2d53ab191f37f0d173a838300e1e0cacdd1f))
+
+## [107.9.3](https://github.com/dhis2/capture-app/compare/v107.9.2...v107.9.3) (2026-11-17)
+
+
+### Bug Fixes
+
+* [CoP-78201] select a map search result ([#4834](https://github.com/dhis2/capture-app/issues/4834)) ([c6e343e](https://github.com/dhis2/capture-app/commit/c6e343e1609c73684dc4ecba1a1ffcfeef77fc61))
+
+## [107.9.2](https://github.com/dhis2/capture-app/compare/v107.9.1...v107.9.2) (2026-11-15)
+
+
+### Bug Fixes
+
+* **translations:** sync translations from transifex (master) ([#4835](https://github.com/dhis2/capture-app/issues/4835)) ([3c40b41](https://github.com/dhis2/capture-app/commit/3c40b410c8cc90182f783342ba95a99851a1e02a))
+
+## [107.9.1](https://github.com/dhis2/capture-app/compare/v107.9.0...v107.9.1) (2026-11-01)
+
+
+### Bug Fixes
+
+* **translations:** sync translations from transifex (master) ([#4818](https://github.com/dhis2/capture-app/issues/4818)) ([1f9a60f](https://github.com/dhis2/capture-app/commit/1f9a60f9586000bb16f43c6b5a27069d55da5758))
+
+# [107.9.0](https://github.com/dhis2/capture-app/compare/v107.8.5...v107.9.0) (2026-10-31)
+
+
+### Features
+
+* [DHIS2-22185] Use enableChangeLog for changelog toggling ([#4795](https://github.com/dhis2/capture-app/issues/4795)) ([0c29890](https://github.com/dhis2/capture-app/commit/0c2989016accfb0d3a3001cdc9f4b280482852fb))
+
+## [107.8.5](https://github.com/dhis2/capture-app/compare/v107.8.4...v107.8.5) (2026-10-23)
+
+
+### Bug Fixes
+
+* [DHIS2-22315] Complete checkbox is always disabled on a scheduled event ([#4804](https://github.com/dhis2/capture-app/issues/4804)) ([72386e6](https://github.com/dhis2/capture-app/commit/72386e63b53faf452a1e9b5509b0025278ab1511))
+
+## [107.8.4](https://github.com/dhis2/capture-app/compare/v107.8.3...v107.8.4) (2026-10-19)
+
+
+### Bug Fixes
+
+* **translations:** sync translations from transifex (master) ([#4796](https://github.com/dhis2/capture-app/issues/4796)) ([fc743b3](https://github.com/dhis2/capture-app/commit/fc743b3343e0e74c273da7c8934fe44c0811f50d))
+
+## [107.8.3](https://github.com/dhis2/capture-app/compare/v107.8.2...v107.8.3) (2026-10-15)
+
+
+### Bug Fixes
+
+* [DHIS2-22201] program rule z-score calculations ([#4788](https://github.com/dhis2/capture-app/issues/4788)) ([ff908ef](https://github.com/dhis2/capture-app/commit/ff908ef2b94efd16e492d6504c3cf84c31a65e23))
+
+## [107.8.2](https://github.com/dhis2/capture-app/compare/v107.8.1...v107.8.2) (2026-10-14)
+
+
+### Bug Fixes
+
+* [DHIS2-22112] allow rule engine orgunit to be undefined ([#4779](https://github.com/dhis2/capture-app/issues/4779)) ([4a8623a](https://github.com/dhis2/capture-app/commit/4a8623aef05c6ef6f88fdb371568af55835cd00f))
+
+## [107.8.1](https://github.com/dhis2/capture-app/compare/v107.8.0...v107.8.1) (2026-10-11)
+
+
+### Bug Fixes
+
+* **translations:** sync translations from transifex (master) ([#4784](https://github.com/dhis2/capture-app/issues/4784)) ([bc1ee7d](https://github.com/dhis2/capture-app/commit/bc1ee7da387726cb054a2eea74fe4d7496129d19))
+
+# [107.8.0](https://github.com/dhis2/capture-app/compare/v107.7.0...v107.8.0) (2026-10-11)
+
+
+### Features
+
+* [DHIS2-22165] Enrollment AOC in the enrollment widget ([#4753](https://github.com/dhis2/capture-app/issues/4753)) ([a979b5b](https://github.com/dhis2/capture-app/commit/a979b5b5314a78b507aa1b05acaa619659a31d63))
+
+# [107.7.0](https://github.com/dhis2/capture-app/compare/v107.6.4...v107.7.0) (2026-10-09)
+
+
+### Features
+
+* [DHIS2-21797] Enrollment AOC in the registration form ([#4752](https://github.com/dhis2/capture-app/issues/4752)) ([b66016f](https://github.com/dhis2/capture-app/commit/b66016f54bca4e5afd895f092887b103f222a371))
+
+## [107.6.4](https://github.com/dhis2/capture-app/compare/v107.6.3...v107.6.4) (2026-10-07)
+
+
+### Bug Fixes
+
+* [DHIS2-22117] Schedule button does not trigger missing org unit validation error ([#4743](https://github.com/dhis2/capture-app/issues/4743)) ([63c6c28](https://github.com/dhis2/capture-app/commit/63c6c28b99c47ac260f578912e67510b25755e14))
+
 ## [107.6.3](https://github.com/dhis2/capture-app/compare/v107.6.2...v107.6.3) (2026-10-05)
 
 

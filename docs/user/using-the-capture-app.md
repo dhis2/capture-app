@@ -790,17 +790,17 @@ Whether you can edit the enrollment once you have access still depends on the pr
 
 2. Select an organisation unit.
 
-3. Select a tracker program with "Display front page list" set to true.
+3. Select a tracker program with **Start page in web Capture app** set to **List of enrolled tracked entities** in the **Program Details** section of the program in the Metadata Management app.
 
 4. The program can have categories associated with it (implementing partner would be an example of such a category). If this is the case, fill them in.
 
-### Custom tracked entity working list for programs with "Display front page list" set to false.
+### Custom tracked entity working list for programs that start on the search form { #custom-tracked-entity-working-list-for-programs-with-display-front-page-list-set-to-false }
 
 1. Open the **Capture** app.
 
 2. Select an organisation unit.
 
-3. Select a tracker program with "Display front page list" set to false.
+3. Select a tracker program with **Start page in web Capture app** set to **Search form**.
 
 4. If the program has any custom working list you are able to click and load it.
 
@@ -862,7 +862,7 @@ You will find the predefined list views above the filters for the list. Click to
 
 1. Open the **Capture** app.
 2. Select an organisation unit.
-3. Select a tracker program with "Display front page list" set to true.
+3. Select a tracker program with **Start page in web Capture app** set to **List of enrolled tracked entities**.
 4. Click the **three dots** icon on the top right of the tracked entities list.
 5. Click **Download data**.
 6. Select the format you want to download.
@@ -1343,8 +1343,8 @@ If this flag has been enabled for the stage under **Completion options** in the 
 When the form is in the view mode the top of the page shows a breadcrumb trail: `{{first item}} > Enrollment dashboard > View event`. The first item depends on where you came from:
 
 - the name of the working list view you had selected in this program, or `Active enrollments`, `Completed enrollments` or `Cancelled enrollments` if you had selected one of those predefined views;
-- `Program overview` if you came from this program's working list without selecting a view, or if the program has "Display front page list" enabled;
-- `Search` if you did not come from this program's working list (for example from a search) and the program has "Display front page list" disabled.
+- `Program overview` if you came from this program's working list without selecting a view, or if the program starts on the list of enrolled tracked entities;
+- `Search` if you did not come from this program's working list (for example from a search) and the program starts on the search form.
 
 Clicking the first item takes you back to the program's front page, and clicking `Enrollment dashboard` takes you back to the enrollment dashboard. You can see in the page all the information related to the event. Click the `Edit event` button to switch to the edit mode. 
 This mode is bypassed for events that are scheduled.
@@ -1520,8 +1520,12 @@ The **Changelog** feature provides a historical record of changes made to data f
 The **Event Changelog** tracks changes to data items within an event. These data items include event properties (e.g., report date, scheduled date, and geometry) and data elements.
 
 #### How to open the event changelog
-1. **Navigate** to the "View event" page of an event in the Capture app.  
-2. Click **View Changelog** to open the changelog.
+1. **Go to the Metadata Management app**, open the relevant **Program** and enable the **Record change history for event data values** checkbox in the **Program Details** section.
+
+   > Requires DHIS2 server version 2.43 or higher. On older servers, the event changelog is always available.
+
+2. **Navigate** to the "View event" page of an event in the Capture app.  
+3. Click **View Changelog** to open the changelog.
    ![](resources/images/open-event-changelog.png)
 
 ---
@@ -1531,19 +1535,21 @@ The **Event Changelog** tracks changes to data items within an event. These data
 The **tracked entity changelog** tracks changes to attributes of a tracked entity within an enrollment.
 
 #### How to open the tracked entity changelog
-1. **Go to the Metadata Management app**, open the relevant **Tracked entity type** and **enable** the **Enable tracked entity instance audit log** checkbox.
+1. **Go to the Metadata Management app**, open the relevant **Tracked entity type** and enable the **Record change history for tracked entity attribute values** checkbox.
    ![](resources/images/enable-tracked-entity-instance-audit-log-mm.png)
+
+   > Requires DHIS2 server version 2.43 or higher. On older servers, the tracked entity changelog is always available.
 
 2. **Open** the enrollment dashboard in the Capture app.  
 
 3. Click **View Changelog** in the **Tracked Entity Profile** widget to open the changelog.
    ![](resources/images/open-tracked-entity-changelog.png)
 
-# Related stages and linked events for Tracker programs { #related-stages-and-linked-events }
+## Related stages and linked events for Tracker programs { #related-stages-and-linked-events }
 You can connect any two program stages via a relationship. This is useful for workflows where completing one stage should trigger or be linked to another, for example linking a lab request stage to a lab result stage, or linking a referral stage to a follow-up consultation stage. To enable this feature, you can set up two program stages in the same program and link them with an event-event relationship in the Metadata Management app, choosing the relevant program stage on both the initiating and receiving side.
 ![](resources/images/related-stages-mm.png)
 
-## Adding a new tracker event { #related-stages-adding-new-event }
+### Adding a new tracker event { #related-stages-adding-new-event }
 When opening the new event form, a widget called *Actions - ${Relationship type name}* will appear at the bottom of the page. From this widget, users can:
 1. Schedule a new event by selecting a scheduled date and an organisation unit
 2. Enter data for the linked event directly
@@ -1552,8 +1558,8 @@ When opening the new event form, a widget called *Actions - ${Relationship type 
 When clicking Complete or Save without completing, the Capture app will create the current event, schedule the linked event and make sure that there is a relationship between them in the correct context.
 ![](resources/images/related-stages-new-event.png)
 
-## Editing a tracker event { #related-stages-editing-event }
-### When there isn't a linked event 
+### Editing a tracker event { #related-stages-editing-event }
+#### When there isn't a linked event 
 If the event is eligible for related stages but isn’t linked yet, a widget called *Linked event* will appear at the bottom of the page. From this widget, users can:
 1. Schedule a new event by selecting a scheduled date and an organisation unit
 2. Enter data for the linked event directly
@@ -1562,7 +1568,7 @@ If the event is eligible for related stages but isn’t linked yet, a widget cal
 The label of the action button will change based on the user's selections. When clicking Complete or Save without completing, the Capture app will create the current event, schedule the linked event and make sure that there is a relationship between them in the correct context.
 ![](resources/images/related-stages-edit-event.png)
 
-### When there is a linked event 
+#### When there is a linked event 
 If the event is already linked, a Linked event widget will appear at the top of the page. This widget allows users to view details of the linked event. 
 ![](resources/images/related-stages-linked-event-view.png)
 
@@ -1571,7 +1577,7 @@ Additionally, by clicking the Menu in the top-right corner, users can:
 2. Unlink and delete the linked event.
 ![](resources/images/related-stages-linked-event-actions-menu.png)
 
-## Enrolling a tracked entity { #related-stages-enrolling }
+### Enrolling a tracked entity { #related-stages-enrolling }
 Enable the "Show first program stage during enrollment" flag in the **Enrollment: Settings** section of the Tracker program in the Metadata Management app. When opening the form to enroll a new tracked entity, a widget called *Actions - ${Relationship type name}* will appear at the bottom of the page. From this widget, users can:
 1. Schedule a new event by selecting a scheduled date and an organisation unit
 2. Enter data for the linked event directly

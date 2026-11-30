@@ -177,13 +177,29 @@ const pluralProgramFields = [
     'displayTrackedEntityAttributesLabel',
 ];
 
-const buildFieldsParam = (includePluralLabels: boolean): string => {
+const enrollmentAOCProgramFields = [
+    'enrollmentCategoryCombo[id,displayName,isDefault,categories[id,displayName],'
+        + 'categoryOptionCombos[id,categoryOptions[id]]]',
+];
+
+const enableChangeLogProgramFields = [
+    'enableChangeLog',
+];
+
+const buildFieldsParam = (
+    includePluralLabels: boolean,
+    includeEnrollmentAOC: boolean,
+    includeEnableChangeLog: boolean,
+): string => {
     const stageFields = includePluralLabels
         ? [...baseProgramStageFields, ...pluralProgramStageFields]
         : baseProgramStageFields;
-    const programFields = includePluralLabels
-        ? [...baseProgramFields, ...pluralProgramFields]
-        : baseProgramFields;
+    const programFields = [
+        ...baseProgramFields,
+        ...(includePluralLabels ? pluralProgramFields : []),
+        ...(includeEnrollmentAOC ? enrollmentAOCProgramFields : []),
+        ...(includeEnableChangeLog ? enableChangeLogProgramFields : []),
+    ];
     return [
         ...programFields,
         `programStages[${stageFields.join(',')}]`,
@@ -192,10 +208,12 @@ const buildFieldsParam = (includePluralLabels: boolean): string => {
 
 export const storePrograms = (programIds: Array<string>) => {
     const includePluralLabels = featureAvailable(FEATURES.customTerminologyPlurals);
+    const includeEnrollmentAOC = featureAvailable(FEATURES.enrollmentAOC);
+    const includeEnableChangeLog = featureAvailable(FEATURES.enableChangeLog);
     const query = {
         resource: 'programs',
         params: {
-            fields: buildFieldsParam(includePluralLabels),
+            fields: buildFieldsParam(includePluralLabels, includeEnrollmentAOC, includeEnableChangeLog),
             filter: `id:in:[${programIds.join(',')}]`,
             pageSize: programIds.length,
         },
