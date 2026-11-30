@@ -149,7 +149,7 @@ const mapDispatchToProps = (dispatch: any, props: any): any => ({
     onSaveAndAskToCreateNew: (eventId: string, dataEntryId: string, formFoundation: RenderFoundation) => {
         const { onSaveExternal, orgUnit, enrollmentId, programId, teiId, stageId, availableProgramStages } = props;
         window.scrollTo(0, 0);
-        onSaveExternal && onSaveExternal();
+        onSaveExternal?.();
         dispatch(requestSaveEditEventDataEntry(eventId, dataEntryId, formFoundation));
         dispatch(setAskToCreateNew({
             enrollmentId,
