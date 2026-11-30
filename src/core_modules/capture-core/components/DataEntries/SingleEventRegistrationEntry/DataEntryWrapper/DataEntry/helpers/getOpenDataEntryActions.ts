@@ -11,6 +11,7 @@ import type { DataEntryPropToInclude } from '../../../../../DataEntry/actions/da
 import { getTermLabel, LabelKeys } from '../../../../../../customLabels';
 
 const buildDataEntryPropsToInclude = (
+    programId: string,
     orgUnitLabel: string,
     eventLabel: string,
     noteLabel: string,
@@ -23,7 +24,7 @@ const buildDataEntryPropsToInclude = (
     {
         id: 'orgUnit',
         type: 'ORGANISATION_UNIT',
-        validatorContainers: getOrgUnitValidatorContainers(orgUnitLabel),
+        validatorContainers: getOrgUnitValidatorContainers(orgUnitLabel, programId),
     },
     {
         clientId: 'geometry',
@@ -71,6 +72,7 @@ export const getOpenDataEntryActions = (
     );
 
     const dataEntryPropsToInclude = buildDataEntryPropsToInclude(
+        programId,
         orgUnitLabel,
         eventLabel,
         noteLabel,
