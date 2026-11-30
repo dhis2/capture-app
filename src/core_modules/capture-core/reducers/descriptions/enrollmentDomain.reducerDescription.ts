@@ -9,6 +9,7 @@ import { enrollmentEditEventActionTypes } from '../../components/Pages/Enrollmen
 import {
     addEnrollmentEventPageDefaultActionTypes,
 } from '../../components/Pages/EnrollmentAddEvent/EnrollmentAddEventPageDefault/EnrollmentAddEventPageDefault.actions';
+import { enrollmentPageActionTypes } from '../../components/Pages/Enrollment/EnrollmentPage.actions';
 
 const initialReducerValue = {};
 const {
@@ -343,6 +344,7 @@ export const enrollmentDomainDesc = createReducerDescription(
             askToCreateNew: payload,
         }),
         [CLEAR_ASK_TO_CREATE_NEW]: clearAskToCreateNew,
+        [enrollmentPageActionTypes.PAGE_CLOSE]: clearAskToCreateNew,
         // Don't ask to create a new event if saving the completed event failed
         [addEnrollmentEventPageDefaultActionTypes.EVENT_SAVE_ERROR]: clearAskToCreateNew,
         [editEventActionTypes.SAVE_EDIT_EVENT_DATA_ENTRY_FAILED]: clearAskToCreateNew,

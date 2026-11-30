@@ -8,8 +8,7 @@ import {
     DataTableRow,
     IconMore16,
 } from '@dhis2/ui';
-import { useAvailableProgramStages, useEventEditPermissions, useServerFormattedNow } from 'capture-core/hooks';
-import { statusTypes as eventStatuses } from 'capture-core/events/statusTypes';
+import { useEventEditPermissions, useServerFormattedNow } from 'capture-core/hooks';
 import { convertServerToClient } from 'capture-core/converters';
 import { dataElementTypes } from 'capture-core/metaData';
 import { LabelKeys, useTermLabel } from 'capture-core/customLabels';
@@ -22,7 +21,6 @@ import {
     updateEnrollmentEvent,
     commitEnrollmentEvent,
     rollbackEnrollmentEvent,
-    setAskToCreateNew,
 } from '../../../../../Pages/common/EnrollmentOverviewDomain';
 
 
@@ -56,12 +54,6 @@ const EventRowPlain = ({
     const dispatch = useDispatch();
     const enrollment = useSelector((state: any) => state.enrollmentDomain?.enrollment);
     const getUpdatedAt = useServerFormattedNow();
-    const availableProgramStages = useAvailableProgramStages(
-        programStage,
-        enrollment?.trackedEntity,
-        enrollment?.enrollment,
-        programId,
-    );
 
     const {
         canToggleCompletion,
@@ -112,23 +104,9 @@ const EventRowPlain = ({
         }));
     }, [dispatch, eventDetails, id, getUpdatedAt]);
 
-    const onCompletionStatusSuccess = useCallback((newStatus: string) => {
+    const onCompletionStatusSuccess = useCallback(() => {
         dispatch(commitEnrollmentEvent(id));
-        if (newStatus === eventStatuses.COMPLETED &&
-            programStage?.allowGenerateNextVisit &&
-            !programStage.askCompleteEnrollmentOnEventComplete &&
-            availableProgramStages.length > 0
-        ) {
-            dispatch(setAskToCreateNew({
-                enrollmentId: enrollment.enrollment,
-                programId,
-                teiId: enrollment.trackedEntity,
-                orgUnitId: eventDetails.orgUnit,
-                stageId: programStage.id,
-                availableProgramStageIds: availableProgramStages.map(({ id: stageId }) => stageId),
-            }));
-        }
-    }, [dispatch, id, programStage, availableProgramStages, enrollment, programId, eventDetails.orgUnit]);
+    }, [dispatch, id]);
 
     const onCompletionStatusError = useCallback(() => {
         dispatch(rollbackEnrollmentEvent(id));

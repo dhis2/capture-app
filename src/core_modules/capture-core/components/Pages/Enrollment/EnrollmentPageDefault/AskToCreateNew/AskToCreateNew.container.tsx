@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect } from 'react';
+import React, { useCallback } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { useNavigate, buildUrlQueryString, useLocationQuery } from '../../../../../utils/routing';
 import { clearAskToCreateNew } from '../../../common/EnrollmentOverviewDomain';
@@ -13,11 +13,6 @@ export const AskToCreateNew = () => {
     const askToCreateNew: AskToCreateNewPayload | undefined = useSelector(
         ({ enrollmentDomain }: any) => enrollmentDomain?.askToCreateNew,
     );
-
-    // Only ask while the user stays on the dashboard they were sent to after saving
-    useEffect(() => () => {
-        dispatch(clearAskToCreateNew());
-    }, [dispatch, enrollmentId]);
 
     const handleCancel = useCallback(() => {
         dispatch(clearAskToCreateNew());
