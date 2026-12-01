@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-12-01T11:23:11.808Z\n"
-"PO-Revision-Date: 2026-12-01T11:23:11.808Z\n"
+"POT-Creation-Date: 2026-12-01T14:13:26.019Z\n"
+"PO-Revision-Date: 2026-12-01T14:13:26.019Z\n"
 
 msgid "The application could not be loaded."
 msgstr "The application could not be loaded."
@@ -2019,13 +2019,6 @@ msgstr "Some {{eventsLabel}} could not be deleted"
 msgid "Error deleting {{eventsLabel}}"
 msgstr "Error deleting {{eventsLabel}}"
 
-msgid ""
-"There was an error while deleting the {{eventsLabel}}. Please see the "
-"details below."
-msgstr ""
-"There was an error while deleting the {{eventsLabel}}. Please see the "
-"details below."
-
 msgid "An error occurred while deleting the {{eventsLabel}}"
 msgstr "An error occurred while deleting the {{eventsLabel}}"
 
@@ -2164,13 +2157,6 @@ msgstr "Some {{enrollmentsLabel}} could not be deleted"
 
 msgid "Error deleting {{enrollmentsLabel}}"
 msgstr "Error deleting {{enrollmentsLabel}}"
-
-msgid ""
-"There was an error while deleting the {{enrollmentsLabel}}. Please see the "
-"details below."
-msgstr ""
-"There was an error while deleting the {{enrollmentsLabel}}. Please see the "
-"details below."
 
 msgid "Delete selected {{enrollmentsLabel}}"
 msgstr "Delete selected {{enrollmentsLabel}}"

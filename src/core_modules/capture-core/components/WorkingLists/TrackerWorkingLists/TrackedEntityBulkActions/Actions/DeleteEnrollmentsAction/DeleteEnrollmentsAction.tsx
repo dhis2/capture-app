@@ -39,7 +39,7 @@ const getTooltipContent = (
     return '';
 };
 
-const getPartialDeleteText = (
+const getDeleteResultText = (
     deletedCount: number,
     failedCount: number,
     enrollmentLabel: string,
@@ -201,12 +201,7 @@ const DeleteEnrollmentsActionPlain = ({
                     title={deletedCount > 0
                         ? i18n.t('Some {{enrollmentsLabel}} could not be deleted', { enrollmentsLabel })
                         : i18n.t('Error deleting {{enrollmentsLabel}}', { enrollmentsLabel })}
-                    introText={deletedCount > 0
-                        ? getPartialDeleteText(deletedCount, failedCount, enrollmentLabel, enrollmentsLabel)
-                        : i18n.t(
-                            'There was an error while deleting the {{enrollmentsLabel}}. Please see the details below.',
-                            { enrollmentsLabel },
-                        )}
+                    introText={getDeleteResultText(deletedCount, failedCount, enrollmentLabel, enrollmentsLabel)}
                     errorReports={validationError.validationReport.errorReports}
                     getRecordHref={getRecordHref}
                     onClose={closeModal}
