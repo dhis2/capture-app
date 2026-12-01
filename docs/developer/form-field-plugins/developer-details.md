@@ -8,7 +8,9 @@ A form field plugin runs in a sandboxed environment, meaning it can only read an
 If the plugin is given access to a field, all relevant values, metadata, and rules engine output for that field is provided.
 Also the context about the application state is provided, mainly if the plugin is in view or edit mode, or if the form has been attempted to be submitted.
 
-If a plugin tries to update a field that it has not been given access to, an appropriate error message will be displayed in the console.
+If a plugin tries to update a field that it has not been given access to, an appropriate error message will be displayed in the console and the value is not updated.
+
+All field keys the plugin sees (in `fieldsMetadata`, `values`, `errors` and `warnings`) and the `fieldId` it passes to `setFieldValue` are the **aliases** configured for the plugin (`IdFromPlugin` in the field map), not the IDs of the data elements or attributes. The field metadata passed to the plugin does not include the underlying `id`.
 
 ### Updating values from the plugin
 
@@ -83,6 +85,7 @@ setFieldValue({
 
 You can also update context values from the plugin using the `setContextFieldValue` function that is passed as a prop to the plugin.
 Context values are values that explains the context of the data, such as the geometry, the date of the event, or the date of enrollment.
+Only context fields that exist in the current form can be set, and `setContextFieldValue` does not take an `options` argument.
 
 ```ts
 setContextFieldValue({
