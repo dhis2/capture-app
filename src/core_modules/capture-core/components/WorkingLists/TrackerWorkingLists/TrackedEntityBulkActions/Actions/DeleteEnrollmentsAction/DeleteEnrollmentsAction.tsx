@@ -39,6 +39,29 @@ const getTooltipContent = (
     return '';
 };
 
+const getPartialDeleteText = (
+    deletedCount: number,
+    failedCount: number,
+    enrollmentLabel: string,
+    enrollmentsLabel: string,
+) => {
+    const deletedText = i18n.t('{{count}} {{enrollmentLabel}} deleted.', {
+        count: deletedCount,
+        enrollmentLabel,
+        enrollmentsLabel,
+        defaultValue: '{{count}} {{enrollmentLabel}} deleted.',
+        defaultValue_plural: '{{count}} {{enrollmentsLabel}} deleted.',
+    });
+    const failedText = i18n.t('{{count}} {{enrollmentLabel}} could not be deleted. Please see the details below.', {
+        count: failedCount,
+        enrollmentLabel,
+        enrollmentsLabel,
+        defaultValue: '{{count}} {{enrollmentLabel}} could not be deleted. Please see the details below.',
+        defaultValue_plural: '{{count}} {{enrollmentsLabel}} could not be deleted. Please see the details below.',
+    });
+    return `${deletedText} ${failedText}`;
+};
+
 const DeleteEnrollmentsActionPlain = ({
     selectedRows,
     programDataWriteAccess,
@@ -179,10 +202,7 @@ const DeleteEnrollmentsActionPlain = ({
                         ? i18n.t('Some {{enrollmentsLabel}} could not be deleted', { enrollmentsLabel })
                         : i18n.t('Error deleting {{enrollmentsLabel}}', { enrollmentsLabel })}
                     introText={deletedCount > 0
-                        ? i18n.t(
-                            '{{deletedCount}} deleted, {{failedCount}} could not be deleted. Please see the details below.',
-                            { deletedCount, failedCount },
-                        )
+                        ? getPartialDeleteText(deletedCount, failedCount, enrollmentLabel, enrollmentsLabel)
                         : i18n.t(
                             'There was an error while deleting the {{enrollmentsLabel}}. Please see the details below.',
                             { enrollmentsLabel },
