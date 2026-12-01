@@ -15,9 +15,18 @@ To create a new DHIS2 custom app, you can use the [create-app command](/docs/cli
 
 This will prompt you with a series of questions to help you set up your new app, and once completed, it will create all the necessary files and packages for you.
 
+:::tip Plugin template
+`create-app` has a plugin template that sets up steps 1 and 2 for you, including TypeScript types for the props Capture passes and a local harness that renders the plugin with mocked props:
+
+```sh
+pnpm create @dhis2/app my-plugin --template plugin --pluginType form-field
+# or --pluginType enrollment / bulk-data-entry
+```
+:::
+
 ## Step 2: Add a plugin entrypoint
 
-To make your custom app a form field plugin, you need to add a plugin entrypoint inside the `d2.config.js` file.
+To make your custom app a Capture plugin, you need to add a plugin entrypoint inside the `d2.config.js` file, and set a `pluginType` describing the kind of plugin.
 
 Here is an example of how you can add a plugin entrypoint:
 
@@ -32,12 +41,18 @@ module.exports = {
         plugin: './src/Plugin.tsx',
         // highlight-end
     },
+    // highlight-next-line
+    pluginType: 'CAPTURE_FORM_FIELD',
 };
 ```
+
+Use `CAPTURE_FORM_FIELD`, `CAPTURE_TRACKER_ENROLLMENT` or `CAPTURE_TRACKER_BULK_DATA_ENTRY`. The Capture app does not read this value; it is a convention that describes the plugin in `/api/apps` and on the App Hub. The value must only contain `A-Z`, `0-9`, `-` and `_`.
 
 ## Step 3: Develop your plugin
 
 Develop your plugin using React components. This is the same as developing a regular DHIS2 custom app.
+
+Your plugin entrypoint's default export receives the props that Capture passes. These are different for each plugin type, see the developer details for [form field](/docs/capture-plugins/developer/form-field-plugins/developer-details), [enrollment](/docs/capture-plugins/developer/enrollment-plugins/developer-details) and [bulk data entry](/docs/capture-plugins/developer/bulk-data-entry-plugin/developer-details) plugins. No package exports these types, so copy them into your project.
 
 ## Step 4: Build and deploy your plugin
 
