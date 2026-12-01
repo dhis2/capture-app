@@ -13,7 +13,7 @@ function convertTime(d2Value: string) {
     return parseData.momentTime;
 }
 
-// TODO: DHIS2-22491 Remove Legacy dateTimeHandling when v44 is the lowest supported version
+// TODO: DHIS2-22491 Remove old dateTimeHandling when v44 is the lowest supported version
 const convertDateTime = (d2Value: string) =>
     (isNewDateTimeHandling() ? convertToTimeZoneFreeDateTime(d2Value) : moment(d2Value).toISOString());
 

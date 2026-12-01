@@ -25,7 +25,7 @@ export const outputConverter: IConvertOutputRulesEffectsValue = {
         return convertMomentToDateFormatString(momentDate);
     },
     convertDateTime: (value: string): any => {
-        // TODO: DHIS2-22491 Remove Legacy dateTimeHandling when v44 is the lowest supported version
+        // TODO: DHIS2-22491 Remove old dateTimeHandling when v44 is the lowest supported version
         const momentDateTime = isNewDateTimeHandling()
             ? moment.utc(convertToTimeZoneFreeDateTime(value))
             : moment(value);

@@ -23,7 +23,7 @@ function convertDateTime(formValue: DateTimeValue): string | null {
         return dateTime;
     }
 
-    // TODO: DHIS2-22491 Remove Legacy dateTimeHandling when v44 is the lowest supported version
+    // TODO: DHIS2-22491 Remove old dateTimeHandling when v44 is the lowest supported version
     return moment(dateTime).toISOString();
 }
 

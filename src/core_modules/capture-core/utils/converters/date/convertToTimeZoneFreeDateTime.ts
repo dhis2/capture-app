@@ -7,14 +7,14 @@ const timeZoneRegex = /(Z|[+-]\d{2}:?\d{2})$/i;
 
 const isTimeZoneFree = (value: unknown) => typeof value === 'string' && !timeZoneRegex.test(value);
 
-// TODO: DHIS2-22491 Remove Legacy dateTimeHandling when v44 is the lowest supported version
+// TODO: DHIS2-22491 Remove old dateTimeHandling when v44 is the lowest supported version
 const parseDateTimeWithTimeZone = (value: any) =>
     (isNewDateTimeHandling() ? moment.parseZone(value) : moment(value));
 
 /**
  * Converts a DATETIME value to a timezone-free datetime string (YYYY-MM-DDTHH:mm:ss.SSS), or null if invalid
  * Values without a timezone are kept as entered. For values with a timezone (Z), the timezone is stripped
- * with New dateTimeHandling, and the value is converted to the browser time zone with Legacy dateTimeHandling.
+ * with New dateTimeHandling, and the value is converted to the browser time zone with Old dateTimeHandling.
  * @export
  * @param {*} value - datetime string
  * @returns {string | null}

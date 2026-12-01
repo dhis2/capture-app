@@ -2978,7 +2978,7 @@ describe('DATETIME values', () => {
             selectedOrgUnit: orgUnit,
             optionSets: {},
         });
-        initDateTimeHandling(dateTimeHandlingModes.LEGACY);
+        initDateTimeHandling(dateTimeHandlingModes.OLD);
 
         expect(rulesEffects).toEqual([
             {
@@ -3022,7 +3022,7 @@ describe('DATETIME values', () => {
             selectedOrgUnit: orgUnit,
             optionSets: {},
         });
-        initDateTimeHandling(dateTimeHandlingModes.LEGACY);
+        initDateTimeHandling(dateTimeHandlingModes.OLD);
 
         expect(rulesEffects).toEqual([
             {
