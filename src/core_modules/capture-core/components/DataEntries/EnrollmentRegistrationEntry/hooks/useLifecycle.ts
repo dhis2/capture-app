@@ -40,8 +40,6 @@ export const useLifecycle = (
     const { formValues, clientValues, formValuesReadyRef } = useFormValues({
         program,
         trackedEntityInstanceAttributes,
-        defaultOrgUnit,
-        defaultOrgUnitReady,
         formFoundation,
         teiId,
         searchTerms,

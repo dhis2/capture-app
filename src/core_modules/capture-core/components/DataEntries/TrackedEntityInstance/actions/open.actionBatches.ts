@@ -36,7 +36,7 @@ export const openDataEntryForNewTeiBatchAsync = async ({
     const generatedItemContainers = await getGeneratedUniqueValuesAsync(
         foundation,
         generatedUniqueValuesCache,
-        { orgUnitCode: contextOrgUnit?.code },
+        {},
         querySingleResource,
     );
 
