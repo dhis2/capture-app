@@ -128,8 +128,8 @@ const DeleteEnrollmentsActionPlain = ({
                 </div>
                 <div>
                     {i18n.t(
-                        'Please select which {{enrollmentLabel}} statuses you want to delete:',
-                        { enrollmentLabel },
+                        'Please select which {{enrollmentLabel}} statuses you want to delete{{escape}}',
+                        { enrollmentLabel, escape: ':' },
                     )}
                 </div>
                 <div>
