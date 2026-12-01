@@ -1,4 +1,4 @@
-import { isValidOrgUnit } from 'capture-core-utils/validators/form';
+import { hasValue, isValidOrgUnit } from 'capture-core-utils/validators/form';
 import i18n from '@dhis2/d2-i18n';
 import { getProgramThrowIfNotFound } from '../../../../metaData';
 
@@ -9,6 +9,10 @@ export const getOrgUnitValidatorContainers = (orgUnitLabel: string, programId: s
     const validateOrgUnitInProgram = (value?: any) => !value || !!program.organisationUnits[value.id];
 
     return [
+        {
+            validator: hasValue,
+            errorMessage: i18n.t('A value is required'),
+        },
         {
             validator: validateOrgUnit,
             errorMessage: i18n.t('Please provide a valid {{orgUnitLabel}}', { orgUnitLabel }),
