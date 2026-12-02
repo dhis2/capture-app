@@ -21,7 +21,7 @@ There are currently three types of plugins supported in the Capture app:
 | --- | --- | --- |
 | [Form Field Plugins](/docs/capture-plugins/developer/form-field-plugins/introduction) | Inside event and enrollment/registration forms | `CAPTURE_FORM_FIELD` |
 | [Enrollment Plugins](/docs/capture-plugins/developer/enrollment-plugins/introduction) | Enrollment dashboard, add event and edit event pages | `CAPTURE_TRACKER_ENROLLMENT` |
-| [Bulk Data Entry Plugins](/docs/capture-plugins/developer/bulk-data-entry-plugin/introduction) | Program overview / search page, launched from working lists | `CAPTURE_TRACKER_BULK_DATA_ENTRY` |
+| [Bulk Data Entry Plugins](/docs/capture-plugins/developer/bulk-data-entry-plugin/introduction) | Program overview / search page, launched from working lists | `TRACKER_BULK_DATA_ENTRY` |
 
 The Capture app does not read `pluginType`. Plugins are placed by the configuration in the data store (see [Configuring a Capture plugin](/docs/capture-plugins/developer/configure-a-capture-plugin)). The recommended values are a naming convention that describes what kind of plugin an app provides in `/api/apps` and on the App Hub.
 
