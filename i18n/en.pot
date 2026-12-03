@@ -403,15 +403,6 @@ msgstr "No feedback for this {{eventLabel}} yet"
 msgid "No indicator output for this {{eventLabel}} yet"
 msgstr "No indicator output for this {{eventLabel}} yet"
 
-msgid "Generate new {{eventLabel}}"
-msgstr "Generate new {{eventLabel}}"
-
-msgid "Do you want to create another {{eventLabel}}?"
-msgstr "Do you want to create another {{eventLabel}}?"
-
-msgid "Yes, create new {{eventLabel}}"
-msgstr "Yes, create new {{eventLabel}}"
-
 msgid "The following errors were found{{escape}}"
 msgstr "The following errors were found{{escape}}"
 
@@ -764,6 +755,15 @@ msgstr "Notice"
 
 msgid "Close the notice"
 msgstr "Close the notice"
+
+msgid "Generate new {{eventLabel}}"
+msgstr "Generate new {{eventLabel}}"
+
+msgid "Do you want to create another {{eventLabel}}?"
+msgstr "Do you want to create another {{eventLabel}}?"
+
+msgid "Yes, create new {{eventLabel}}"
+msgstr "Yes, create new {{eventLabel}}"
 
 msgid "Quick actions"
 msgstr "Quick actions"

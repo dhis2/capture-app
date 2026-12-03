@@ -6,6 +6,10 @@ import { actionTypes as editEventActionTypes }
     from '../../components/WidgetEventEdit/EditEventDataEntry/editEventDataEntry.actions';
 import { newEventWidgetActionTypes } from '../../components/WidgetEnrollmentEventNew/Validated/validated.actions';
 import { enrollmentEditEventActionTypes } from '../../components/Pages/EnrollmentEditEvent';
+import {
+    addEnrollmentEventPageDefaultActionTypes,
+} from '../../components/Pages/EnrollmentAddEvent/EnrollmentAddEventPageDefault/EnrollmentAddEventPageDefault.actions';
+import { enrollmentPageActionTypes } from '../../components/Pages/Enrollment/EnrollmentPage.actions';
 
 const initialReducerValue = {};
 const {
@@ -29,6 +33,8 @@ const {
     SET_TRACKED_ENTITY_INACTIVE_STATUS,
     SET_ENROLLMENT_RULE_EFFECTS,
     UPDATE_ENROLLMENT_OWNER_ORG_UNIT,
+    SET_ASK_TO_CREATE_NEW,
+    CLEAR_ASK_TO_CREATE_NEW,
 } = enrollmentSiteActionTypes;
 
 const setAssignee = (state, action) => {
@@ -40,6 +46,11 @@ const setAssignee = (state, action) => {
     );
 
     return { ...state, enrollment: { ...state.enrollment, events } };
+};
+
+const clearAskToCreateNew = (state) => {
+    const { askToCreateNew, ...newState } = state;
+    return newState;
 };
 
 export const enrollmentDomainDesc = createReducerDescription(
@@ -327,6 +338,14 @@ export const enrollmentDomainDesc = createReducerDescription(
             const { eventSaveInProgress, ...newState } = state;
             return newState;
         },
+        [SET_ASK_TO_CREATE_NEW]: (state, { payload: { askToCreateNew } }) => ({
+            ...state,
+            askToCreateNew,
+        }),
+        [CLEAR_ASK_TO_CREATE_NEW]: clearAskToCreateNew,
+        [enrollmentPageActionTypes.PAGE_CLOSE]: clearAskToCreateNew,
+        [addEnrollmentEventPageDefaultActionTypes.EVENT_SAVE_ERROR]: clearAskToCreateNew,
+        [editEventActionTypes.SAVE_EDIT_EVENT_DATA_ENTRY_FAILED]: clearAskToCreateNew,
         // Assignee
         [enrollmentEditEventActionTypes.ASSIGNEE_SET]: setAssignee,
         [enrollmentEditEventActionTypes.ASSIGNEE_SAVE_FAILED]: setAssignee,
