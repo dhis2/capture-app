@@ -69,6 +69,7 @@ export const EventWorkingListsViewMenuSetup = ({
             <EventWorkingListsRowMenuSetup
                 {...passOnProps}
                 customUpdateTrigger={customUpdateTrigger}
+                onRefreshList={onUpdateList}
                 dataSource={dataSource}
                 programId={program.id}
                 stageId={program.stage?.id}

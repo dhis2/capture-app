@@ -12,6 +12,7 @@ export const EventWorkingListsDataSourceSetup = ({
     <EventWorkingListsTemplateSetup
         {...passOnProps}
         dataSource={useDataSource(records, recordsOrder, columns)}
+        records={records}
         columns={columns}
         rowIdKey="id"
     />

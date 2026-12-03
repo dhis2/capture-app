@@ -1,5 +1,5 @@
 import React, { useState, useCallback } from 'react';
-import { useSelector } from 'react-redux';
+import { useDispatch, useSelector } from 'react-redux';
 import { dataEntryIds, dataEntryKeys } from 'capture-core/constants';
 import { withStyles } from 'capture-core-utils/styles';
 import {
@@ -8,6 +8,7 @@ import {
     Button,
     IconMore16,
     FlyoutMenu,
+    MenuDivider,
 } from '@dhis2/ui';
 import { useQueryClient } from '@tanstack/react-query';
 import i18n from '@dhis2/d2-i18n';
@@ -20,7 +21,10 @@ import { NoticeBox } from '../../../NoticeBox';
 import { EventChangelogWrapper } from '../../../WidgetEventEdit/EventChangelogWrapper';
 import { OverflowButton } from '../../../Buttons';
 import { removeEventChangelogQueries } from '../../../WidgetsChangelog';
-import { ChangelogMenuItem } from '../../../EventOverflowMenu';
+import { ChangelogMenuItem, CompletionMenuItem, isCompletableStatus } from '../../../EventOverflowMenu';
+import { getReadOnlyMessage } from '../../../ReadOnlyBadge';
+import { changeEventFromUrl, eventStatusUpdated } from '../ViewEventComponent/viewEvent.actions';
+import { pageKeys } from '../../../App/withAppUrlSync';
 import { useCategoryCombinations } from '../../../DataEntryDhis2Helpers/AOC/useCategoryCombinations';
 import { useMetadataForProgramStage } from '../../../DataEntries/common/ProgramStage/useMetadataForProgramStage';
 import { useProgramExpiryForUser, useEventEditPermissions, useEventChangelogEnabled } from '../../../../hooks';
@@ -84,19 +88,58 @@ const EventDetailsSectionPlain = (props: PlainProps & { classes: any }) => {
     const [actionsIsOpen, setActionsIsOpen] = useState(false);
     const expiryPeriod = useProgramExpiryForUser(programId);
     const changelogEnabled = useEventChangelogEnabled(programId);
-    const { canToggleCompletion } = useEventEditPermissions({
+    const dispatch = useDispatch();
+    const eventStatus = loadedValues?.eventContainer?.event?.status;
+    const {
+        canToggleCompletion,
+        canEditProgramStage,
+        isEventBlockedByExpiry,
+        isEventBlockedByCompletion,
+        isEventCompleted,
+    } = useEventEditPermissions({
         programId,
         stage: programStage,
-        eventStatus: loadedValues?.eventContainer?.event?.status,
+        eventStatus,
         occurredAtClient: convertFormToClient(loadedValues?.dataEntryValues?.occurredAt, dataElementTypes.DATE) as string,
         completedAtClient: loadedValues?.eventContainer?.event?.completedAt,
         scheduledAtClient: loadedValues?.eventContainer?.event?.scheduledAt,
     });
-    const { eventLabel } = useTermLabel([LabelKeys.eventSingular], { stageId: programStage.id });
+    const showCompletionMenuItem = eventAccess.write && !isEditEventPage && isCompletableStatus(eventStatus);
+    const hasMenuActions = changelogEnabled || showCompletionMenuItem;
+    const { eventLabel, programStageLabel, programStagesLabel, enrollmentLabel } = useTermLabel(
+        [
+            LabelKeys.eventSingular,
+            LabelKeys.programStageSingular,
+            LabelKeys.programStagePlural,
+            LabelKeys.enrollmentSingular,
+        ],
+        { stageId: programStage.id },
+    );
+    const readOnlyMessage = getReadOnlyMessage({
+        programWriteAccess: eventAccess.write,
+        trackedEntityTypeWriteAccess: true,
+        programStageWriteAccess: canEditProgramStage,
+        trackedEntityName: undefined,
+        multipleStages: false,
+        isEventBlockedByExpiry,
+        isEventBlockedByCompletion,
+        isEventCompleted,
+        canToggleCompletion,
+        trackedEntityInactive: false,
+        enrollmentLabel,
+        programStageLabel,
+        programStagesLabel,
+        eventLabel,
+    });
     const onSaveExternal = useCallback(() => {
         removeEventChangelogQueries(queryClient, eventId);
         onBackToAllEvents();
     }, [eventId, queryClient, onBackToAllEvents]);
+    const onCompletionStatusSuccess = useCallback(() => {
+        dispatch(changeEventFromUrl(eventId, pageKeys.VIEW_EVENT));
+        // Dispatched after the reload, which resets the page state, so the working list refreshes on back
+        dispatch(eventStatusUpdated(eventId));
+    }, [dispatch, eventId]);
 
     if (error) {
         return error.errorComponent;
@@ -138,7 +181,7 @@ const EventDetailsSectionPlain = (props: PlainProps & { classes: any }) => {
                         {i18n.t('Edit {{eventLabel}}', { eventLabel })}
                     </Button>
                 </div>}
-            {changelogEnabled &&
+            {hasMenuActions &&
                 <OverflowButton
                     open={actionsIsOpen}
                     onClick={() => setActionsIsOpen(prev => !prev)}
@@ -152,10 +195,24 @@ const EventDetailsSectionPlain = (props: PlainProps & { classes: any }) => {
                             maxWidth="250px"
                             dataTest="event-program-event-overflow-menu"
                         >
-                            <ChangelogMenuItem
-                                onOpenChangelog={() => setChangeLogIsOpen(true)}
-                                onClose={() => setActionsIsOpen(false)}
-                            />
+                            {changelogEnabled && (
+                                <ChangelogMenuItem
+                                    onOpenChangelog={() => setChangeLogIsOpen(true)}
+                                    onClose={() => setActionsIsOpen(false)}
+                                />
+                            )}
+                            {changelogEnabled && showCompletionMenuItem && <MenuDivider />}
+                            {showCompletionMenuItem && (
+                                <CompletionMenuItem
+                                    eventId={eventId}
+                                    eventStatus={eventStatus}
+                                    stageId={programStage.id}
+                                    onSuccess={onCompletionStatusSuccess}
+                                    onClose={() => setActionsIsOpen(false)}
+                                    canToggleCompletion={canToggleCompletion}
+                                    readOnlyMessage={readOnlyMessage}
+                                />
+                            )}
                         </FlyoutMenu>
                     )}
                 />}
