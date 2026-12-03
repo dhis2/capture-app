@@ -1,4 +1,4 @@
-import { useEffect, useRef } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { useDispatch, useSelector } from 'react-redux';
 import { getApplicableRuleEffectsForTrackerProgram } from '../../../../../rules';
 import type { TrackerProgram } from '../../../../../metaData';
@@ -20,19 +20,26 @@ export const useEnrollmentScopeRuleEffects = ({
     program,
     apiEnrollment,
     apiAttributeValues,
-}: Input) => {
+}: Input): boolean => {
     const dispatch = useDispatch();
     const domainAligned = useSelector(({ enrollmentDomain }: any) =>
         Boolean(enrollmentId) && enrollmentDomain?.enrollmentId === enrollmentId);
     const hasFreshEffectsOnMount = useSelector(({ enrollmentDomain }: any) =>
-        enrollmentDomain?.enrollmentId === enrollmentId && enrollmentDomain?.ruleEffects != null);
+        Boolean(enrollmentDomain?.enrollmentPageStatus) &&
+        enrollmentDomain.enrollmentId === enrollmentId &&
+        enrollmentDomain.ruleEffects != null,
+    );
     const shouldSkipInitialRun = useRef(hasFreshEffectsOnMount);
+    const [rulesReady, setRulesReady] = useState(shouldSkipInitialRun.current);
     const attributeValues = useAttributeValuesForRules(program, apiAttributeValues);
     const enrollmentData = useEnrollmentData(apiEnrollment);
     const otherEvents = useEventsData(apiEnrollment, program);
 
     useEffect(() => {
-        if (!domainAligned || !orgUnit || !attributeValues || !enrollmentData || !otherEvents) return;
+        if (!domainAligned || !orgUnit || !attributeValues || !enrollmentData || !otherEvents) {
+            setRulesReady(false);
+            return;
+        }
         if (shouldSkipInitialRun.current) {
             shouldSkipInitialRun.current = false;
             return;
@@ -45,5 +52,8 @@ export const useEnrollmentScopeRuleEffects = ({
             enrollmentData,
         });
         dispatch(setEnrollmentRuleEffects(effects));
-    }, [dispatch, domainAligned, attributeValues, enrollmentData, orgUnit, otherEvents, program]);
+        setRulesReady(true);
+    }, [dispatch, setRulesReady, domainAligned, attributeValues, enrollmentData, orgUnit, otherEvents, program]);
+
+    return rulesReady;
 };

@@ -36,11 +36,11 @@ const EnrollmentQuickActionsComponentPlain = ({
 
     const hiddenProgramStageIds = useSelector(selectEnrollmentHiddenProgramStageIds);
 
-    const stagesWithEventCount = useMemo(() => stages.map((stage) => {
+    const stagesWithEventCount = useMemo(() => (stages ? stages.map((stage) => {
         const mutatedStage = { ...stage };
         mutatedStage.eventCount = countNonSkippedEvents(events, stage.id);
         return mutatedStage;
-    }), [events, stages]);
+    }) : []), [events, stages]);
 
     const noStageAvailable = useMemo(
         () =>
