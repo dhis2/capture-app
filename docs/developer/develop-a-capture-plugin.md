@@ -46,7 +46,7 @@ module.exports = {
 };
 ```
 
-Use `CAPTURE_FORM_FIELD`, `CAPTURE_TRACKER_ENROLLMENT` or `TRACKER_BULK_DATA_ENTRY`. The Capture app does not read this value; it is a convention that describes the plugin in `/api/apps` and on the App Hub. The value must only contain `A-Z`, `0-9`, `-` and `_`.
+Use `CAPTURE_FORM_FIELD`, `CAPTURE_ENROLLMENT` or `TRACKER_BULK_DATA_ENTRY`. The Capture app does not read this value; it is a convention that describes the plugin in `/api/apps` and on the App Hub. The value must only contain `A-Z`, `0-9`, `-` and `_`.
 
 ## Step 3: Develop your plugin
 
