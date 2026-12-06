@@ -1,3 +1,17 @@
+## [107.9.10](https://github.com/dhis2/capture-app/compare/v107.9.9...v107.9.10) (2026-11-30)
+
+
+### Bug Fixes
+
+* [DHIS2-22198] make strings with trailing colon translatable ([#4860](https://github.com/dhis2/capture-app/issues/4860)) ([000d99b](https://github.com/dhis2/capture-app/commit/000d99bd1539ae802f694cd77b7be14e4e7abb2d))
+
+## [107.9.9](https://github.com/dhis2/capture-app/compare/v107.9.8...v107.9.9) (2026-11-30)
+
+
+### Bug Fixes
+
+* [DHIS2-22619] Pin Chrome to 157 in Cypress CI workflows ([#4858](https://github.com/dhis2/capture-app/issues/4858)) ([c4257a2](https://github.com/dhis2/capture-app/commit/c4257a2afede5b98663f17eb0f958a3cd81b4669))
+
 ## [107.9.8](https://github.com/dhis2/capture-app/compare/v107.9.7...v107.9.8) (2026-11-25)
 
 
