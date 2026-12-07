@@ -1,3 +1,15 @@
+# [107.10.0](https://github.com/dhis2/capture-app/compare/v107.9.10...v107.10.0) (2026-12-07)
+
+
+### Bug Fixes
+
+* [DHIS2-22641] DATETIME values without timezone ([#4787](https://github.com/dhis2/capture-app/issues/4787)) ([5ac276a](https://github.com/dhis2/capture-app/commit/5ac276a697e64ac8a268346cf95e661a3214168c))
+
+
+### Features
+
+* [DHIS2-19171] Org unit selector in registration form ([#4825](https://github.com/dhis2/capture-app/issues/4825)) ([23f2a7e](https://github.com/dhis2/capture-app/commit/23f2a7e80df3e3e90d8f65a969af6360e673a43a))
+
 ## [107.9.10](https://github.com/dhis2/capture-app/compare/v107.9.9...v107.9.10) (2026-11-30)
 
 
