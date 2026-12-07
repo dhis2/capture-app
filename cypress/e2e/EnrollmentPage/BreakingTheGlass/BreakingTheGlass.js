@@ -55,7 +55,14 @@ const clickSave = () => {
     cy.get('[data-test="create-and-link-button"]')
         .contains('Save person')
         .click();
-    // Wait for enrollment dashboard
+
+    cy.get('body').then($body => {
+        if ($body.find('[data-test="dhis2-uicore-modal"]').text().includes('Some operations are still running')) {
+            cy.get('[data-test="dhis2-uicore-modal"]', { timeout: 30000 })
+                .should('not.exist');
+        }
+    });
+
     cy.get('[data-test="profile-widget"]')
         .contains('Person profile')
         .should('exist');
