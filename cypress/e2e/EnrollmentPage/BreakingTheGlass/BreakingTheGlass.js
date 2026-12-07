@@ -1,5 +1,6 @@
 import { Given, When, Then, After, defineStep as And } from '@badeball/cypress-cucumber-preprocessor';
 import '../sharedSteps';
+import { waitIfAsyncOperationsAreRunning } from '../../../support/formUtils';
 
 const clearTestTei = () =>
     cy.buildApiUrl('tracker', 'trackedEntities?filter=w75KJ2mc4zz:like:Breaking&filter=zDhUuAYrxNC:like:TheGlass&trackedEntityType=nEenWmSyUEp&page=1&pageSize=5&orgUnitMode=ACCESSIBLE')
@@ -52,17 +53,13 @@ And('you create a new tei in Child programme from Ngelehun CHC', () => {
 });
 
 const clickSave = () => {
-    cy.get('[data-test="create-and-link-button"]')
+    const clickSaveButton = () => cy.get('[data-test="create-and-link-button"]')
         .contains('Save person')
         .click();
 
-    cy.get('body').then($body => {
-        if ($body.find('[data-test="dhis2-uicore-modal"]').text().includes('Some operations are still running')) {
-            cy.get('[data-test="dhis2-uicore-modal"]', { timeout: 30000 })
-                .should('not.exist');
-        }
-    });
-
+    clickSaveButton();
+    waitIfAsyncOperationsAreRunning(clickSaveButton);
+    // Wait for enrollment dashboard
     cy.get('[data-test="profile-widget"]')
         .contains('Person profile')
         .should('exist');
