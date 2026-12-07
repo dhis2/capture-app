@@ -5,8 +5,8 @@ msgstr ""
 "Content-Type: text/plain; charset=utf-8\n"
 "Content-Transfer-Encoding: 8bit\n"
 "Plural-Forms: nplurals=2; plural=(n != 1)\n"
-"POT-Creation-Date: 2026-11-04T09:17:28.040Z\n"
-"PO-Revision-Date: 2026-11-04T09:17:28.040Z\n"
+"POT-Creation-Date: 2026-11-16T13:51:51.527Z\n"
+"PO-Revision-Date: 2026-11-16T13:51:51.527Z\n"
 
 msgid "The application could not be loaded."
 msgstr "The application could not be loaded."
@@ -350,10 +350,20 @@ msgstr ""
 "Would you like to complete the {{enrollmentLabel}} and all active "
 "{{eventsLabel}} as well?"
 
+msgid "The following {{eventsLabel}} will be completed{{escape}}"
+msgstr "The following {{eventsLabel}} will be completed{{escape}}"
+
 msgid "{{count}} {{eventLabel}} in {{programStageName}}"
 msgid_plural "{{count}} {{eventLabel}} in {{programStageName}}"
 msgstr[0] "{{count}} {{eventLabel}} in {{programStageName}}"
 msgstr[1] "{{count}} {{eventsLabel}} in {{programStageName}}"
+
+msgid ""
+"The following {{eventsLabel}} will not be completed due to lack of "
+"access{{escape}}"
+msgstr ""
+"The following {{eventsLabel}} will not be completed due to lack of "
+"access{{escape}}"
 
 msgid "Yes, complete {{enrollmentLabel}} and {{eventsLabel}}"
 msgstr "Yes, complete {{enrollmentLabel}} and {{eventsLabel}}"
@@ -416,6 +426,18 @@ msgstr "Do you want to create another {{eventLabel}}?"
 
 msgid "Yes, create new {{eventLabel}}"
 msgstr "Yes, create new {{eventLabel}}"
+
+msgid "The following errors were found{{escape}}"
+msgstr "The following errors were found{{escape}}"
+
+msgid "The following error was found{{escape}}"
+msgstr "The following error was found{{escape}}"
+
+msgid "The following warnings were found{{escape}}"
+msgstr "The following warnings were found{{escape}}"
+
+msgid "The following warning was found{{escape}}"
+msgstr "The following warning was found{{escape}}"
 
 msgid "Back to form"
 msgstr "Back to form"
@@ -954,12 +976,6 @@ msgstr "Link"
 msgid "Save as new {{trackedEntityName}}"
 msgstr "Save as new {{trackedEntityName}}"
 
-msgid "Some programs are being filtered."
-msgstr "Some programs are being filtered."
-
-msgid "Show all"
-msgstr "Show all"
-
 msgid "Program"
 msgstr "Program"
 
@@ -1172,6 +1188,9 @@ msgstr "Clear selection"
 
 msgid "No programs available."
 msgstr "No programs available."
+
+msgid "Show all"
+msgstr "Show all"
 
 msgid "Search for a program"
 msgstr "Search for a program"
@@ -2093,6 +2112,13 @@ msgid ""
 msgstr ""
 "An error occurred while loading the selected {{enrollmentsLabel}}. Please "
 "try again."
+
+msgid ""
+"Please select which {{enrollmentLabel}} statuses you want to "
+"delete{{escape}}"
+msgstr ""
+"Please select which {{enrollmentLabel}} statuses you want to "
+"delete{{escape}}"
 
 msgid "Active {{enrollmentsLabel}} ({{count}})"
 msgid_plural "Active {{enrollmentsLabel}} ({{count}})"

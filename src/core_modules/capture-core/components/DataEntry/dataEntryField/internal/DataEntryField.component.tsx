@@ -79,8 +79,8 @@ const mapStateToProps = (state: any, props: ContainerProps) => {
     const key = getDataEntryKey(props.dataEntryId, itemId);
 
     return {
-        value: state.dataEntriesFieldsValue[key][propName],
-        valueMeta: state.dataEntriesFieldsUI[key][propName],
+        value: state.dataEntriesFieldsValue[key]?.[propName],
+        valueMeta: state.dataEntriesFieldsUI[key]?.[propName],
         itemId,
         propName,
     };

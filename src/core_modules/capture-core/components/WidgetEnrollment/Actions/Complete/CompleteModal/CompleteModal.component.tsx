@@ -27,7 +27,10 @@ export const CompleteModalComponent = ({
 
                 {Object.keys(programStagesWithActiveEvents).length !== 0 && (
                     <>
-                        {i18n.t('The following {{eventsLabel}} will be completed:', { eventsLabel })}
+                        {i18n.t('The following {{eventsLabel}} will be completed{{escape}}', {
+                            eventsLabel,
+                            escape: ':',
+                        })}
                         {Object.keys(programStagesWithActiveEvents).map((key) => {
                             const { count, name } = programStagesWithActiveEvents[key];
                             return (
@@ -51,8 +54,8 @@ export const CompleteModalComponent = ({
                 {Object.keys(programStagesWithoutAccess).length !== 0 && (
                     <>
                         {i18n.t(
-                            'The following {{eventsLabel}} will not be completed due to lack of access:',
-                            { eventsLabel },
+                            'The following {{eventsLabel}} will not be completed due to lack of access{{escape}}',
+                            { eventsLabel, escape: ':' },
                         )}
                         {Object.keys(programStagesWithoutAccess).map((key) => {
                             const { count, name } = programStagesWithoutAccess[key];

@@ -15,14 +15,13 @@ export const useLifecycle = (
     selectedScopeId: string,
     dataEntryId: string,
     trackedEntityInstanceAttributes?: Array<InputAttribute>,
-    contextOrgUnit?: OrgUnit,
+    defaultOrgUnit?: OrgUnit,
     teiId?: string,
-    contextOrgUnitId?: string,
+    defaultOrgUnitReady = true,
 ) => {
     const dataEntryReadyRef = useRef(false);
     const dispatch = useDispatch();
     const program = getTrackerProgramThrowIfNotFound(selectedScopeId);
-    const defaultOrgUnitReady = !contextOrgUnitId || !!contextOrgUnit;
     const ready =
         useSelector(({ dataEntries }: any) => !!dataEntries[dataEntryId]) &&
         defaultOrgUnitReady &&
@@ -41,7 +40,7 @@ export const useLifecycle = (
     const { formValues, clientValues, formValuesReadyRef } = useFormValues({
         program,
         trackedEntityInstanceAttributes,
-        contextOrgUnit,
+        defaultOrgUnit,
         defaultOrgUnitReady,
         formFoundation,
         teiId,
@@ -62,7 +61,7 @@ export const useLifecycle = (
             dataEntryReadyRef.current = true;
             dispatch(
                 startNewEnrollmentDataEntryInitialisation({
-                    contextOrgUnit,
+                    defaultOrgUnit,
                     selectedScopeId,
                     dataEntryId,
                     formValues,
@@ -78,7 +77,7 @@ export const useLifecycle = (
         scopeType,
         dataEntryId,
         selectedScopeId,
-        contextOrgUnit,
+        defaultOrgUnit,
         defaultOrgUnitReady,
         formValuesReadyRef,
         formValues,
