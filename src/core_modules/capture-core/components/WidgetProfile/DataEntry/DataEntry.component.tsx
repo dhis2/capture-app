@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 import { Button } from '@dhis2/ui';
 import i18n from '@dhis2/d2-i18n';
 import { NoticeBoxes } from './NoticeBoxes.container';
@@ -27,6 +27,15 @@ export const DataEntryComponent = ({
     program,
 }: PlainProps) => {
     const { enrollmentLabel } = getTermLabelFromProgram([LabelKeys.enrollmentSingular], { program });
+    const pendingSave = useRef(false);
+
+    useEffect(() => {
+        if (pendingSave.current && modalState === TEI_MODAL_STATE.OPEN) {
+            pendingSave.current = false;
+            onSave();
+        }
+    }, [modalState, onSave]);
+
     return (
         <DataEntryModalWrapper
             onClose={onCancel}
@@ -44,7 +53,11 @@ export const DataEntryComponent = ({
                         </Button>
                     )}
                     {(modalState === TEI_MODAL_STATE.OPEN || modalState === TEI_MODAL_STATE.OPEN_ERROR) && (
-                        <Button onClick={onSave} primary>
+                        <Button
+                            onMouseDown={() => { pendingSave.current = true; }}
+                            onClick={() => { pendingSave.current = false; onSave(); }}
+                            primary
+                        >
                             {i18n.t('Save changes')}
                         </Button>
                     )}
