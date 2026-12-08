@@ -75,6 +75,7 @@ export const enrollmentDomainDesc = createReducerDescription(
                 ...state.enrollment,
                 enrolledAt: enrollmentDate,
             },
+            ruleEffects: null,
         }),
         [UPDATE_INCIDENT_DATE]: (state, { payload: { incidentDate } }) => ({
             ...state,
@@ -82,6 +83,7 @@ export const enrollmentDomainDesc = createReducerDescription(
                 ...state.enrollment,
                 occurredAt: incidentDate,
             },
+            ruleEffects: null,
         }),
         [UPDATE_ENROLLMENT_GEOMETRY]: (state, { payload: { geometry } }) => (state.enrollment ? {
             ...state,
@@ -105,7 +107,11 @@ export const enrollmentDomainDesc = createReducerDescription(
                     : event),
             );
 
-            return { ...state, enrollment: { ...state.enrollment, events } };
+            return {
+                ...state,
+                enrollment: { ...state.enrollment, events },
+                ruleEffects: null,
+            };
         },
         // Rollback a single event - used in EditEventDataEntry
         [ROLLBACK_ENROLLMENT_EVENT]: (state, { payload: { eventId } }) => {
@@ -113,7 +119,11 @@ export const enrollmentDomainDesc = createReducerDescription(
                 (event.event === eventId ? event.dataToRollback : event),
             );
 
-            return { ...state, enrollment: { ...state.enrollment, events } };
+            return {
+                ...state,
+                enrollment: { ...state.enrollment, events },
+                ruleEffects: null,
+            };
         },
         [COMMIT_ENROLLMENT_EVENT]: (state, { payload: { eventId } }) => {
             const events = state.enrollment?.events?.map((event) => {
@@ -128,11 +138,19 @@ export const enrollmentDomainDesc = createReducerDescription(
                 return event;
             });
 
-            return { ...state, enrollment: { ...state.enrollment, events } };
+            return {
+                ...state,
+                enrollment: { ...state.enrollment, events },
+                ruleEffects: null,
+            };
         },
         [DELETE_ENROLLMENT_EVENT]: (state, { payload: { eventId } }) => {
             const events = state.enrollment.events?.filter(event => event.event !== eventId);
-            return { ...state, enrollment: { ...state.enrollment, events } };
+            return {
+                ...state,
+                enrollment: { ...state.enrollment, events },
+                ruleEffects: null,
+            };
         },
         [DELETE_ENROLLMENT_EVENT_RELATIONSHIP]: (state, { payload: { relationshipId } }) => {
             const events = state.enrollment.events?.reduce((acc, event) => {
@@ -142,7 +160,11 @@ export const enrollmentDomainDesc = createReducerDescription(
                 return [...acc, { ...event, relationships }];
             }, []);
 
-            return { ...state, enrollment: { ...state.enrollment, events } };
+            return {
+                ...state,
+                enrollment: { ...state.enrollment, events },
+                ruleEffects: null,
+            };
         },
         [UPDATE_ENROLLMENT_EVENT_STATUS]: (state, { payload: { eventId, status, updatedAt } }) => {
             const events = state.enrollment.events?.map(event =>
@@ -151,7 +173,11 @@ export const enrollmentDomainDesc = createReducerDescription(
                     : event),
             );
 
-            return { ...state, enrollment: { ...state.enrollment, events } };
+            return {
+                ...state,
+                enrollment: { ...state.enrollment, events },
+                ruleEffects: null,
+            };
         },
         [UPDATE_OR_ADD_ENROLLMENT_EVENTS]: (
             state,
@@ -182,6 +208,7 @@ export const enrollmentDomainDesc = createReducerDescription(
                     ...state.enrollment,
                     events: enrollmentEvents,
                 },
+                ruleEffects: null,
             };
         },
         [ADD_PERSISTED_ENROLLMENT_EVENTS]: (
@@ -190,7 +217,11 @@ export const enrollmentDomainDesc = createReducerDescription(
         ) => {
             const enrollmentEvents = [...state.enrollment.events, ...events];
 
-            return { ...state, enrollment: { ...state.enrollment, events: enrollmentEvents } };
+            return {
+                ...state,
+                enrollment: { ...state.enrollment, events: enrollmentEvents },
+                ruleEffects: null,
+            };
         },
         [ROLLBACK_ENROLLMENT_EVENTS]: (state, { payload: { events } }) => {
             const eventsToRollback = events.map(event => event.event);
@@ -204,7 +235,11 @@ export const enrollmentDomainDesc = createReducerDescription(
                 return event;
             }).filter(Boolean);
 
-            return { ...state, enrollment: { ...state.enrollment, events: enrollmentEvents } };
+            return {
+                ...state,
+                enrollment: { ...state.enrollment, events: enrollmentEvents },
+                ruleEffects: null,
+            };
         },
         [COMMIT_ENROLLMENT_EVENTS]: (state, { payload: { events } }) => {
             const comittedEventIds = events.map(event => event.uid);
@@ -215,7 +250,11 @@ export const enrollmentDomainDesc = createReducerDescription(
                 }
                 return event;
             });
-            return { ...state, enrollment: { ...state.enrollment, events: enrollmentEvents } };
+            return {
+                ...state,
+                enrollment: { ...state.enrollment, events: enrollmentEvents },
+                ruleEffects: null,
+            };
         },
         [UPDATE_ENROLLMENT_AND_EVENTS]: (state, { payload: { enrollment } }) => {
             const enrollmentToUpdate = { ...enrollment, pendingApiResponse: true, dataToRollback: state.enrollment };
@@ -241,10 +280,18 @@ export const enrollmentDomainDesc = createReducerDescription(
                             .map(event => ({ ...event, pendingApiResponse: true })),
                     );
 
-                return { ...state, enrollment: { ...state.enrollment, ...enrollmentToUpdate, events } };
+                return {
+                    ...state,
+                    enrollment: { ...state.enrollment, ...enrollmentToUpdate, events },
+                    ruleEffects: null,
+                };
             }
 
-            return { ...state, enrollment: { ...state.enrollment, ...enrollmentToUpdate } };
+            return {
+                ...state,
+                enrollment: { ...state.enrollment, ...enrollmentToUpdate },
+                ruleEffects: null,
+            };
         },
         [ROLLBACK_ENROLLMENT_AND_EVENTS]: (state, { payload: { uid } }) => {
             const enrollment = state.enrollment.dataToRollback;
@@ -259,7 +306,11 @@ export const enrollmentDomainDesc = createReducerDescription(
                 return [...acc, eventToRollback];
             }, []);
 
-            return { ...state, enrollment: { ...enrollment, events } };
+            return {
+                ...state,
+                enrollment: { ...enrollment, events },
+                ruleEffects: null,
+            };
         },
         [COMMIT_ENROLLMENT_AND_EVENTS]: (state, { payload: { eventId, uid } }) => {
             const { pendingApiResponse, dataToRollback, ...enrollmentToCommit } = state.enrollment;
@@ -274,23 +325,26 @@ export const enrollmentDomainDesc = createReducerDescription(
                 return { ...dataToCommit, event: id };
             });
 
-            return { ...state, enrollment: { ...enrollmentToCommit, events: eventsToCommit } };
+            return {
+                ...state,
+                enrollment: { ...enrollmentToCommit, events: eventsToCommit },
+                ruleEffects: null,
+            };
         },
 
         [UPDATE_ENROLLMENT_ATTRIBUTE_VALUES]: (state, { payload: { attributeValues } }) => ({
             ...state,
             attributeValues,
+            ruleEffects: null,
         }),
-        [enrollmentNoteActionTypes.ADD_ENROLLMENT_NOTE]:
-        (state, { payload: { note } }) => ({
+        [enrollmentNoteActionTypes.ADD_ENROLLMENT_NOTE]: (state, { payload: { note } }) => ({
             ...state,
             enrollment: {
                 ...state.enrollment,
                 notes: [...state.enrollment.notes, note],
             },
         }),
-        [enrollmentNoteActionTypes.REMOVE_ENROLLMENT_NOTE]:
-        (state, { payload: { noteClientId } }) => ({
+        [enrollmentNoteActionTypes.REMOVE_ENROLLMENT_NOTE]: (state, { payload: { noteClientId } }) => ({
             ...state,
             enrollment: {
                 ...state.enrollment,
@@ -304,7 +358,11 @@ export const enrollmentDomainDesc = createReducerDescription(
                 }
                 return event;
             });
-            return { ...state, enrollment: { ...state.enrollment, events } };
+            return {
+                ...state,
+                enrollment: { ...state.enrollment, events },
+                ruleEffects: null,
+            };
         },
         [editEventActionTypes.DELETE_EVENT_DATA_ENTRY_SUCCEEDED]: (state, { meta: { eventId } }) => {
             const newEnrollmentEvent = state.enrollment.events?.filter(item => item.event !== eventId);
@@ -314,6 +372,7 @@ export const enrollmentDomainDesc = createReducerDescription(
                     ...state.enrollment,
                     events: newEnrollmentEvent,
                 },
+                ruleEffects: null,
             };
         },
         [editEventActionTypes.DELETE_EVENT_DATA_ENTRY_FAILED]: (state, { meta: { eventId } }) => {
@@ -324,7 +383,11 @@ export const enrollmentDomainDesc = createReducerDescription(
                 }
                 return event;
             });
-            return { ...state, enrollment: { ...state.enrollment, events } };
+            return {
+                ...state,
+                enrollment: { ...state.enrollment, events },
+                ruleEffects: null,
+            };
         },
         // Used to determine navigation logic in the new event widget
         [newEventWidgetActionTypes.SET_SAVE_ENROLLMENT_EVENT_IN_PROGRESS]: (state, { payload }) => ({
