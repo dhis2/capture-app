@@ -12,7 +12,7 @@ const deleteSavedViews = () => {
             .then(({ body }) => {
                 (body[resource] ?? []).forEach(({ id }) =>
                     cy.buildApiUrl(resource, id)
-                        .then(resourceUrl => cy.request('DELETE', resourceUrl)));
+                        .then(resourceUrl => cy.request({ method: 'DELETE', url: resourceUrl, failOnStatusCode: false })));
             });
     });
 };

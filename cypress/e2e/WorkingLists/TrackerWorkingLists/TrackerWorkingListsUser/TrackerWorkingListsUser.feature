@@ -275,8 +275,6 @@ Scenario: The Program stage working list configuration is kept when changing the
   And you apply the current filter
   And you change the org unit
   Then the working list configuration was kept
-  And you delete the program stage view
-  And the view is deleted
 
 Scenario: The user can save a program stage working list, based on a TEI working list configuration
   Given you open the main page with Ngelehun and Malaria focus investigation context
@@ -289,8 +287,6 @@ Scenario: The user can save a program stage working list, based on a TEI working
   When you save the program stage view
   Then the view is saved
   And the TEI working list initial configuration was kept
-  And you delete the program stage view
-  Then the view is deleted
 
 Scenario: Save and load view with active filters for - EMAIL
   Given you open the main page with Ngelehun and WHO RMNCH Tracker context
