@@ -57,7 +57,6 @@ const clickSave = () => {
         .contains('Save person')
         .click();
 
-    clickSaveButton();
     waitIfAsyncOperationsAreRunning(clickSaveButton);
     // Wait for enrollment dashboard
     cy.get('[data-test="profile-widget"]')

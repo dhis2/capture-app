@@ -61,7 +61,6 @@ Given('you add a new tracked entity in the Malaria focus investigation program',
         .type(`Local id-${Math.round((new Date()).getTime() / 1000)}`)
         .blur();
     const clickSaveFocusArea = () => cy.contains('Save focus area').click();
-    clickSaveFocusArea();
     waitIfAsyncOperationsAreRunning(clickSaveFocusArea);
     cy.url().should('include', 'enrollmentEventEdit?');
 });

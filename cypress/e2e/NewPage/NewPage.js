@@ -442,7 +442,6 @@ And('you fill in a unique first name', () => {
 
 And(/^you click the save (.*) submit button$/, (TEType) => {
     const clickSaveButton = () => cy.contains(`Save ${TEType}`).click();
-    clickSaveButton();
     waitIfAsyncOperationsAreRunning(clickSaveButton);
 });
 
@@ -454,7 +453,6 @@ Then('you see the possible duplicates modal', () => {
 
 Then('you submit the form again from the duplicates modal', () => {
     const clickSaveAsNew = () => cy.get('[data-test="create-as-new-person"]').contains('Save as new').click();
-    clickSaveAsNew();
     waitIfAsyncOperationsAreRunning(clickSaveAsNew);
 });
 
