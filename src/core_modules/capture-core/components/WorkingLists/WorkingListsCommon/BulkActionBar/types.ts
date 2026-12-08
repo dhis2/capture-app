@@ -13,6 +13,7 @@ export type ValidationReport = {
 
 export type ValidationReportContainer = {
     validationReport: ValidationReport;
+    stats?: { deleted: number };
 };
 
 export type ErrorReportHrefResolver = (errorReport: ErrorReport) => string | null;

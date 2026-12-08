@@ -133,23 +133,23 @@ export const useBulkDeleteEnrollments = ({
     );
 
     const mutationFn = useCallback(
-        () => dataEngine.mutate({
-            resource: 'tracker?async=false&importStrategy=DELETE',
+        ({ statusToDelete: statuses }: { statusToDelete: StatusToDelete }) => dataEngine.mutate({
+            resource: 'tracker?async=false&importStrategy=DELETE&atomicMode=OBJECT',
             type: 'create',
             data: {
                 enrollments: (enrollments ?? [])
-                    .filter(({ status }) => status && statusToDelete[status.toLowerCase() as keyof StatusToDelete])
+                    .filter(({ status }) => status && statuses[status.toLowerCase() as keyof StatusToDelete])
                     .map(({ enrollment }) => ({ enrollment })),
             },
         }) as Promise<any>,
-        [dataEngine, enrollments, statusToDelete],
+        [dataEngine, enrollments],
     );
 
     const {
-        mutate: deleteEnrollments,
+        mutate: mutateDeleteEnrollments,
         isPending,
         validationError,
-    } = useBulkMutationWithValidation<any, void>({
+    } = useBulkMutationWithValidation<any, { statusToDelete: StatusToDelete }>({
         mutationFn,
         active: isModalOpen,
         onSuccess: () => {
@@ -157,10 +157,10 @@ export const useBulkDeleteEnrollments = ({
             onUpdateList();
             setIsModalOpen(false);
         },
-        onPartialSuccess: (report) => {
+        onPartialSuccess: (report, { statusToDelete: statuses }) => {
             const failedEnrollmentUids = new Set(report.validationReport.errorReports.map(e => e.uid));
             const fullyDeletedTeiIds = findFullyDeletedTeiIds(
-                enrollments ?? [], statusToDelete, failedEnrollmentUids,
+                enrollments ?? [], statuses, failedEnrollmentUids,
             );
             removeRowsFromSelection(fullyDeletedTeiIds);
             queryClient.removeQueries([ReactQueryAppNamespace, ...QueryKey]);
@@ -179,6 +179,11 @@ export const useBulkDeleteEnrollments = ({
             });
         },
     });
+
+    const deleteEnrollments = useCallback(
+        () => mutateDeleteEnrollments({ statusToDelete }),
+        [mutateDeleteEnrollments, statusToDelete],
+    );
 
     const enrollmentIdToTeiId = useMemo(
         () => buildEnrollmentIdToTeiIdMap(enrollments ?? []),
