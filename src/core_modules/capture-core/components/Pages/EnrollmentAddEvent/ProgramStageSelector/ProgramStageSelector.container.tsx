@@ -4,6 +4,7 @@ import i18n from '@dhis2/d2-i18n';
 import log from 'loglevel';
 import { errorCreator } from 'capture-core-utils';
 import { ProgramStageSelectorComponent } from './ProgramStageSelector.component';
+import { LoadingMaskElementCenter } from '../../../LoadingMasks';
 import { Widget } from '../../../Widget';
 import {
     useCommonEnrollmentDomainData,
@@ -35,10 +36,10 @@ export const ProgramStageSelector = ({ programId, orgUnitId, teiId, enrollmentId
         isError: programError,
     } = useProgramFromIndexedDB(programId);
 
-    const { orgUnit } = useCoreOrgUnit(ownerOrgUnitId);
+    const { orgUnit, error: orgUnitError } = useCoreOrgUnit(ownerOrgUnitId);
     const programRules = useTrackerProgram(programId);
 
-    useEnrollmentScopeRuleEffects({
+    const rulesReady = useEnrollmentScopeRuleEffects({
         enrollmentId,
         orgUnit,
         program: programRules,
@@ -48,13 +49,13 @@ export const ProgramStageSelector = ({ programId, orgUnitId, teiId, enrollmentId
     const hiddenProgramStageIds = useSelector(selectEnrollmentHiddenProgramStageIds);
 
     useEffect(() => {
-        if (enrollmentsError || programError) {
+        if (enrollmentsError || programError || orgUnitError) {
             log.error(errorCreator('Enrollment page could not be loaded')({
                 enrollmentsError,
                 programError,
             }));
         }
-    }, [enrollmentsError, programError]);
+    }, [enrollmentsError, programError, orgUnitError]);
 
     const programStages = useMemo(() => !programLoading &&
         program?.programStages?.reduce((accStage: any, currentStage: any) => {
@@ -107,7 +108,7 @@ export const ProgramStageSelector = ({ programId, orgUnitId, teiId, enrollmentId
 
     return (
         <>
-            {program ?
+            {program &&
                 <Widget
                     header={i18n.t('Choose a {{programStageLabel}} for a new {{eventLabel}}', {
                         programStageLabel,
@@ -115,14 +116,21 @@ export const ProgramStageSelector = ({ programId, orgUnitId, teiId, enrollmentId
                     })}
                     noncollapsible
                 >
-                    <ProgramStageSelectorComponent
-                        programStages={availableStages}
-                        programId={programId}
-                        onSelectProgramStage={onSelectProgramStage}
-                        onCancel={onCancel}
-                    />
+                    {rulesReady ?
+                        <ProgramStageSelectorComponent
+                            programStages={availableStages}
+                            programId={programId}
+                            onSelectProgramStage={onSelectProgramStage}
+                            onCancel={onCancel}
+                        />
+                        : <LoadingMaskElementCenter />
+                    }
                 </Widget>
-                : i18n.t('{{programStagesLabel}} could not be loaded', { programStagesLabel })}
+            }
+            {!program && (programLoading ?
+                <LoadingMaskElementCenter /> :
+                i18n.t('{{programStagesLabel}} could not be loaded', { programStagesLabel }))
+            }
         </>
     );
 };
