@@ -43,6 +43,7 @@ Scenario: Show only teis with active enrollments and unassinged events using the
   And the list should display teis with an active enrollment and unassinged events
   And rows per page should be set to 15
   And for a tracker program the page navigation should show that you are on the first page
+
 Scenario: Show only teis with first name containig John using the filter
   Given you open the main page with Ngelehun and child programe context
   When you set the first name filter to John

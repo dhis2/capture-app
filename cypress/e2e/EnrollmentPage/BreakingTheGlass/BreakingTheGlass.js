@@ -1,26 +1,25 @@
 import { Given, When, Then, After, defineStep as And } from '@badeball/cypress-cucumber-preprocessor';
 import '../sharedSteps';
 import { waitIfAsyncOperationsAreRunning } from '../../../support/formUtils';
+import { asAdmin } from '../../../support/apiUtils';
 
 const clearTestTei = () =>
     cy.buildApiUrl('tracker', 'trackedEntities?filter=w75KJ2mc4zz:like:Breaking&filter=zDhUuAYrxNC:like:TheGlass&trackedEntityType=nEenWmSyUEp&page=1&pageSize=5&orgUnitMode=ACCESSIBLE')
-        .then(url => cy.request(url))
+        .then(url => cy.request({ url, auth: asAdmin() }))
         .then(({ body }) => {
-            const apiTrackedEntities = body.trackedEntities || body.instances || [];
-            return apiTrackedEntities.forEach(({ trackedEntity }) =>
-                cy
-                    .buildApiUrl('tracker?async=false&importStrategy=DELETE')
-                    .then(trackedEntityUrl => cy.request('POST', trackedEntityUrl, { trackedEntities: [{ trackedEntity }] })),
-            );
+            const trackedEntities = (body.trackedEntities || body.instances || [])
+                .map(({ trackedEntity }) => ({ trackedEntity }));
+
+            if (!trackedEntities.length) {
+                return undefined;
+            }
+
+            return cy
+                .buildApiUrl('tracker?async=false&importStrategy=DELETE')
+                .then(url => cy.request({ method: 'POST', url, auth: asAdmin(), body: { trackedEntities } }));
         });
 
 After({ tags: '@with-breaking-the-glass-tei-cleanup' }, () => {
-    // The scenario ends logged in as the search-scope-only user, which cannot delete the tei.
-    cy.loginByApi({
-        username: Cypress.env('dhis2Username'),
-        password: Cypress.env('dhis2Password'),
-        baseUrl: Cypress.env('dhis2BaseUrl'),
-    });
     clearTestTei();
 });
 
