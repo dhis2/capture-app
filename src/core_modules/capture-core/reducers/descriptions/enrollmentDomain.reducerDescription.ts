@@ -54,6 +54,7 @@ export const enrollmentDomainDesc = createReducerDescription(
             enrollmentId: enrollment?.enrollment,
             inactive,
             ownerOrgUnitId,
+            ruleEffects: null,
             ruleEffectsReady: false,
         }),
         [SET_ENROLLMENT_RULE_EFFECTS]: (state, { payload: { rulesEffects } }) => ({
@@ -64,6 +65,7 @@ export const enrollmentDomainDesc = createReducerDescription(
         [UPDATE_ENROLLMENT_OWNER_ORG_UNIT]: (state, { payload: { ownerOrgUnitId } }) => ({
             ...state,
             ownerOrgUnitId,
+            ruleEffects: null,
             ruleEffectsReady: false,
         }),
         [SET_TRACKED_ENTITY_INACTIVE_STATUS]: (state, { payload: { inactive } }) => ({
