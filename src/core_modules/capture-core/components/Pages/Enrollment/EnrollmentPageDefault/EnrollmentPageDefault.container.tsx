@@ -96,7 +96,7 @@ export const EnrollmentPageDefault = () => {
         ));
     }
 
-    useEnrollmentScopeRuleEffects({
+    const rulesReady = useEnrollmentScopeRuleEffects({
         enrollmentId,
         orgUnit: ownerOrgUnit,
         program,
@@ -204,7 +204,7 @@ export const EnrollmentPageDefault = () => {
                 orgUnitId={orgUnitId}
                 ownerOrgUnitId={ownerOrgUnitId}
                 program={program}
-                stages={stages}
+                stages={rulesReady ? stages : undefined}
                 events={enrollment?.events}
                 enrollmentId={enrollmentId}
                 onAddNew={onAddNew}

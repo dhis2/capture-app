@@ -6,6 +6,8 @@ import { setEnrollmentRuleEffects } from '../enrollment.actions';
 import { useAttributeValuesForRules, useEnrollmentData, useEventsData } from './rulesExecutionData';
 import type { AttributeValue, EnrollmentData } from '../useCommonEnrollmentDomainData';
 
+let ruleEngineRun = 0;
+
 type Input = {
     enrollmentId?: string;
     orgUnit?: any;
@@ -20,16 +22,17 @@ export const useEnrollmentScopeRuleEffects = ({
     program,
     apiEnrollment,
     apiAttributeValues,
-}: Input) => {
+}: Input): boolean => {
     const dispatch = useDispatch();
     const domainAligned = useSelector(({ enrollmentDomain }: any) =>
         Boolean(enrollmentId) && enrollmentDomain?.enrollmentId === enrollmentId);
-    const hasFreshEffectsOnMount = useSelector(({ enrollmentDomain }: any) =>
-        enrollmentDomain?.enrollmentId === enrollmentId && enrollmentDomain?.ruleEffects != null);
-    const shouldSkipInitialRun = useRef(hasFreshEffectsOnMount);
+    const rulesReady = useSelector(({ enrollmentDomain }: any) =>
+        (domainAligned ? !!enrollmentDomain.ruleEffects : false));
+    const shouldSkipInitialRun = useRef(rulesReady);
     const attributeValues = useAttributeValuesForRules(program, apiAttributeValues);
     const enrollmentData = useEnrollmentData(apiEnrollment);
     const otherEvents = useEventsData(apiEnrollment, program);
+    const ruleEngineRunRef = useRef(ruleEngineRun);
 
     useEffect(() => {
         if (!domainAligned || !orgUnit || !attributeValues || !enrollmentData || !otherEvents) return;
@@ -37,13 +40,19 @@ export const useEnrollmentScopeRuleEffects = ({
             shouldSkipInitialRun.current = false;
             return;
         }
-        const effects = getApplicableRuleEffectsForTrackerProgram({
-            program,
-            orgUnit,
-            otherEvents,
-            attributeValues,
-            enrollmentData,
-        });
-        dispatch(setEnrollmentRuleEffects(effects));
+        if (ruleEngineRunRef.current === ruleEngineRun) {
+            ruleEngineRun += 1;
+            const effects = getApplicableRuleEffectsForTrackerProgram({
+                program,
+                orgUnit,
+                otherEvents,
+                attributeValues,
+                enrollmentData,
+            });
+            dispatch(setEnrollmentRuleEffects(effects));
+        }
+        ruleEngineRunRef.current = ruleEngineRun;
     }, [dispatch, domainAligned, attributeValues, enrollmentData, orgUnit, otherEvents, program]);
+
+    return rulesReady;
 };
