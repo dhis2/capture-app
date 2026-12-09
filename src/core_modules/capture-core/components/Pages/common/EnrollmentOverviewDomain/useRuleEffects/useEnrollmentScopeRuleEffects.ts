@@ -27,7 +27,7 @@ export const useEnrollmentScopeRuleEffects = ({
     const domainAligned = useSelector(({ enrollmentDomain }: any) =>
         Boolean(enrollmentId) && enrollmentDomain?.enrollmentId === enrollmentId);
     const rulesReady = useSelector(({ enrollmentDomain }: any) =>
-        (domainAligned ? !!enrollmentDomain.ruleEffects : false));
+        (domainAligned ? enrollmentDomain.ruleEffectsReady : false));
     const shouldSkipInitialRun = useRef(rulesReady);
     const attributeValues = useAttributeValuesForRules(program, apiAttributeValues);
     const enrollmentData = useEnrollmentData(apiEnrollment);
