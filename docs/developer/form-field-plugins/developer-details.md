@@ -167,6 +167,7 @@ type SetContextFieldValueProps = {
 
 export type IFormFieldPluginProps = {
     ownerOrgUnitId: string | undefined;
+    orgUnitId: string | undefined; // Deprecated, see "Org units" below
     programId: string | undefined;
     programStageId: string | undefined;
     enrollmentId: string | undefined;
@@ -191,6 +192,20 @@ A plugin can read two different org units:
 - **`props.values.orgUnit`** — the org unit set in the form itself (the widget value). This is the org unit the record will be saved under.
 
 Both exist because an enrollment can be owned by one org unit while its events happen in another. Use `ownerOrgUnitId` when you need the TEI's home; use `values.orgUnit?.id` when you need the current form value.
+
+:::warning Deprecated
+`props.orgUnitId` is deprecated and will be removed in a future major version. It is the org unit selected in the top bar, which is the user's working context and not a form value:
+
+| | `props.orgUnitId` (deprecated) | `props.values.orgUnit` |
+|---|---|---|
+| What it is | The org unit selected in the top bar | The org unit set in the form |
+| Shape | An id | `{ id, name, path }` |
+| Follows the form's org unit field | No | Yes |
+| Is the org unit the record is saved under | Not necessarily | Yes |
+| Can be undefined | Yes, when no org unit is selected in the top bar | Yes, until the user has set an org unit in the form |
+
+Use `props.values.orgUnit?.id` instead, or `props.ownerOrgUnitId` if you need the enrollment owner.
+:::
 
 ### What each page exposes
 

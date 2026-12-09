@@ -25,6 +25,7 @@ These are the props that an enrollment plugin can expect:
 type EnrollmentPluginProps = {
     programId: string;
     ownerOrgUnitId: string;
+    orgUnitId?: string; // Deprecated, see below
     enrollmentId: string;
     teiId: string;
     programStageId?: string;
@@ -33,4 +34,8 @@ type EnrollmentPluginProps = {
 }
 ```
 
-`ownerOrgUnitId` is the enrollment owner, where the tracked entity currently belongs. It changes when the tracked entity is transferred. It replaces the earlier `orgUnitId` prop.
+`ownerOrgUnitId` is the enrollment owner, where the tracked entity currently belongs. It changes when the tracked entity is transferred.
+
+:::warning Deprecated
+`orgUnitId` is deprecated and will be removed in a future major version. It is the org unit selected in the top bar, which is the user's working context and not necessarily the org unit of the enrollment. It can be undefined. Use `ownerOrgUnitId` instead.
+:::

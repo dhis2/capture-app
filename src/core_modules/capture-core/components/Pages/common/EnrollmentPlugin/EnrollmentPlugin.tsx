@@ -10,6 +10,8 @@ export type EnrollmentPluginProps = {
     eventId?: string;
     teiId?: string;
     ownerOrgUnitId?: string;
+    /** @deprecated The top bar org unit. Plugins should use ownerOrgUnitId */
+    orgUnitId?: string;
 };
 
 export const EnrollmentPlugin = ({ pluginSource, ...passOnProps }: EnrollmentPluginProps) => {

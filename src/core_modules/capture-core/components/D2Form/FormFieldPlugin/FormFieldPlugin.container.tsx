@@ -6,6 +6,7 @@ import { usePluginCallbacks } from './hooks/usePluginCallbacks';
 import { usePluginValues } from './hooks/usePluginValues';
 import { useFormFieldPluginContextIds } from './FormFieldPluginContextIds';
 import { formatPluginConfig } from './formatPluginConfig';
+import { useLocationQuery } from '../../../utils/routing';
 
 export const FormFieldPlugin = (props: ContainerProps) => {
     const {
@@ -20,6 +21,7 @@ export const FormFieldPlugin = (props: ContainerProps) => {
     const metadataByPluginId = useMemo(() => Object.fromEntries(fieldsMetadata), [fieldsMetadata]);
     const configuredPluginIds = useMemo(() => Object.keys(metadataByPluginId), [metadataByPluginId]);
     const contextIds = useFormFieldPluginContextIds();
+    const { orgUnitId } = useLocationQuery();
 
     const { pluginValues, formValuesRedux } = usePluginValues(formId, metadataByPluginId, pluginContext);
     const { errors, warnings, formSubmitted } = usePluginMessages(formId, metadataByPluginId);
@@ -50,6 +52,7 @@ export const FormFieldPlugin = (props: ContainerProps) => {
     return (
         <FormFieldPluginComponent
             {...contextIds}
+            orgUnitId={orgUnitId}
             pluginSource={pluginSource}
             fieldsMetadata={formattedMetadata}
             values={pluginValues}

@@ -62,6 +62,7 @@ const getPropsForPlugin = ({
     enrollmentId,
     teiId,
     ownerOrgUnitId,
+    orgUnitId,
 }: any): Omit<EnrollmentPluginProps, 'pluginSource'> => ({
     programId: program?.id,
     programStageId: stageId ?? programStage?.id,
@@ -69,6 +70,7 @@ const getPropsForPlugin = ({
     enrollmentId,
     teiId,
     ownerOrgUnitId,
+    orgUnitId,
 });
 
 const renderPlugin = (
