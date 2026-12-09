@@ -53,6 +53,7 @@ export const ProgramStageSelector = ({ programId, orgUnitId, teiId, enrollmentId
             log.error(errorCreator('Enrollment page could not be loaded')({
                 enrollmentsError,
                 programError,
+                orgUnitError,
             }));
         }
     }, [enrollmentsError, programError, orgUnitError]);
@@ -98,13 +99,14 @@ export const ProgramStageSelector = ({ programId, orgUnitId, teiId, enrollmentId
     }, [programStages]);
 
     useEffect(() => {
+        if (!rulesReady) return;
         if (programStages && !availableStages.length) {
             onCancel();
         }
         if (availableStages.length === 1) {
             onSelectProgramStage(availableStages[0].id);
         }
-    }, [availableStages, onSelectProgramStage, onCancel, programStages]);
+    }, [availableStages, onSelectProgramStage, onCancel, programStages, rulesReady]);
 
     return (
         <>
