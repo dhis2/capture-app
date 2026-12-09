@@ -1,4 +1,4 @@
-import React, { useCallback } from 'react';
+import React, { useCallback, useRef } from 'react';
 import i18n from '@dhis2/d2-i18n';
 import log from 'loglevel';
 import { errorCreator } from 'capture-core-utils';
@@ -104,6 +104,9 @@ export const EnrollmentPageDefault = () => {
         apiAttributeValues: attributeValues,
     });
 
+    const stagesReady = useRef(false);
+    stagesReady.current = stagesReady.current || rulesReady;
+
     const outputEffects = useSelector(selectEnrollmentWidgetEffects);
     const hideWidgets = useHideWidgetByRuleLocations(program.programRules);
 
@@ -204,7 +207,7 @@ export const EnrollmentPageDefault = () => {
                 orgUnitId={orgUnitId}
                 ownerOrgUnitId={ownerOrgUnitId}
                 program={program}
-                stages={rulesReady ? stages : undefined}
+                stages={stagesReady.current ? stages : undefined}
                 events={enrollment?.events}
                 enrollmentId={enrollmentId}
                 onAddNew={onAddNew}
