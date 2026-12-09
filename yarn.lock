@@ -3129,10 +3129,15 @@
     markdown-it "^8.4.2"
     prop-types "^15.6.2"
 
-"@dhis2/data-engine@3.17.6", "@dhis2/data-engine@^3.17.6":
+"@dhis2/data-engine@3.17.6":
   version "3.17.6"
   resolved "https://registry.yarnpkg.com/@dhis2/data-engine/-/data-engine-3.17.6.tgz#d5525cd214f1ef2d9dce7cc5d9c7bba1fe173192"
   integrity sha512-+UJ3H+PFWPpUDlOkmzxw749Dv6lGjdJJfLTYS/cJQXjMnBH6PndtDAFKqEWY06ISizd9MI7Q1FAMSZpsBq5kzg==
+
+"@dhis2/data-engine@^3.18.0":
+  version "3.18.0"
+  resolved "https://registry.yarnpkg.com/@dhis2/data-engine/-/data-engine-3.18.0.tgz#17efac215c0ca0a141ef916e74e19ddf7b3dc4cd"
+  integrity sha512-Z8aEXfx812shxoWnmXfu6/wPJWlgQHSs7OE96OrZX0a0+/mz3GHge6xwUg4ha/UaJmBwC1rvuKu5GMeFQgxqZg==
 
 "@dhis2/multi-calendar-dates@^3.1.0", "@dhis2/multi-calendar-dates@^3.2.1":
   version "3.2.1"
