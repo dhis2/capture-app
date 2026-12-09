@@ -646,7 +646,14 @@
   dependencies:
     "@babel/helper-plugin-utils" "^7.8.0"
 
-"@babel/plugin-syntax-flow@^7.24.7", "@babel/plugin-syntax-flow@^7.29.7":
+"@babel/plugin-syntax-flow@^7.24.7":
+  version "7.27.1"
+  resolved "https://registry.yarnpkg.com/@babel/plugin-syntax-flow/-/plugin-syntax-flow-7.27.1.tgz#6c83cf0d7d635b716827284b7ecd5aead9237662"
+  integrity sha512-p9OkPbZ5G7UT1MofwYFigGebnrzGJacoBSQM0/6bi/PUMVE+qlWDD/OalvQKbwgQzU6dl0xAv6r4X7Jme0RYxA==
+  dependencies:
+    "@babel/helper-plugin-utils" "^7.27.1"
+
+"@babel/plugin-syntax-flow@^7.29.7":
   version "7.29.7"
   resolved "https://registry.yarnpkg.com/@babel/plugin-syntax-flow/-/plugin-syntax-flow-7.29.7.tgz#3f3278c11c896c43bf8098250819785fd1231881"
   integrity sha512-ajMX6QPcyomotqwpzhkYGxcK2i/us0rs1Qo9QvUpa+Fca0FTmqrzKrctoIYLMxcOhGZldGT/BAVkRGTWBiR8gQ==
@@ -2896,12 +2903,12 @@
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
-"@dhis2/app-adapter@12.11.10":
-  version "12.11.10"
-  resolved "https://registry.yarnpkg.com/@dhis2/app-adapter/-/app-adapter-12.11.10.tgz#7a5923ddaa1c2f5cea94f6cd50240acf294d79fd"
-  integrity sha512-/U/Hr9m+6mE6xNvb0KDt7s2fw0c3ooldnd2SQSjJ7dNAiXLb3Pj235I7lq6IUCYS0XNDl6ithXVl/U3o0kK+GA==
+"@dhis2/app-adapter@12.12.0":
+  version "12.12.0"
+  resolved "https://registry.yarnpkg.com/@dhis2/app-adapter/-/app-adapter-12.12.0.tgz#04ff1f6a5df39884e632e5c42c2faf2e3ac5d0d8"
+  integrity sha512-W/RHdWBebhHjVHsKIWWkGC8+eBtFL304BPgCJmVl4mSC8Ktr+KtXhz2te7Tw0pctpXkUSINk0RprPBhtpFoktg==
   dependencies:
-    "@dhis2/pwa" "12.11.10"
+    "@dhis2/pwa" "12.12.0"
     moment "^2.24.0"
 
 "@dhis2/app-runtime@^3.17.4", "@dhis2/app-runtime@^3.17.6":
@@ -2963,15 +2970,15 @@
   dependencies:
     prop-types "^15.7.2"
 
-"@dhis2/app-shell@12.11.10":
-  version "12.11.10"
-  resolved "https://registry.yarnpkg.com/@dhis2/app-shell/-/app-shell-12.11.10.tgz#bb2d1030b0b21cf7530909d5f7905ac9f6eaacbe"
-  integrity sha512-cMYEtPCT1we3q+vRwBe1UELb0L8YFixookgCLUIMHOt1PcS/5rUBBBdGwj3mjamFDNsi01Qa98EwY1rvtHHc8w==
+"@dhis2/app-shell@12.12.0":
+  version "12.12.0"
+  resolved "https://registry.yarnpkg.com/@dhis2/app-shell/-/app-shell-12.12.0.tgz#cb8e0e87f91f9c9fedfa434fd6fbd9dedd7bbd0b"
+  integrity sha512-HjnNgN6e2X78i5vyQX2BRGmsYff3JARfBivBvrVpEIv08EFFeNrXpdzk10dzduhD1DAPCWNI3KSGmLyhXAX9Pg==
   dependencies:
-    "@dhis2/app-adapter" "12.11.10"
+    "@dhis2/app-adapter" "12.12.0"
     "@dhis2/app-runtime" "^3.17.4"
     "@dhis2/d2-i18n" "^1.2.0"
-    "@dhis2/pwa" "12.11.10"
+    "@dhis2/pwa" "12.12.0"
     "@dhis2/ui" "^10.19.3"
     classnames "^2.2.6"
     moment "^2.29.1"
@@ -2983,9 +2990,9 @@
     typeface-roboto "^0.0.75"
 
 "@dhis2/cli-app-scripts@^12.11.10":
-  version "12.11.10"
-  resolved "https://registry.yarnpkg.com/@dhis2/cli-app-scripts/-/cli-app-scripts-12.11.10.tgz#21ba30eeb16d897e57fd72a3aaf05948f0199bc3"
-  integrity sha512-80/bU37m570//NguFqUT2sluzie9479TutVgZEV3EoSNu1FV69PItEpOdklI+d1SB/RWgxQ2f1UlRrM3GYozhQ==
+  version "12.12.0"
+  resolved "https://registry.yarnpkg.com/@dhis2/cli-app-scripts/-/cli-app-scripts-12.12.0.tgz#eecbfeb55e868b045e16fdb09bc8798bb6b757f2"
+  integrity sha512-DlCPEmoGHvoGUrRd7trVdDiNpEh/2zmuAEidTOpcxJTRdw/uvL5gZ86TZ+IxskRJmIlyZPpgI8ZE28k6MutIzQ==
   dependencies:
     "@babel/core" "^7.27.4"
     "@babel/plugin-syntax-dynamic-import" "^7.8.3"
@@ -2998,7 +3005,7 @@
     "@babel/preset-env" "^7.27.2"
     "@babel/preset-react" "^7.0.0"
     "@babel/preset-typescript" "^7.27.1"
-    "@dhis2/app-shell" "12.11.10"
+    "@dhis2/app-shell" "12.12.0"
     "@dhis2/cli-helpers-engine" "^3.2.2"
     "@jest/core" "^27.0.6"
     "@pmmmwh/react-refresh-webpack-plugin" "^0.5.4"
@@ -3141,10 +3148,10 @@
   resolved "https://registry.yarnpkg.com/@dhis2/prop-types/-/prop-types-3.1.2.tgz#65b8ad2da8cd2f72bc8b951049a6c9d1b97af3e9"
   integrity sha512-eM0jjLOWvtXWqSFp5YC4DHFpkP8Y1D2eUwGV7MBWjni+o27oesVan+oT7WHeOeLdlAd4acRJrnaaAyB4Ck1wGQ==
 
-"@dhis2/pwa@12.11.10":
-  version "12.11.10"
-  resolved "https://registry.yarnpkg.com/@dhis2/pwa/-/pwa-12.11.10.tgz#0e604cff5d4fa5c85454fc198e8dc69adb6e88a9"
-  integrity sha512-ysdOWgbhwWc0fnq2QdsSJUG5wPnY3ngf3iOhwo61Iw8Su0lesI5vcT29y8rbI8Yjp8cLQwJl/7tciz7Kki2bMw==
+"@dhis2/pwa@12.12.0":
+  version "12.12.0"
+  resolved "https://registry.yarnpkg.com/@dhis2/pwa/-/pwa-12.12.0.tgz#413152e0bf78f598c63ac5f1ea8d89b1ca39de4e"
+  integrity sha512-0YgqIjlEFmNXmgqsJiUHoy0C3gW0BXtabpa/dkkabZg5jK6UYriVU3rEDDrGiuEhLfGWYpnHLBLmx14iAgiHSw==
   dependencies:
     idb "^6.0.0"
     workbox-precaching "^7.1.0"
