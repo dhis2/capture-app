@@ -51,7 +51,11 @@ When('you select the working list called Active enrollments', () => {
         .contains('Active enrollments')
         .should('exist');
 
-    cy.intercept('GET', '**/tracker/trackedEntities**').as('getTeisWithEnrollmentStatusActive');
+    cy.intercept('GET', '**/tracker/trackedEntities**', (req) => {
+        if (req.url.includes('programStatus=ACTIVE') || req.url.includes('enrollmentStatus=ACTIVE')) {
+            req.alias = 'getTeisWithEnrollmentStatusActive';
+        }
+    });
 
     cy.get('[data-test="workinglists-template-selector-chips-container"]')
         .contains('Active enrollments')
@@ -59,8 +63,12 @@ When('you select the working list called Active enrollments', () => {
 });
 
 
-When('you apply the enrollment status filter', () => {
-    cy.intercept('GET', '**/tracker/trackedEntities**').as('getTeisWithEnrollmentStatusActive');
+When('you apply the enrollment active status filter', () => {
+    cy.intercept('GET', '**/tracker/trackedEntities**', (req) => {
+        if (req.url.includes('programStatus=ACTIVE') || req.url.includes('enrollmentStatus=ACTIVE')) {
+            req.alias = 'getTeisWithEnrollmentStatusActive';
+        }
+    });
 
     cy.get('[data-test="list-view-filter-apply-button"]')
         .click();

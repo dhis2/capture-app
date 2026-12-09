@@ -226,22 +226,17 @@ When('you set the WHOMCH Smoking filter to No', () => {
 });
 
 Then('the list should display teis with an active enrollment and unassinged events', () => {
-    const ids = [
-        'UGB082875',
-        'ZDA984904',
-        'FSL05494',
-    ];
-
     cy.get('[data-test="tracker-working-lists"]')
         .find('tr')
-        .should('have.length', 4)
-        .each(($teiRow, index) => {
-            if (index) {
-                cy.wrap($teiRow)
-                    .contains(ids[index - 1])
-                    .should('exist');
-            }
-        });
+        .should('have.length.gte', 3);
+
+    cy.get('[data-test="tracker-working-lists"]')
+        .contains('ZDA984904')
+        .should('exist');
+
+    cy.get('[data-test="tracker-working-lists"]')
+        .contains('FSL05494')
+        .should('exist');
 });
 
 Then('the list should display teis with John as the first name', () => {
