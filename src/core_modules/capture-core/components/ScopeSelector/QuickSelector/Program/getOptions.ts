@@ -1,7 +1,9 @@
-import type { Program, Icon } from '../../../../metaData';
+import type { Icon } from '../../../../metaData';
+import type { ProgramSelectorData } from '../../../../hooks/useProgramSelectorData';
+
 
 const getOptionsFromPrograms = (
-    programs: Array<Program>,
+    programs: Array<ProgramSelectorData>,
 ): Array<{
     value: string;
     label: string;
@@ -13,7 +15,7 @@ const getOptionsFromPrograms = (
         icon: program.icon,
     }));
 
-export const getOptions = (programsArray: Array<Program>, selectedOrgUnitId?: string) => {
+export const getOptions = (programsArray: Array<ProgramSelectorData>, selectedOrgUnitId?: string) => {
     const programOptions = selectedOrgUnitId
         ? getOptionsFromPrograms(
             programsArray.filter(program => program.organisationUnits[selectedOrgUnitId] && program.access.data.read),
