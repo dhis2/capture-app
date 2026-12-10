@@ -6,8 +6,6 @@ import { withStyles, WithStyles } from 'capture-core-utils/styles';
 import { useScopeInfo } from '../../../hooks/useScopeInfo';
 import { scopeTypes } from '../../../metaData';
 import { TrackedEntityInstanceDataEntry } from '../TrackedEntityInstance';
-import { useCurrentOrgUnitId } from '../../../hooks/useCurrentOrgUnitId';
-import { useOrgUnitNameWithAncestors } from '../../../metadataRetrieval/orgUnitName';
 import type { Props, PlainProps } from './TeiRegistrationEntry.types';
 import { DiscardDialog } from '../../Dialogs/DiscardDialog.component';
 import { withSaveHandler } from '../../DataEntry';
@@ -15,6 +13,7 @@ import { InfoIconText } from '../../InfoIconText';
 import { withErrorMessagePostProcessor } from '../withErrorMessagePostProcessor';
 import { withDuplicateCheckOnSave } from '../common/TEIAndEnrollment/DuplicateCheckOnSave';
 import { defaultDialogProps } from '../../Dialogs/DiscardDialog.constants';
+import { FormFieldPluginContextIdsProvider } from '../../D2Form/FormFieldPlugin';
 import { useMetadataForRegistrationForm } from '../common/TEIAndEnrollment/useMetadataForRegistrationForm';
 
 const translatedTextWithStylesForTei = (
@@ -52,13 +51,12 @@ const TeiRegistrationEntryPlain =
       isSavingInProgress,
       onCancel,
       hideProgramSelectionMessage,
+      orgUnitName,
       ...rest
   }: PlainProps & WithStyles<typeof styles>) => {
       const [showWarning, setShowWarning] = useState(false);
       const { scopeType } = useScopeInfo(selectedScopeId);
       const { formId, formFoundation } = useMetadataForRegistrationForm({ selectedScopeId });
-      const orgUnitId = useCurrentOrgUnitId();
-      const { displayName: orgUnitName } = useOrgUnitNameWithAncestors(orgUnitId);
 
       const handleOnCancel = () => {
           if (!isUserInteractionInProgress) {
@@ -73,20 +71,20 @@ const TeiRegistrationEntryPlain =
               {
                   scopeType === scopeTypes.TRACKED_ENTITY_TYPE && formId &&
                   <>
-                      <TrackedEntityInstanceDataEntry
-                          // @ts-expect-error - keeping original functionality as before ts rewrite
-                          orgUnitId={orgUnitId}
-                          formFoundation={formFoundation}
-                          trackedEntityTypeId={selectedScopeId}
-                          teiRegistrationMetadata={teiRegistrationMetadata}
-                          id={id}
-                          fieldOptions={fieldOptions}
-                          onPostProcessErrorMessage={onPostProcessErrorMessage}
-                          onGetUnsavedAttributeValues={() =>
-                              console.log('similar to the withErrorMessagePostProcessor this will come in the future')
-                          }
-                          {...rest}
-                      />
+                      <FormFieldPluginContextIdsProvider>
+                          <TrackedEntityInstanceDataEntry
+                              formFoundation={formFoundation}
+                              trackedEntityTypeId={selectedScopeId}
+                              teiRegistrationMetadata={teiRegistrationMetadata}
+                              id={id}
+                              fieldOptions={fieldOptions}
+                              onPostProcessErrorMessage={onPostProcessErrorMessage}
+                              onGetUnsavedAttributeValues={() =>
+                                  console.log('similar to the withErrorMessagePostProcessor this will come in the future')
+                              }
+                              {...rest}
+                          />
+                      </FormFieldPluginContextIdsProvider>
                       <div className={classes.actions}>
                           {
                               onSave &&
