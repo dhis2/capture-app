@@ -121,6 +121,8 @@ export type UsePluginCallbacksProps = {
 };
 
 export type ComponentProps = PluginContextIds & {
+    /** @deprecated The top bar org unit. Plugins should use values.orgUnit or ownerOrgUnitId */
+    orgUnitId: string | undefined;
     pluginSource: string;
     fieldsMetadata: FormattedMetadataByPluginId;
     formSubmitted: boolean;
