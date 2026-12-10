@@ -15,7 +15,9 @@ export const RowMenu = (props: Props) => {
         setActionsIsOpen(prev => !prev);
     };
 
-    const renderMenuItems = () => customRowMenuContents.map((content) => {
+    const isHidden = content => typeof content.hidden === 'function' && content.hidden(row);
+
+    const renderMenuItems = () => customRowMenuContents.filter(content => !isHidden(content)).map((content) => {
         const tooltipContent = typeof content.tooltipContent === 'function'
             ? content.tooltipContent(row)
             : null;
@@ -27,6 +29,14 @@ export const RowMenu = (props: Props) => {
         const isDisabled = typeof content.disabled === 'function'
             ? content.disabled(row)
             : false;
+
+        const label = typeof content.label === 'function'
+            ? content.label(row)
+            : content.label;
+
+        const icon = typeof content.icon === 'function'
+            ? content.icon(row)
+            : content.icon;
 
         return (
             <ConditionalTooltip
@@ -45,8 +55,8 @@ export const RowMenu = (props: Props) => {
                         }
                     }}
                     disabled={!content.clickHandler || !!isDisabled}
-                    label={content.label}
-                    icon={content.icon}
+                    label={label}
+                    icon={icon}
                     suffix=""
                 />
             </ConditionalTooltip>

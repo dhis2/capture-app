@@ -9,6 +9,23 @@ Feature: User interacts with a single event page view/edit form
     And you incomplete and save the event
     Then you are redirected to the main page and the event status Active is displayed in the list
 
+  Scenario: The user marks a single event complete and incomplete from the event overflow menu
+    Given you open the main page with Ngelehun and antenatal care context
+    And you open the first event in the list
+    When you click Mark complete in the event overflow menu
+    Then the event overflow menu shows Mark incomplete
+    When you click Mark incomplete in the event overflow menu
+    Then the event overflow menu shows Mark complete
+    And you go back to the main page using the breadcrumb
+    Then you are redirected to the main page and the event status Active is displayed in the list
+
+  Scenario: The user marks a single event complete and incomplete from the working list row menu
+    Given you open the main page with Ngelehun and antenatal care context
+    When you click Mark complete in the row menu of the first event in the list
+    Then the first event in the list has the status Completed
+    When you click Mark incomplete in the row menu of the first event in the list
+    Then the first event in the list has the status Active
+
   # Interacting with category combination programs
   @with-event-coc-clean-up
   Scenario: User views the event details page

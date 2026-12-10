@@ -365,8 +365,22 @@ You now have two options:
 > - The event is completed and the program stage has **Block data entry after completion** enabled.
 >
 > Users with the **Edit expired data** authority can still edit events affected by the last two cases.
+
+## Complete or reopen an event { #capture_complete_event } 
+
+You can complete an event, or reopen a completed event, in three ways:
+
+- In the edit form: click **Edit event**, check or uncheck **Complete event**, and click **Save**.
+- On the event page: click the **triple dot** button in the event details header and select **Mark complete** or **Mark incomplete**.
+- From a list: click the **triple dot** icon on the event and select **Mark complete** or **Mark incomplete**. In event programs this is the event list; in tracker programs it is the program stage list on the enrollment dashboard.
+
+> **Note**
 >
-> Reopening a completed event also requires the **Uncomplete events** authority (`F_UNCOMPLETE_EVENT`). Without it, the **Complete event** checkbox is disabled on completed events and shows the tooltip *You do not have access to uncomplete this event*.
+> Reopening a completed event requires the **Uncomplete events** authority (`F_UNCOMPLETE_EVENT`). Without it, these options are disabled on completed events and show the tooltip *You do not have access to uncomplete this event*.
+>
+> When the program stage has **Block data entry after completion** enabled, the edit form isn't available for completed events. Select **Mark incomplete** to reopen the event first.
+>
+> If an option is disabled, hover over it to see why.
 
 
 ## Delete an event { #capture_delete_event } 

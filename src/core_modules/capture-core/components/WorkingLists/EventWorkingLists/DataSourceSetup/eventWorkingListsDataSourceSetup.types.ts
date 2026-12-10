@@ -20,5 +20,6 @@ export type Props = RestProps & ExtractedProps;
 export type EventWorkingListsDataSourceSetupOutputProps = RestProps & {
     columns: EventWorkingListsColumnConfigs,
     dataSource?: DataSource,
+    records?: EventRecords,
     rowIdKey: string,
 };
