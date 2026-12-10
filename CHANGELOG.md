@@ -1,3 +1,10 @@
+## [107.10.2](https://github.com/dhis2/capture-app/compare/v107.10.1...v107.10.2) (2026-12-10)
+
+
+### Bug Fixes
+
+* [DHIS2-22727] reinstate deprecated orgUnitId prop for plugins ([#4875](https://github.com/dhis2/capture-app/issues/4875)) ([1c7c580](https://github.com/dhis2/capture-app/commit/1c7c5800d1e4a78b82d9e879242a74e633cc0ce6))
+
 ## [107.10.1](https://github.com/dhis2/capture-app/compare/v107.10.0...v107.10.1) (2026-12-08)
 
 
