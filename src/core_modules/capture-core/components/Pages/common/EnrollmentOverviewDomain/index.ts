@@ -1,4 +1,4 @@
-export type { HideWidgets, WidgetEffects } from './enrollmentOverviewDomain.types';
+export type { HideWidgets, WidgetEffects, AskToCreateNewPayload } from './enrollmentOverviewDomain.types';
 export {
     enrollmentSiteActionTypes,
     updateEnrollmentEvent,
@@ -20,6 +20,8 @@ export {
     addPersistedEnrollmentEvents,
     commitEnrollmentEvents,
     rollbackEnrollmentEvents,
+    setAskToCreateNew,
+    clearAskToCreateNew,
 } from './enrollment.actions';
 export { useCommonEnrollmentDomainData } from './useCommonEnrollmentDomainData';
 export {
