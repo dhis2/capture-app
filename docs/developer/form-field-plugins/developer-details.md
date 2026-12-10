@@ -203,8 +203,6 @@ Both exist because an enrollment can be owned by one org unit while its events h
 | Follows the form's org unit field | No | Yes |
 | Is the org unit the record is saved under | Not necessarily | Yes |
 | Can be undefined | Yes, when no org unit is selected in the top bar | Yes, until the user has set an org unit in the form |
-
-Use `props.values.orgUnit?.id` instead, or `props.ownerOrgUnitId` if you need the enrollment owner.
 :::
 
 ### What each page exposes
