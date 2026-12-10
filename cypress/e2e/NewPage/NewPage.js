@@ -1,6 +1,7 @@
 import { After, defineStep as And, Given, Then, When } from '@badeball/cypress-cucumber-preprocessor';
 import moment from 'moment';
 import { getCurrentYear } from '../../support/date';
+import { waitIfAsyncOperationsAreRunning } from '../../support/formUtils';
 
 const MALARIA_FIRST_NAME_ATTRIBUTE = 'TfdH5KvFmMy';
 const MALARIA_PROGRAM = 'qDkgAbB5Jlk';
@@ -434,8 +435,8 @@ And('you fill in a unique first name', () => {
 });
 
 And(/^you click the save (.*) submit button$/, (TEType) => {
-    cy.contains(`Save ${TEType}`)
-        .click();
+    const clickSaveButton = () => cy.contains(`Save ${TEType}`).click();
+    waitIfAsyncOperationsAreRunning(clickSaveButton);
 });
 
 Then('you see the possible duplicates modal', () => {
@@ -445,9 +446,8 @@ Then('you see the possible duplicates modal', () => {
 });
 
 Then('you submit the form again from the duplicates modal', () => {
-    cy.get('[data-test="create-as-new-person"]')
-        .contains('Save as new')
-        .click();
+    const clickSaveAsNew = () => cy.get('[data-test="create-as-new-person"]').contains('Save as new').click();
+    waitIfAsyncOperationsAreRunning(clickSaveAsNew);
 });
 
 // New person in WHO RMNCH Tracker

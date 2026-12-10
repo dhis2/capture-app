@@ -1,5 +1,6 @@
 import { After, Given, Then, When } from '@badeball/cypress-cucumber-preprocessor';
 import { login } from '../../../support/tagUtils';
+import { asAdmin } from '../../../support/apiUtils';
 import '../sharedSteps';
 
 const ORG_UNIT_ID = 'DiszpKrYNg8';
@@ -59,10 +60,6 @@ const resourceFor = listName => LIST_TYPES[OWNER_LIST_TYPES[listName]].resource;
 
 const otherUsername = () => Cypress.env(`dhis2Username_${RESTRICTED_USER}`);
 
-const asAdmin = () => ({
-    username: Cypress.env('dhis2Username'),
-    password: Cypress.env('dhis2Password'),
-});
 
 const findViewByName = resource =>
     cy.buildApiUrl(`${resource}?filter=name:eq:${VIEW_NAME}&fields=id`)
