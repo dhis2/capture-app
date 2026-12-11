@@ -23,6 +23,6 @@ export const isProgramOrganisationUnit = ({
         {
             project: cachedProgramOrgUnits => cachedProgramOrgUnits.organisationUnits[orgUnitId] || false,
         },
-    ),
+    ).catch(() => false),
     staleTime: Infinity,
 });

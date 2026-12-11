@@ -2,7 +2,8 @@ import i18n from '@dhis2/d2-i18n';
 import { ofType } from 'redux-observable';
 import type { EpicAction, ReduxStore } from 'capture-core-utils/types/global';
 import { filter, map, concatMap } from 'rxjs/operators';
-import { of } from 'rxjs';
+import { of, from } from 'rxjs';
+import { isProgramOrganisationUnit } from '../../utils/cachedDataQueries';
 import {
     lockedSelectorActionTypes,
     invalidSelectionsFromUrl,
@@ -46,7 +47,7 @@ export const setOrgUnitDataEmptyBasedOnUrlUpdateEpic = (action$: EpicAction<any>
         filter(action => !action.payload.nextProps.orgUnitId),
         map(() => setEmptyOrgUnitBasedOnUrl()));
 
-export const validateSelectionsBasedOnUrlUpdateEpic = (action$: EpicAction<any>) =>
+export const validateSelectionsBasedOnUrlUpdateEpic = (action$: EpicAction<any>, store: any, { queryClient }) =>
     action$.pipe(
         ofType(
             lockedSelectorActionTypes.FROM_URL_UPDATE_COMPLETE,
@@ -57,22 +58,25 @@ export const validateSelectionsBasedOnUrlUpdateEpic = (action$: EpicAction<any>)
             const pathname = getLocationPathname();
             return pageFetchesOrgUnitUsingTheOldWay(pathname.substring(1));
         }),
-        map(() => {
+        concatMap(() => {
             const { programId, orgUnitId } = getLocationQuery();
-
             if (programId) {
-                const program = programCollection.get(programId);
-                if (!program) {
-                    return invalidSelectionsFromUrl(i18n.t("Program doesn't exist"));
+                if (!programCollection.get(programId)) {
+                    return of(invalidSelectionsFromUrl(i18n.t("Program doesn't exist")));
                 }
-
-                if (orgUnitId && !program.organisationUnits[orgUnitId]) {
-                    const { orgUnitLabel } = getTermLabel([LabelKeys.orgUnitSingular], { programId });
-                    return invalidSelectionsFromUrl(
-                        i18n.t('Selected program is invalid for selected {{orgUnitLabel}}', { orgUnitLabel }),
+                if (orgUnitId) {
+                    return from(isProgramOrganisationUnit({ queryClient, programId, orgUnitId })
+                        .then((isProgramOrgUnit) => {
+                            if (!isProgramOrgUnit) {
+                                const { orgUnitLabel } = getTermLabel([LabelKeys.orgUnitSingular], { programId });
+                                return invalidSelectionsFromUrl(
+                                    i18n.t('Selected program is invalid for selected {{orgUnitLabel}}', { orgUnitLabel }),
+                                );
+                            }
+                            return validSelectionsFromUrl();
+                        }),
                     );
                 }
             }
-
-            return validSelectionsFromUrl();
+            return of(validSelectionsFromUrl());
         }));
