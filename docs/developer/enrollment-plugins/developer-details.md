@@ -17,20 +17,26 @@ To navigate the user to a different page, you can use the `navigate` function th
 navigate('/path/to/page');
 ```
 
+`navigate` pushes a route within the Capture app, for example `/enrollment?enrollmentId=${enrollmentId}`, and scrolls to the top of the page. Pass `false` as a second argument to keep the scroll position. Use `navigate` rather than changing `window.location`, since the plugin is rendered in an iframe.
+
+### Sizing
+
+The plugin's width is set to the width of the column it is placed in, and its height follows its content. Avoid fixed heights and `100vh`, and design for both the narrower right column and the wider left column.
+
 ### Props
 
 These are the props that an enrollment plugin can expect:
 
 ```ts
 type EnrollmentPluginProps = {
-    programId: string;
-    ownerOrgUnitId: string;
-    orgUnitId?: string; // Deprecated, see below
     enrollmentId: string;
     teiId: string;
-    programStageId?: string;
-    eventId?: string;
-    navigate: (url: string) => void;
+    ownerOrgUnitId: string;
+    orgUnitId?: string; // Deprecated, see below
+    programId?: string;
+    programStageId?: string; // set on the add event and edit event pages
+    eventId?: string; // set on the edit event page
+    navigate: (path: string, scrollToTop?: boolean) => void;
 }
 ```
 

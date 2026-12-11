@@ -15,9 +15,15 @@ Plugins are a way to extend the functionality of our core applications within th
 These plugins will act and feel like native widgets / components, and allow you to write custom code that will be injected into the core applications,
 without having to fork or maintain a separate version of the app. 
 
-There are currently two types of plugins supported in the Capture app:
-- [Form Field Plugins](/docs/capture-plugins/developer/form-field-plugins/introduction)
-- [Enrollment Plugins](/docs/capture-plugins/developer/enrollment-plugins/introduction)
+There are currently three types of plugins supported in the Capture app:
+
+| Plugin type | Where it renders | Recommended `pluginType` |
+| --- | --- | --- |
+| [Form Field Plugins](/docs/capture-plugins/developer/form-field-plugins/introduction) | Inside event and enrollment/registration forms | `CAPTURE_FORM_FIELD` |
+| [Enrollment Plugins](/docs/capture-plugins/developer/enrollment-plugins/introduction) | Enrollment dashboard, add event and edit event pages | `CAPTURE_ENROLLMENT` |
+| [Bulk Data Entry Plugins](/docs/capture-plugins/developer/bulk-data-entry-plugin/introduction) | Program overview / search page, launched from working lists | `TRACKER_BULK_DATA_ENTRY` |
+
+The Capture app does not read `pluginType`. Plugins are placed by the configuration in the data store (see [Configuring a Capture plugin](/docs/capture-plugins/developer/configure-a-capture-plugin)). The recommended values are a naming convention that describes what kind of plugin an app provides in `/api/apps` and on the App Hub.
 
 :::tip
 Want to learn more about what plugins are and how they work under the hood? [Read more about the core plugin technology](/docs/app-runtime/components/Plugin.md)
