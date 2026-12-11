@@ -4,7 +4,7 @@ import { changeProgram, clearProgramFilter } from '../registrationSection.action
 import { ProgramSelectorComponent } from './ProgramSelector.component';
 
 type StateProps = {
-    orgUnitIds: string[] | null;
+    orgUnitId: string | null;
     value: string;
 };
 
@@ -23,7 +23,7 @@ type State = {
 };
 
 const mapStateToProps = (state: State): StateProps => ({
-    orgUnitIds: state.newRelationshipRegisterTei.orgUnit ? [state.newRelationshipRegisterTei.orgUnit.id] : null,
+    orgUnitId: state.newRelationshipRegisterTei.orgUnit ? state.newRelationshipRegisterTei.orgUnit.id : null,
     value: state.newRelationshipRegisterTei.programId,
 });
 

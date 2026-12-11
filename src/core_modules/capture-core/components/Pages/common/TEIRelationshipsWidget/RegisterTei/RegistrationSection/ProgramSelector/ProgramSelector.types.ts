@@ -9,7 +9,7 @@ export type ProgramSelectorComponentProps = {
 };
 
 export type ComposedProgramSelectorProps = {
-    orgUnitIds?: string[] | null;
+    orgUnitId: string | null;
     value: string;
     trackedEntityTypeId: string;
     onUpdateSelectedProgram: (programId: string) => void;
