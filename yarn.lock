@@ -2255,18 +2255,6 @@
     debug "^3.1.0"
     lodash.once "^4.1.1"
 
-"@dhis2-ui/alert@10.17.0":
-  version "10.17.0"
-  resolved "https://registry.yarnpkg.com/@dhis2-ui/alert/-/alert-10.17.0.tgz#d856efa437a5829f9e087a2248cfe08a02edd4a4"
-  integrity sha512-088LdXurAz7bFlJLvtrrakWmtHf0RWfNAD6uDh0UR5vTntUCDZTFlACnjwJXlhaZ07mewHhj0v17gRXY+hkHJg==
-  dependencies:
-    "@dhis2-ui/portal" "10.17.0"
-    "@dhis2/prop-types" "^3.1.2"
-    "@dhis2/ui-constants" "10.17.0"
-    "@dhis2/ui-icons" "10.17.0"
-    classnames "^2.3.1"
-    prop-types "^15.7.2"
-
 "@dhis2-ui/alert@10.20.0":
   version "10.20.0"
   resolved "https://registry.yarnpkg.com/@dhis2-ui/alert/-/alert-10.20.0.tgz#bb6e697122623109f3d6c3ec72366f25a23f2a54"
@@ -2276,6 +2264,18 @@
     "@dhis2/prop-types" "^3.1.2"
     "@dhis2/ui-constants" "10.20.0"
     "@dhis2/ui-icons" "10.20.0"
+    classnames "^2.3.1"
+    prop-types "^15.7.2"
+
+"@dhis2-ui/alert@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2-ui/alert/-/alert-10.23.0.tgz#88f09c587352474c78d1f73ce58052db998c8fac"
+  integrity sha512-oN38i5aM+bB9sOEIIu4FThuCDrHw8bmgMa9LmIYxVmh5qFZBOZKhLXGDzABsaRqVKUQuWFyxAEHWNTSfz8Qvsw==
+  dependencies:
+    "@dhis2-ui/portal" "10.23.0"
+    "@dhis2/prop-types" "^3.1.2"
+    "@dhis2/ui-constants" "10.23.0"
+    "@dhis2/ui-icons" "10.23.0"
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
@@ -2296,6 +2296,16 @@
   dependencies:
     "@dhis2/prop-types" "^3.1.2"
     "@dhis2/ui-constants" "10.20.0"
+    classnames "^2.3.1"
+    prop-types "^15.7.2"
+
+"@dhis2-ui/box@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2-ui/box/-/box-10.23.0.tgz#f05b8d937f00ee9f9d782e9a2caef9cd1ef806a7"
+  integrity sha512-y+ClL7BNkLp26mAHjIkKMWorcr2cEJ9hDwfMxq1TYHGdZtMG2cwFS24wqaJZgU2fI0ucvjYUlfcLUu3BR5o0mQ==
+  dependencies:
+    "@dhis2/prop-types" "^3.1.2"
+    "@dhis2/ui-constants" "10.23.0"
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
@@ -2327,7 +2337,21 @@
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
-"@dhis2-ui/calendar@10.17.0", "@dhis2-ui/calendar@10.20.0", "@dhis2-ui/calendar@^10.17.0":
+"@dhis2-ui/button@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2-ui/button/-/button-10.23.0.tgz#81882d024a74294db950bd73394a26752664f0c4"
+  integrity sha512-+lMwP3vlrxn0wiSmPeUcu81uSHyWnaPq4szZvEZQqckFTGXSTo6xb+BoXLCeGrpKSDlNJdNtALPGCujmLmwf3w==
+  dependencies:
+    "@dhis2-ui/layer" "10.23.0"
+    "@dhis2-ui/loader" "10.23.0"
+    "@dhis2-ui/popper" "10.23.0"
+    "@dhis2/prop-types" "^3.1.2"
+    "@dhis2/ui-constants" "10.23.0"
+    "@dhis2/ui-icons" "10.23.0"
+    classnames "^2.3.1"
+    prop-types "^15.7.2"
+
+"@dhis2-ui/calendar@10.20.0", "@dhis2-ui/calendar@10.23.0", "@dhis2-ui/calendar@^10.17.0":
   version "10.17.0"
   resolved "https://registry.yarnpkg.com/@dhis2-ui/calendar/-/calendar-10.17.0.tgz#426f32e6eb7a8be9d38cb69d0f1c54863140f159"
   integrity sha512-hMEMr+P0HHsitUFdN8wLFOkXxN8MGN1p5Nyrd5c4WhOOKrgwDNu2bqL1VSpWNVzrNNP314uN/BsfP/WiBAWrcw==
@@ -2364,13 +2388,13 @@
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
-"@dhis2-ui/center@10.17.0":
-  version "10.17.0"
-  resolved "https://registry.yarnpkg.com/@dhis2-ui/center/-/center-10.17.0.tgz#3dc5787a4050dcf339a135425c71f0953a80d150"
-  integrity sha512-jp8x3mUKBQYAR5rdb6XiCzei7FaIFBmgkl+ky9gwlx842vJTL8Y6ws9cXvHaitwRPSZaek5HRQNeNbFQrksA5A==
+"@dhis2-ui/card@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2-ui/card/-/card-10.23.0.tgz#e6624f3ddb1f32d1d6c65cf0ae468c407db3825d"
+  integrity sha512-TMGAJbaI08+aUtIxT6y+0cG7LtuNpIJIRErYXW//S+Kcl8phZGQ108AWQp7k5lXu+E6V/qSq3C5ORje/fEnzqg==
   dependencies:
     "@dhis2/prop-types" "^3.1.2"
-    "@dhis2/ui-constants" "10.17.0"
+    "@dhis2/ui-constants" "10.23.0"
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
@@ -2384,15 +2408,13 @@
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
-"@dhis2-ui/checkbox@10.17.0":
-  version "10.17.0"
-  resolved "https://registry.yarnpkg.com/@dhis2-ui/checkbox/-/checkbox-10.17.0.tgz#52dd8210ac3aaaf6972d5b9c2d0fa862759173ee"
-  integrity sha512-JA8Wlk4rfEexuqqUc7/6+y7LhmzOH8o5OkvAKHJIgtnt/rMFzNIdXCSYZj7WJkty4zXKAFq6+oWcF3RnANLLng==
+"@dhis2-ui/center@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2-ui/center/-/center-10.23.0.tgz#945f3dd5af8f5039beac262f1775e773148e838a"
+  integrity sha512-6Yb9akb5GyCGQCdAwOsEwlph1NHv9XudMn09suONpFczC93g+RiHzq9dl7o8iV88lY8X1YW1wR8Nq59xcmdHaA==
   dependencies:
-    "@dhis2-ui/field" "10.17.0"
-    "@dhis2-ui/required" "10.17.0"
     "@dhis2/prop-types" "^3.1.2"
-    "@dhis2/ui-constants" "10.17.0"
+    "@dhis2/ui-constants" "10.23.0"
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
@@ -2408,13 +2430,15 @@
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
-"@dhis2-ui/chip@10.17.0":
-  version "10.17.0"
-  resolved "https://registry.yarnpkg.com/@dhis2-ui/chip/-/chip-10.17.0.tgz#30525c6d0df5cab56f9092cbe54d12c8798b6e89"
-  integrity sha512-+xcjo0CgSZakBISlx2grXW1PQNhYM+e2WMOOr5+vRT0K6ExyC0FCjPSbH4vvb0FlSFL/P2ph/uWS7zsKAd2GgA==
+"@dhis2-ui/checkbox@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2-ui/checkbox/-/checkbox-10.23.0.tgz#e7a70ea73fb76584dd731751d30c5466b6d20b01"
+  integrity sha512-Ii4gWJAR2f3ZWQbSTlT6Q26RSKsfyrf6nP6w/VmeqOq/hF8Of9MNTmf2QJx1an9E/Q/2guzy2iNKNL0Xmh2pYg==
   dependencies:
+    "@dhis2-ui/field" "10.23.0"
+    "@dhis2-ui/required" "10.23.0"
     "@dhis2/prop-types" "^3.1.2"
-    "@dhis2/ui-constants" "10.17.0"
+    "@dhis2/ui-constants" "10.23.0"
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
@@ -2428,13 +2452,13 @@
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
-"@dhis2-ui/cover@10.17.0":
-  version "10.17.0"
-  resolved "https://registry.yarnpkg.com/@dhis2-ui/cover/-/cover-10.17.0.tgz#496aafb24e482c0c843e94f4c553f2609cf03d3d"
-  integrity sha512-46vQBF/h3i+Aw8YrsWYe0fMCfd8vTi7LcygFekC4AF91vlp9HwRvn/gGob9vAL9n+WIaN+Iz8ha98o0uQMhWyw==
+"@dhis2-ui/chip@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2-ui/chip/-/chip-10.23.0.tgz#15e7c9d0777e6ef94c9448542e2435ec0003f850"
+  integrity sha512-teplbcjMz2ochcPrbUnqwR7SXewXWIzCuZpQsp2MWAqC1rMPYs+MxRXy8CdWCcr6JT+sIsWl8Yrv64TZ/JQICg==
   dependencies:
     "@dhis2/prop-types" "^3.1.2"
-    "@dhis2/ui-constants" "10.17.0"
+    "@dhis2/ui-constants" "10.23.0"
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
@@ -2448,13 +2472,13 @@
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
-"@dhis2-ui/css@10.17.0":
-  version "10.17.0"
-  resolved "https://registry.yarnpkg.com/@dhis2-ui/css/-/css-10.17.0.tgz#aa4d71b233a795417a677fef23a5972adc1a7a6e"
-  integrity sha512-aE7wiqfI2hLBsUPHeFbo9CFBoJVjtRhAkU1UK6KB5XpGkA7f4RUJk6vdZzt/aK7xXextbdDWTC9aZqw1t5v70A==
+"@dhis2-ui/cover@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2-ui/cover/-/cover-10.23.0.tgz#463c5c2a3a4bf4e4bb311c3b901a2d4f0a8e73d8"
+  integrity sha512-dyrxmd79nJ9MXMAQRECre3ZyKWbavS/7WnlFpsx2xfOgO+LJt1ciptVqvEdmU9vydbjE29b031R/ICJpMsg+gg==
   dependencies:
     "@dhis2/prop-types" "^3.1.2"
-    "@dhis2/ui-constants" "10.17.0"
+    "@dhis2/ui-constants" "10.23.0"
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
@@ -2468,13 +2492,13 @@
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
-"@dhis2-ui/divider@10.17.0":
-  version "10.17.0"
-  resolved "https://registry.yarnpkg.com/@dhis2-ui/divider/-/divider-10.17.0.tgz#28913b2a56a3fb0e5b62aa041e55d301990c5d03"
-  integrity sha512-4CxA0pO68rGHLrXVXrJx8McnDUOqOlrvbGzYpNpZPZdfRIVH1640eAvhn9OB+0Ly1VfJiZsSwzj9TiN9FhHcTQ==
+"@dhis2-ui/css@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2-ui/css/-/css-10.23.0.tgz#8c12a9bdd820189336863ecc25bc78865bd28c42"
+  integrity sha512-lD8cRfv8fHZGtuQbjtwtQ/JuzPOfHJHMEm5kx3nUwL8XqUxOi1h6UphTICD8jMNbds7TEw/AWpF/GAe7s+J12g==
   dependencies:
     "@dhis2/prop-types" "^3.1.2"
-    "@dhis2/ui-constants" "10.17.0"
+    "@dhis2/ui-constants" "10.23.0"
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
@@ -2485,6 +2509,16 @@
   dependencies:
     "@dhis2/prop-types" "^3.1.2"
     "@dhis2/ui-constants" "10.20.0"
+    classnames "^2.3.1"
+    prop-types "^15.7.2"
+
+"@dhis2-ui/divider@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2-ui/divider/-/divider-10.23.0.tgz#e62d708aff10acb492ef07d529897247891c8eaa"
+  integrity sha512-GMP7Bno/2dfsK9BnqPNkrISjgBhIUb13ix5VfGdfTCEfDQkbDTTh0zHNFXGB6TTTEWgpA2KHZU4RKFClpKGyCQ==
+  dependencies:
+    "@dhis2/prop-types" "^3.1.2"
+    "@dhis2/ui-constants" "10.23.0"
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
@@ -2514,19 +2548,16 @@
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
-"@dhis2-ui/file-input@10.17.0":
-  version "10.17.0"
-  resolved "https://registry.yarnpkg.com/@dhis2-ui/file-input/-/file-input-10.17.0.tgz#b335c77caaf9e3f6fa9cc47d71e7e0d69bb6d4dd"
-  integrity sha512-0B1Qi9WPQyeWueW00U2EIfsVM7h8BT5dBoa0kdYPCVoIhMp7YlwN/umJecNxu/LF+2gxH7Zg+5uf004XQlDwQA==
+"@dhis2-ui/field@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2-ui/field/-/field-10.23.0.tgz#05eb3349ebd0a44d02d9b60c77e5cc511e2db949"
+  integrity sha512-ThgGfZKF8bdfyERCPc7qx1ahK2c93BmjHiLuYZ+AcD49wtHSBJauhjq9SgJpuMyiGni07wS0ZzMUcpYLKkjpfA==
   dependencies:
-    "@dhis2-ui/button" "10.17.0"
-    "@dhis2-ui/field" "10.17.0"
-    "@dhis2-ui/label" "10.17.0"
-    "@dhis2-ui/loader" "10.17.0"
-    "@dhis2-ui/status-icon" "10.17.0"
+    "@dhis2-ui/box" "10.23.0"
+    "@dhis2-ui/help" "10.23.0"
+    "@dhis2-ui/label" "10.23.0"
     "@dhis2/prop-types" "^3.1.2"
-    "@dhis2/ui-constants" "10.17.0"
-    "@dhis2/ui-icons" "10.17.0"
+    "@dhis2/ui-constants" "10.23.0"
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
@@ -2546,28 +2577,20 @@
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
-"@dhis2-ui/header-bar@10.17.0":
-  version "10.17.0"
-  resolved "https://registry.yarnpkg.com/@dhis2-ui/header-bar/-/header-bar-10.17.0.tgz#72c653b3f22cae747de6f6fd235f6a32324596cb"
-  integrity sha512-WAZINFQGrlQ22FbhgvaFne0q/zWZ9GV9vKOQBfHmXXK+1f/javZqsKVwI5w1xzl2GyIsZ5RjlAh6AQ0kXUpAHg==
+"@dhis2-ui/file-input@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2-ui/file-input/-/file-input-10.23.0.tgz#460b6edc3473eef0d5a1a66b35b48f5ff5791578"
+  integrity sha512-jz7+mtRVnvAX/hX9O78VPacCnyCwuIv6JU1E3mLuQROQ23KE4XAJCtqIGb2icWLEAwhA/SpMaay4jz/WYvXPgg==
   dependencies:
-    "@dhis2-ui/box" "10.17.0"
-    "@dhis2-ui/button" "10.17.0"
-    "@dhis2-ui/card" "10.17.0"
-    "@dhis2-ui/center" "10.17.0"
-    "@dhis2-ui/divider" "10.17.0"
-    "@dhis2-ui/input" "10.17.0"
-    "@dhis2-ui/layer" "10.17.0"
-    "@dhis2-ui/loader" "10.17.0"
-    "@dhis2-ui/logo" "10.17.0"
-    "@dhis2-ui/menu" "10.17.0"
-    "@dhis2-ui/modal" "10.17.0"
-    "@dhis2-ui/user-avatar" "10.17.0"
+    "@dhis2-ui/button" "10.23.0"
+    "@dhis2-ui/field" "10.23.0"
+    "@dhis2-ui/label" "10.23.0"
+    "@dhis2-ui/loader" "10.23.0"
+    "@dhis2-ui/status-icon" "10.23.0"
     "@dhis2/prop-types" "^3.1.2"
-    "@dhis2/ui-constants" "10.17.0"
-    "@dhis2/ui-icons" "10.17.0"
+    "@dhis2/ui-constants" "10.23.0"
+    "@dhis2/ui-icons" "10.23.0"
     classnames "^2.3.1"
-    moment "^2.29.1"
     prop-types "^15.7.2"
 
 "@dhis2-ui/header-bar@10.20.0":
@@ -2594,6 +2617,30 @@
     moment "^2.29.1"
     prop-types "^15.7.2"
 
+"@dhis2-ui/header-bar@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2-ui/header-bar/-/header-bar-10.23.0.tgz#ed888145735bee454a8cd6729b6adf311e0c2c3c"
+  integrity sha512-3zi4fmBRMDOTZSsbtQWgx0kU74FcmQR4Y6AvgU6lL+fy6dMiQt1SwWWMSJ3ExJYB1+iFihM3KKn6bTV7ysu5UA==
+  dependencies:
+    "@dhis2-ui/box" "10.23.0"
+    "@dhis2-ui/button" "10.23.0"
+    "@dhis2-ui/card" "10.23.0"
+    "@dhis2-ui/center" "10.23.0"
+    "@dhis2-ui/divider" "10.23.0"
+    "@dhis2-ui/input" "10.23.0"
+    "@dhis2-ui/layer" "10.23.0"
+    "@dhis2-ui/loader" "10.23.0"
+    "@dhis2-ui/logo" "10.23.0"
+    "@dhis2-ui/menu" "10.23.0"
+    "@dhis2-ui/modal" "10.23.0"
+    "@dhis2-ui/user-avatar" "10.23.0"
+    "@dhis2/prop-types" "^3.1.2"
+    "@dhis2/ui-constants" "10.23.0"
+    "@dhis2/ui-icons" "10.23.0"
+    classnames "^2.3.1"
+    moment "^2.29.1"
+    prop-types "^15.7.2"
+
 "@dhis2-ui/help@10.17.0":
   version "10.17.0"
   resolved "https://registry.yarnpkg.com/@dhis2-ui/help/-/help-10.17.0.tgz#c20b9876da2afdcaa74caf0a74af035ea46ba100"
@@ -2611,6 +2658,16 @@
   dependencies:
     "@dhis2/prop-types" "^3.1.2"
     "@dhis2/ui-constants" "10.20.0"
+    classnames "^2.3.1"
+    prop-types "^15.7.2"
+
+"@dhis2-ui/help@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2-ui/help/-/help-10.23.0.tgz#46b282fcc3689ff36fa52709596841c6758ee587"
+  integrity sha512-Z7kjtixvTeuXscQUHyc4gddx6pSOazrlHBQFT/0fPF9nna0aIMCGqhPCAVz9FfUvN4ceCJgCZc5Kdy2Ju7YGCg==
+  dependencies:
+    "@dhis2/prop-types" "^3.1.2"
+    "@dhis2/ui-constants" "10.23.0"
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
@@ -2646,13 +2703,19 @@
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
-"@dhis2-ui/intersection-detector@10.17.0":
-  version "10.17.0"
-  resolved "https://registry.yarnpkg.com/@dhis2-ui/intersection-detector/-/intersection-detector-10.17.0.tgz#9cc9d2bfa29df33d642d8f1a01ba7c81fba141be"
-  integrity sha512-RAixR7I1C82WeLhlRbmU0nm4pnxcWniQYI5JhA1DI3GZccqAziz8KMETMlaH3x2lM9CRPvlURzRxg8uG4bxSeQ==
+"@dhis2-ui/input@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2-ui/input/-/input-10.23.0.tgz#40331861b79e40e23f278eb61f4fa57184331c00"
+  integrity sha512-vlFf9So95aZJrRCzYb7XZqwseF/C4O19xT+X70JgxaEaFtCWIGsQPHZAZDotIjCM+togFdt4KVso4Mwe85LkrQ==
   dependencies:
+    "@dhis2-ui/box" "10.23.0"
+    "@dhis2-ui/field" "10.23.0"
+    "@dhis2-ui/input" "10.23.0"
+    "@dhis2-ui/loader" "10.23.0"
+    "@dhis2-ui/status-icon" "10.23.0"
     "@dhis2/prop-types" "^3.1.2"
-    "@dhis2/ui-constants" "10.17.0"
+    "@dhis2/ui-constants" "10.23.0"
+    "@dhis2/ui-icons" "10.23.0"
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
@@ -2663,6 +2726,16 @@
   dependencies:
     "@dhis2/prop-types" "^3.1.2"
     "@dhis2/ui-constants" "10.20.0"
+    classnames "^2.3.1"
+    prop-types "^15.7.2"
+
+"@dhis2-ui/intersection-detector@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2-ui/intersection-detector/-/intersection-detector-10.23.0.tgz#f65fc55de8473726a34b02f6a5dfc8c280bb8f61"
+  integrity sha512-sGShiooDy4Z1YQXbu6tvVB1luieBxhvOJ2dg2mCxr/fly3cZfpFUw17+Dca9s9GJhVlKijhZBK/TFXqZ8J7qhQ==
+  dependencies:
+    "@dhis2/prop-types" "^3.1.2"
+    "@dhis2/ui-constants" "10.23.0"
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
@@ -2688,6 +2761,17 @@
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
+"@dhis2-ui/label@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2-ui/label/-/label-10.23.0.tgz#e24331ad4e724eda95feada040b8147b03dadc4f"
+  integrity sha512-pbdbl6PNQMGIYeTsIYW09dcMWVGg3B14f+bhOmliMKoWeWYem1Qe4E+U1ICRsqVGbmKeXb8CxLQmASDZWe0JrA==
+  dependencies:
+    "@dhis2-ui/required" "10.23.0"
+    "@dhis2/prop-types" "^3.1.2"
+    "@dhis2/ui-constants" "10.23.0"
+    classnames "^2.3.1"
+    prop-types "^15.7.2"
+
 "@dhis2-ui/layer@10.17.0":
   version "10.17.0"
   resolved "https://registry.yarnpkg.com/@dhis2-ui/layer/-/layer-10.17.0.tgz#af4a1d3ab4bf00baa2c2caa1dec8878b8e92daca"
@@ -2710,14 +2794,14 @@
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
-"@dhis2-ui/legend@10.17.0":
-  version "10.17.0"
-  resolved "https://registry.yarnpkg.com/@dhis2-ui/legend/-/legend-10.17.0.tgz#02b2ccfb05c6edc3ae5a1664bd2397cce7eb0b08"
-  integrity sha512-RzsFUdKzfgYNyMez8B+N25JshM3+777QK7qqNHJr+KrNKGXSCI+FvtCBeBnElAis1IL1VPeyYUWI4xaOhCVlrw==
+"@dhis2-ui/layer@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2-ui/layer/-/layer-10.23.0.tgz#5567d04660d7bb836d4986ef4b5d1b2b2c4c989d"
+  integrity sha512-OqPGIn28XA7zoJCGm9k+tpYdp3driyfKtgDSJOaNltH6ZurJrtjqe8RIPv8YjdiAekmdB23AIVE3KveOftWkbQ==
   dependencies:
-    "@dhis2-ui/required" "10.17.0"
+    "@dhis2-ui/portal" "10.23.0"
     "@dhis2/prop-types" "^3.1.2"
-    "@dhis2/ui-constants" "10.17.0"
+    "@dhis2/ui-constants" "10.23.0"
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
@@ -2729,6 +2813,17 @@
     "@dhis2-ui/required" "10.20.0"
     "@dhis2/prop-types" "^3.1.2"
     "@dhis2/ui-constants" "10.20.0"
+    classnames "^2.3.1"
+    prop-types "^15.7.2"
+
+"@dhis2-ui/legend@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2-ui/legend/-/legend-10.23.0.tgz#81969930004aa27bdaf9f666ed6aa4ea8f6b33f3"
+  integrity sha512-qYtuaggJUfouC7LfQBrHR33QuD4SdvyFGULeKkawTpmUHIORS7/Cn1OYi2m4q5WzPnLP84baYF8aRmUdUKUiIg==
+  dependencies:
+    "@dhis2-ui/required" "10.23.0"
+    "@dhis2/prop-types" "^3.1.2"
+    "@dhis2/ui-constants" "10.23.0"
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
@@ -2752,13 +2847,13 @@
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
-"@dhis2-ui/logo@10.17.0":
-  version "10.17.0"
-  resolved "https://registry.yarnpkg.com/@dhis2-ui/logo/-/logo-10.17.0.tgz#a0c57aadfb104026ad0868da6bdc91614ef014a6"
-  integrity sha512-aWe/7FZw9tRpKozCMwS+XAPb0weM0HRqpn+8pcTsKTFZ7B7HaPUXVtxzwNLp/4rOcuLeOzqJv9cJape9V5ju/g==
+"@dhis2-ui/loader@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2-ui/loader/-/loader-10.23.0.tgz#c71307dccbcaf7c7a676f3d3b097eb716a250ced"
+  integrity sha512-mlVn+K4auhpBPtXGIQ/rRcXBK/xve4OZp0XJYex9sek3DmeEGiHJMRzISbV7CDbDR/Mondidzd7kxZbRa6B6yA==
   dependencies:
     "@dhis2/prop-types" "^3.1.2"
-    "@dhis2/ui-constants" "10.17.0"
+    "@dhis2/ui-constants" "10.23.0"
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
@@ -2772,19 +2867,13 @@
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
-"@dhis2-ui/menu@10.17.0":
-  version "10.17.0"
-  resolved "https://registry.yarnpkg.com/@dhis2-ui/menu/-/menu-10.17.0.tgz#cfc0a647ae405731c952f613d518c4ef20c9e819"
-  integrity sha512-p2gR9A9YY5hzGl7uc2GgUNf+duxopJLCwdqAHWXeFG/fMt9U6X+5gE0SUSE70iksWet+l1wkgLBagsk/ZIZu0g==
+"@dhis2-ui/logo@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2-ui/logo/-/logo-10.23.0.tgz#1167e48c018a5bd2cfa0fc8ec04e6f2df9935c1e"
+  integrity sha512-No07NIiA6+cMSfH0tyx70VLCuGslgbm+O2Or3Q41ZH56EFocgWQP+Q0BA4k8EFXrK6tk6mB550nPsXyn4vbJzQ==
   dependencies:
-    "@dhis2-ui/card" "10.17.0"
-    "@dhis2-ui/divider" "10.17.0"
-    "@dhis2-ui/layer" "10.17.0"
-    "@dhis2-ui/popper" "10.17.0"
-    "@dhis2-ui/portal" "10.17.0"
     "@dhis2/prop-types" "^3.1.2"
-    "@dhis2/ui-constants" "10.17.0"
-    "@dhis2/ui-icons" "10.17.0"
+    "@dhis2/ui-constants" "10.23.0"
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
@@ -2804,18 +2893,19 @@
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
-"@dhis2-ui/modal@10.17.0":
-  version "10.17.0"
-  resolved "https://registry.yarnpkg.com/@dhis2-ui/modal/-/modal-10.17.0.tgz#c99208b009f33d725927c24576eadef813360c9a"
-  integrity sha512-BmG/3hz+mv2dv7voN/sOmD8EnQWqazcwllqemTZ/Uix2o6qadUgjJXEfho/IvsRDumiZytKLa74J41vau2+ypQ==
+"@dhis2-ui/menu@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2-ui/menu/-/menu-10.23.0.tgz#0bfb9c9f1882d2dff0e3afa3a388b36e8550ee1e"
+  integrity sha512-ej8WaIX5+eV3UhVraG+hH+2enK+MFE89G2zl2xrgOeY8VNnBIfdgbmUhlN2AWHfvoLlnvquQ0Lv2mTOJgn0QXA==
   dependencies:
-    "@dhis2-ui/card" "10.17.0"
-    "@dhis2-ui/center" "10.17.0"
-    "@dhis2-ui/layer" "10.17.0"
-    "@dhis2-ui/portal" "10.17.0"
+    "@dhis2-ui/card" "10.23.0"
+    "@dhis2-ui/divider" "10.23.0"
+    "@dhis2-ui/layer" "10.23.0"
+    "@dhis2-ui/popper" "10.23.0"
+    "@dhis2-ui/portal" "10.23.0"
     "@dhis2/prop-types" "^3.1.2"
-    "@dhis2/ui-constants" "10.17.0"
-    "@dhis2/ui-icons" "10.17.0"
+    "@dhis2/ui-constants" "10.23.0"
+    "@dhis2/ui-icons" "10.23.0"
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
@@ -2834,14 +2924,18 @@
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
-"@dhis2-ui/node@10.17.0":
-  version "10.17.0"
-  resolved "https://registry.yarnpkg.com/@dhis2-ui/node/-/node-10.17.0.tgz#e8b293e23aaa71efac2ad266903059e580c823fb"
-  integrity sha512-QWcl7zP12l2BDl+9+nsnQ/G5iGpZsBxEzZWfWgYzPijMoG8ZUWv0vCR21iMccorp+Si8yHxFFxel/tix5NQjEg==
+"@dhis2-ui/modal@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2-ui/modal/-/modal-10.23.0.tgz#aac65b391a66aa6a1ec7fdab470c78a60490e837"
+  integrity sha512-s3x0BssQBIx/l2+T0mnHOYsUpbW5JNIJhJJYpczrNzj49e42m0w08QR/K7VckLXJTQrrgunWRQ8r8MSs/aqqFA==
   dependencies:
-    "@dhis2-ui/loader" "10.17.0"
+    "@dhis2-ui/card" "10.23.0"
+    "@dhis2-ui/center" "10.23.0"
+    "@dhis2-ui/layer" "10.23.0"
+    "@dhis2-ui/portal" "10.23.0"
     "@dhis2/prop-types" "^3.1.2"
-    "@dhis2/ui-constants" "10.17.0"
+    "@dhis2/ui-constants" "10.23.0"
+    "@dhis2/ui-icons" "10.23.0"
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
@@ -2856,14 +2950,14 @@
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
-"@dhis2-ui/notice-box@10.17.0":
-  version "10.17.0"
-  resolved "https://registry.yarnpkg.com/@dhis2-ui/notice-box/-/notice-box-10.17.0.tgz#cd6568e235a3f8ca84185400427267bb271772e6"
-  integrity sha512-fW4pAj6tP7g6ojajEJRUvxlibBXncrHl/BWyhhUyI/SzihZpNXmzH6Ha5+dn7PMNXvpri270jce/LQo80rD8Ug==
+"@dhis2-ui/node@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2-ui/node/-/node-10.23.0.tgz#5e3b25c0aa6bca83dd3b91cb9f16bc9dfe4587f1"
+  integrity sha512-jJk6ZyYdIrDo7pPEgMe4DTbZlRwdTKWQDC+oTm8QeP2GBWCj/B6s9VfZ5hA8zSp+2qnOk8O7EISknileLKKNjQ==
   dependencies:
+    "@dhis2-ui/loader" "10.23.0"
     "@dhis2/prop-types" "^3.1.2"
-    "@dhis2/ui-constants" "10.17.0"
-    "@dhis2/ui-icons" "10.17.0"
+    "@dhis2/ui-constants" "10.23.0"
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
@@ -2878,17 +2972,14 @@
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
-"@dhis2-ui/organisation-unit-tree@10.17.0":
-  version "10.17.0"
-  resolved "https://registry.yarnpkg.com/@dhis2-ui/organisation-unit-tree/-/organisation-unit-tree-10.17.0.tgz#b07b577d7d329d46bc6012d21345c067165073a7"
-  integrity sha512-vQR6k7nH42hnm0MWz/t6slWg0c8FMtPjyiojT63919EOLvcDc7PEmZXXxRHqQU1djyGtwSKOrckc8vz8iSTo0g==
+"@dhis2-ui/notice-box@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2-ui/notice-box/-/notice-box-10.23.0.tgz#24ed442fb849fe1d503bea968c764c48c9016dd3"
+  integrity sha512-ttBlCifXs8Z1YYDx0N/IeGYlxXdW5VvuKq5WAtk/y/rNKz1pj/RDH+aYpZv02cGck34CDd85s3Trn+33WKpYgA==
   dependencies:
-    "@dhis2-ui/button" "10.17.0"
-    "@dhis2-ui/checkbox" "10.17.0"
-    "@dhis2-ui/loader" "10.17.0"
-    "@dhis2-ui/node" "10.17.0"
     "@dhis2/prop-types" "^3.1.2"
-    "@dhis2/ui-constants" "10.17.0"
+    "@dhis2/ui-constants" "10.23.0"
+    "@dhis2/ui-icons" "10.23.0"
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
@@ -2906,16 +2997,17 @@
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
-"@dhis2-ui/pagination@10.17.0":
-  version "10.17.0"
-  resolved "https://registry.yarnpkg.com/@dhis2-ui/pagination/-/pagination-10.17.0.tgz#da9a92cb8654af161c4f9a36a7113da04f8bd6b1"
-  integrity sha512-i8pw6QIS+Wzgv87lR0MRMTIsDXX1Oj5fzqoFfFgYkuxsqZ1X83Beb0rsXknNiktC2xp+5lNPf9VXo1+yk2MlNQ==
+"@dhis2-ui/organisation-unit-tree@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2-ui/organisation-unit-tree/-/organisation-unit-tree-10.23.0.tgz#a71df1b4730e7a797e9c61bce6465d101b20e035"
+  integrity sha512-+QgzMHMjHBcndMYlyCDh/N6LKPSkdOlVbvnyYoVvz9DCvW8uFejO22FhYhbMMczuZZxNio3ntdaxvqg+uWJo5w==
   dependencies:
-    "@dhis2-ui/button" "10.17.0"
-    "@dhis2-ui/select" "10.17.0"
+    "@dhis2-ui/button" "10.23.0"
+    "@dhis2-ui/checkbox" "10.23.0"
+    "@dhis2-ui/loader" "10.23.0"
+    "@dhis2-ui/node" "10.23.0"
     "@dhis2/prop-types" "^3.1.2"
-    "@dhis2/ui-constants" "10.17.0"
-    "@dhis2/ui-icons" "10.17.0"
+    "@dhis2/ui-constants" "10.23.0"
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
@@ -2932,15 +3024,16 @@
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
-"@dhis2-ui/popover@10.17.0":
-  version "10.17.0"
-  resolved "https://registry.yarnpkg.com/@dhis2-ui/popover/-/popover-10.17.0.tgz#a543f44d7b593650c29986a01acc3d7998806fa8"
-  integrity sha512-eyVADf3JzD8oCKpDqWh6NEQpVu6jjHD85XmL9UFo01ux/0v7GlOpaADTVERwpUR4W7hEJhsHj4acR0SA0DuOdg==
+"@dhis2-ui/pagination@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2-ui/pagination/-/pagination-10.23.0.tgz#1bf7df5c614daffef1e007e90aba7e437edce5db"
+  integrity sha512-23PQAy9UmcrP8AnkXhLQ8oFYleXyZqGmbTv2tYseA9QjVYtyGMR24yUKiI9AeeraOr8k1/92NPevM2B0Y3astA==
   dependencies:
-    "@dhis2-ui/layer" "10.17.0"
-    "@dhis2-ui/popper" "10.17.0"
+    "@dhis2-ui/button" "10.23.0"
+    "@dhis2-ui/select" "10.23.0"
     "@dhis2/prop-types" "^3.1.2"
-    "@dhis2/ui-constants" "10.17.0"
+    "@dhis2/ui-constants" "10.23.0"
+    "@dhis2/ui-icons" "10.23.0"
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
@@ -2953,6 +3046,18 @@
     "@dhis2-ui/popper" "10.20.0"
     "@dhis2/prop-types" "^3.1.2"
     "@dhis2/ui-constants" "10.20.0"
+    classnames "^2.3.1"
+    prop-types "^15.7.2"
+
+"@dhis2-ui/popover@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2-ui/popover/-/popover-10.23.0.tgz#0f766c22c0832f609bc7199f8b1bc1b5cb1b4e3e"
+  integrity sha512-yhxG25lam+btlFogbEP/3VqButig3Ly11hhEjA13ozqa+W+ZFlLSMHUezkJkgxi06dSVinEegeSZGCaHBi8vkA==
+  dependencies:
+    "@dhis2-ui/layer" "10.23.0"
+    "@dhis2-ui/popper" "10.23.0"
+    "@dhis2/prop-types" "^3.1.2"
+    "@dhis2/ui-constants" "10.23.0"
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
@@ -2982,6 +3087,19 @@
     react-popper "^2.3.0"
     resize-observer-polyfill "^1.5.1"
 
+"@dhis2-ui/popper@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2-ui/popper/-/popper-10.23.0.tgz#42df4aac35c5c1eea790e17784ba7fc76887a4ae"
+  integrity sha512-S/xKV9k2yZ5dYbVMpKKMkQX3WVGkN7GLN2IVMUA7JAxnAUVS3wzQBsvvWrMIdS5327fSzajnYiAfo/ap43wxaw==
+  dependencies:
+    "@dhis2/prop-types" "^3.1.2"
+    "@dhis2/ui-constants" "10.23.0"
+    "@popperjs/core" "^2.11.8"
+    classnames "^2.3.1"
+    prop-types "^15.7.2"
+    react-popper "^2.3.0"
+    resize-observer-polyfill "^1.5.1"
+
 "@dhis2-ui/portal@10.17.0":
   version "10.17.0"
   resolved "https://registry.yarnpkg.com/@dhis2-ui/portal/-/portal-10.17.0.tgz#b9f19f50625bdab61242f0225e97ea67dadcebd4"
@@ -2998,13 +3116,11 @@
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
-"@dhis2-ui/radio@10.17.0":
-  version "10.17.0"
-  resolved "https://registry.yarnpkg.com/@dhis2-ui/radio/-/radio-10.17.0.tgz#95f119fbf55972d1c4756d4b302b04ab8fac42e9"
-  integrity sha512-8CIvwzoAIpQguV1m91EBvskMBBZT14BjeJ13gtXctTnM5dvENhQaN7W31MZYQ0hND6l4V3tMd5FmXiEjm/VITw==
+"@dhis2-ui/portal@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2-ui/portal/-/portal-10.23.0.tgz#a5eb411a39f0b54c950ea78060e049b1c1440248"
+  integrity sha512-XMZXa/0gNU1rFu2crGwJa6i4m0T5vc89SFx9yUp7/5CjBFuy1j+aNb1fYOuucj0Fp/XtoAXiKmYaqHfiDxYhfg==
   dependencies:
-    "@dhis2/prop-types" "^3.1.2"
-    "@dhis2/ui-constants" "10.17.0"
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
@@ -3015,6 +3131,16 @@
   dependencies:
     "@dhis2/prop-types" "^3.1.2"
     "@dhis2/ui-constants" "10.20.0"
+    classnames "^2.3.1"
+    prop-types "^15.7.2"
+
+"@dhis2-ui/radio@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2-ui/radio/-/radio-10.23.0.tgz#be82232b4664f4acd98d07e6dc3cbbe5cef98ae4"
+  integrity sha512-F6IXg7ZAHEqcTVS+aft4XKkpuY2yRyaR/lQiGmuhCnqd0cmgu4Hby0m9G7BdgRTjQ25wPq32oujp/Jfyh6aWxA==
+  dependencies:
+    "@dhis2/prop-types" "^3.1.2"
+    "@dhis2/ui-constants" "10.23.0"
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
@@ -3038,13 +3164,13 @@
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
-"@dhis2-ui/segmented-control@10.17.0":
-  version "10.17.0"
-  resolved "https://registry.yarnpkg.com/@dhis2-ui/segmented-control/-/segmented-control-10.17.0.tgz#84b136b4f5006f7d7f762738c1002777e6295c94"
-  integrity sha512-mrW1t3+IvgK8C/a993K5zMBS4cd40AnevZ3Ygk7oGE0mgwdNMDYCrbboiX3SMF3LO6r4iWUJcCouBTWRyRYOlQ==
+"@dhis2-ui/required@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2-ui/required/-/required-10.23.0.tgz#9cfbad87f914e85fef505de1d5c612d2be389540"
+  integrity sha512-E4/vbRYYKZt+3/z7bB+wyeAY/+PyJ1zpMyYsAS40gLHAsp3Uv6jPylP1FyZns7/sEqsqxHBzGyP+kuBGCfqfSw==
   dependencies:
     "@dhis2/prop-types" "^3.1.2"
-    "@dhis2/ui-constants" "10.17.0"
+    "@dhis2/ui-constants" "10.23.0"
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
@@ -3058,63 +3184,36 @@
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
-"@dhis2-ui/select@10.17.0":
-  version "10.17.0"
-  resolved "https://registry.yarnpkg.com/@dhis2-ui/select/-/select-10.17.0.tgz#f1239a02bf740fd75b087079f196cf52e53ee8a9"
-  integrity sha512-08oVhvhmjkVMUYjVwOUzQx+WMRV8iKdzP1NdJHfwaAycx9i32Wa5Egnjq4cJKTGEPMq1hGh5peoOLYeyYCsB8g==
+"@dhis2-ui/segmented-control@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2-ui/segmented-control/-/segmented-control-10.23.0.tgz#5a898e0a172f1aff8d752eef3c394c0cf8afa53b"
+  integrity sha512-DIH4CPn+KRDTff27CX9aayZGRSd9ZtiwMnm1W9PwHoVKN5dPRnum57YEJdJWMrZfLHpvCN3G4yqH5N87ZYPnJQ==
   dependencies:
-    "@dhis2-ui/box" "10.17.0"
-    "@dhis2-ui/button" "10.17.0"
-    "@dhis2-ui/card" "10.17.0"
-    "@dhis2-ui/checkbox" "10.17.0"
-    "@dhis2-ui/chip" "10.17.0"
-    "@dhis2-ui/field" "10.17.0"
-    "@dhis2-ui/input" "10.17.0"
-    "@dhis2-ui/layer" "10.17.0"
-    "@dhis2-ui/loader" "10.17.0"
-    "@dhis2-ui/popper" "10.17.0"
-    "@dhis2-ui/status-icon" "10.17.0"
-    "@dhis2-ui/tooltip" "10.17.0"
     "@dhis2/prop-types" "^3.1.2"
-    "@dhis2/ui-constants" "10.17.0"
-    "@dhis2/ui-icons" "10.17.0"
+    "@dhis2/ui-constants" "10.23.0"
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
-"@dhis2-ui/select@10.20.0":
-  version "10.20.0"
-  resolved "https://registry.yarnpkg.com/@dhis2-ui/select/-/select-10.20.0.tgz#5495aa96f949355e187b9a4ebd09113b707d3b61"
-  integrity sha512-WoFES+fBDnxB8EqlMAVtijJcbPkbaZAIi1FPP7dfEKFeGo+sIYW0AweZperdCiiVLcvQUQqSlmOEjtA+3YaBMg==
+"@dhis2-ui/select@10.20.0", "@dhis2-ui/select@10.23.0", "@dhis2-ui/select@^10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2-ui/select/-/select-10.23.0.tgz#b0b914db9555ba7324df431631755cba920e8bd6"
+  integrity sha512-M6vCqtXgkiguOQJMdpjTMHGvXKF4TW7Um6twSUxZMmZVCUiJpzMq9OC80m1nCiXNBaQhlEdmdqx/eajr1+NLwQ==
   dependencies:
-    "@dhis2-ui/box" "10.20.0"
-    "@dhis2-ui/button" "10.20.0"
-    "@dhis2-ui/card" "10.20.0"
-    "@dhis2-ui/checkbox" "10.20.0"
-    "@dhis2-ui/chip" "10.20.0"
-    "@dhis2-ui/field" "10.20.0"
-    "@dhis2-ui/input" "10.20.0"
-    "@dhis2-ui/layer" "10.20.0"
-    "@dhis2-ui/loader" "10.20.0"
-    "@dhis2-ui/popper" "10.20.0"
-    "@dhis2-ui/status-icon" "10.20.0"
-    "@dhis2-ui/tooltip" "10.20.0"
+    "@dhis2-ui/box" "10.23.0"
+    "@dhis2-ui/button" "10.23.0"
+    "@dhis2-ui/card" "10.23.0"
+    "@dhis2-ui/checkbox" "10.23.0"
+    "@dhis2-ui/chip" "10.23.0"
+    "@dhis2-ui/field" "10.23.0"
+    "@dhis2-ui/input" "10.23.0"
+    "@dhis2-ui/layer" "10.23.0"
+    "@dhis2-ui/loader" "10.23.0"
+    "@dhis2-ui/popper" "10.23.0"
+    "@dhis2-ui/status-icon" "10.23.0"
+    "@dhis2-ui/tooltip" "10.23.0"
     "@dhis2/prop-types" "^3.1.2"
-    "@dhis2/ui-constants" "10.20.0"
-    "@dhis2/ui-icons" "10.20.0"
-    classnames "^2.3.1"
-    prop-types "^15.7.2"
-
-"@dhis2-ui/selector-bar@10.17.0":
-  version "10.17.0"
-  resolved "https://registry.yarnpkg.com/@dhis2-ui/selector-bar/-/selector-bar-10.17.0.tgz#d27862a5417437842720f8e9efee53dbc435cbf5"
-  integrity sha512-D4pJKtfo6Dtg3CD6ZpXTKJgrKQcrcCjUPQv2On6ce8u+PS3F57jQj8EBU2QpDyM+uachPPUXBNVil8J0PuFFvg==
-  dependencies:
-    "@dhis2-ui/button" "10.17.0"
-    "@dhis2-ui/card" "10.17.0"
-    "@dhis2-ui/layer" "10.17.0"
-    "@dhis2-ui/popper" "10.17.0"
-    "@dhis2/ui-constants" "10.17.0"
-    "@dhis2/ui-icons" "10.17.0"
+    "@dhis2/ui-constants" "10.23.0"
+    "@dhis2/ui-icons" "10.23.0"
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
@@ -3132,29 +3231,17 @@
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
-"@dhis2-ui/sharing-dialog@10.17.0":
-  version "10.17.0"
-  resolved "https://registry.yarnpkg.com/@dhis2-ui/sharing-dialog/-/sharing-dialog-10.17.0.tgz#1ef8d98d64bc4612678321565b92b7c1de6e66c2"
-  integrity sha512-2syg0+nnjgG56ftYcMCKDdM2r3gO5ahqAtO4J6wOi+mBwqiTvIyy+zvpJxo8cX2/gLlDq40n5cGxuknvigrZNA==
+"@dhis2-ui/selector-bar@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2-ui/selector-bar/-/selector-bar-10.23.0.tgz#1a6aa169b57dbf584bf91085f75bf7345ba787d4"
+  integrity sha512-PonwkVqacOpN4tK7zBg8TnGY7I/GgYv6B8j7FNtJYODKRpY1E5PEw2TyLgVzoC61DBx/Ug1UgNIXxaQji14FGg==
   dependencies:
-    "@dhis2-ui/box" "10.17.0"
-    "@dhis2-ui/button" "10.17.0"
-    "@dhis2-ui/card" "10.17.0"
-    "@dhis2-ui/divider" "10.17.0"
-    "@dhis2-ui/input" "10.17.0"
-    "@dhis2-ui/layer" "10.17.0"
-    "@dhis2-ui/menu" "10.17.0"
-    "@dhis2-ui/modal" "10.17.0"
-    "@dhis2-ui/notice-box" "10.17.0"
-    "@dhis2-ui/popper" "10.17.0"
-    "@dhis2-ui/select" "10.17.0"
-    "@dhis2-ui/tab" "10.17.0"
-    "@dhis2-ui/tooltip" "10.17.0"
-    "@dhis2-ui/user-avatar" "10.17.0"
-    "@dhis2/prop-types" "^3.1.2"
-    "@dhis2/ui-constants" "10.17.0"
-    "@dhis2/ui-icons" "10.17.0"
-    "@react-hook/size" "^2.1.2"
+    "@dhis2-ui/button" "10.23.0"
+    "@dhis2-ui/card" "10.23.0"
+    "@dhis2-ui/layer" "10.23.0"
+    "@dhis2-ui/popper" "10.23.0"
+    "@dhis2/ui-constants" "10.23.0"
+    "@dhis2/ui-icons" "10.23.0"
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
@@ -3184,6 +3271,32 @@
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
+"@dhis2-ui/sharing-dialog@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2-ui/sharing-dialog/-/sharing-dialog-10.23.0.tgz#eacb3689562d15315e455dd32ac9cd68e1c5ad43"
+  integrity sha512-nclh7IzNfMH2yuoV1tlDGTFgmEAt8OWzGgRpAb2R2i4jbffoaaWTmqunJ/M8tzV8FPBkCe1exjiifW4gInl3iw==
+  dependencies:
+    "@dhis2-ui/box" "10.23.0"
+    "@dhis2-ui/button" "10.23.0"
+    "@dhis2-ui/card" "10.23.0"
+    "@dhis2-ui/divider" "10.23.0"
+    "@dhis2-ui/input" "10.23.0"
+    "@dhis2-ui/layer" "10.23.0"
+    "@dhis2-ui/menu" "10.23.0"
+    "@dhis2-ui/modal" "10.23.0"
+    "@dhis2-ui/notice-box" "10.23.0"
+    "@dhis2-ui/popper" "10.23.0"
+    "@dhis2-ui/select" "10.23.0"
+    "@dhis2-ui/tab" "10.23.0"
+    "@dhis2-ui/tooltip" "10.23.0"
+    "@dhis2-ui/user-avatar" "10.23.0"
+    "@dhis2/prop-types" "^3.1.2"
+    "@dhis2/ui-constants" "10.23.0"
+    "@dhis2/ui-icons" "10.23.0"
+    "@react-hook/size" "^2.1.2"
+    classnames "^2.3.1"
+    prop-types "^15.7.2"
+
 "@dhis2-ui/status-icon@10.17.0":
   version "10.17.0"
   resolved "https://registry.yarnpkg.com/@dhis2-ui/status-icon/-/status-icon-10.17.0.tgz#f49e7cec9afcc16ced217783d7453fed4beff0f7"
@@ -3208,15 +3321,15 @@
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
-"@dhis2-ui/switch@10.17.0":
-  version "10.17.0"
-  resolved "https://registry.yarnpkg.com/@dhis2-ui/switch/-/switch-10.17.0.tgz#c85de30b4f7b216da105b6a74ef0fa8d86e47798"
-  integrity sha512-H20QKOUthIKUmdOYMKDf70c8CqYjeCpHyHK2oZ5vEsB+6rZmpyc8suPwraOYs0pQKJNgXE+KGqLOigCHp5++Ug==
+"@dhis2-ui/status-icon@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2-ui/status-icon/-/status-icon-10.23.0.tgz#3d8c67a4a874dbd2ac539e362df8afcf938155f8"
+  integrity sha512-wJqt1T8BVG2Jm5bNVElNsD90PIKWzFrMHFpK2T/4Qok19sGvOZUFh3bYBGcVT7ahax1mlUd9TKR82qtIa7mIOw==
   dependencies:
-    "@dhis2-ui/field" "10.17.0"
-    "@dhis2-ui/required" "10.17.0"
+    "@dhis2-ui/loader" "10.23.0"
     "@dhis2/prop-types" "^3.1.2"
-    "@dhis2/ui-constants" "10.17.0"
+    "@dhis2/ui-constants" "10.23.0"
+    "@dhis2/ui-icons" "10.23.0"
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
@@ -3232,15 +3345,15 @@
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
-"@dhis2-ui/tab@10.17.0":
-  version "10.17.0"
-  resolved "https://registry.yarnpkg.com/@dhis2-ui/tab/-/tab-10.17.0.tgz#2c9a14deb6c4d312d5c1ddf7bc0542e4290cafea"
-  integrity sha512-TN5LMeQ76U7W9UMHmNVcPuzKyemp0wM3W48vyz3HEIb6IL+/bCi+1E7QaH1e6C4SFlCCFGvtRaivCXYJwAHz2g==
+"@dhis2-ui/switch@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2-ui/switch/-/switch-10.23.0.tgz#ee9f95272a2734369f531fe612a14c49362f2442"
+  integrity sha512-6dWnXOu1Q9hgpeWYClSfnHsRTdWPZmFInpJmGiUKC8Qx4lJoBBAAZDAo4+bDsBTN4+i3OMfGLchyIhy6TDa3PA==
   dependencies:
-    "@dhis2-ui/tooltip" "10.17.0"
+    "@dhis2-ui/field" "10.23.0"
+    "@dhis2-ui/required" "10.23.0"
     "@dhis2/prop-types" "^3.1.2"
-    "@dhis2/ui-constants" "10.17.0"
-    "@dhis2/ui-icons" "10.17.0"
+    "@dhis2/ui-constants" "10.23.0"
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
@@ -3256,14 +3369,15 @@
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
-"@dhis2-ui/table@10.17.0":
-  version "10.17.0"
-  resolved "https://registry.yarnpkg.com/@dhis2-ui/table/-/table-10.17.0.tgz#1d10278bbd8b5c23e568f6b6344bd4e17d427848"
-  integrity sha512-68ZobaCSeTHnk9uuy97kCUgu2RM4P6idLMjKXEswRlFovb7F8p+fwYfLi+tFe7xs1/Znhvnv8ZWsafapH/eZpg==
+"@dhis2-ui/tab@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2-ui/tab/-/tab-10.23.0.tgz#a5ffa21ba60d39adbf3f6999ad0f732375931b4b"
+  integrity sha512-08q+cFn4PFfmLjqolCg3Ec5aGdhoLztrtKVk3yAd9zpHeloSKcpQK9DEmpK1N06PWDAcqFTAq62+IFwQ1oXiHw==
   dependencies:
+    "@dhis2-ui/tooltip" "10.23.0"
     "@dhis2/prop-types" "^3.1.2"
-    "@dhis2/ui-constants" "10.17.0"
-    "@dhis2/ui-icons" "10.17.0"
+    "@dhis2/ui-constants" "10.23.0"
+    "@dhis2/ui-icons" "10.23.0"
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
@@ -3278,13 +3392,14 @@
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
-"@dhis2-ui/tag@10.17.0":
-  version "10.17.0"
-  resolved "https://registry.yarnpkg.com/@dhis2-ui/tag/-/tag-10.17.0.tgz#fcafb6520788aa45376392f66d20fb53fb3897f0"
-  integrity sha512-O9KcXlrA7/9js18BIvhxp1PROSKSa30IH5i6lUTEAPagjIcKAK82oSUAXN2QLSkFAfwmF2sxEqQZ9W7L94U0TA==
+"@dhis2-ui/table@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2-ui/table/-/table-10.23.0.tgz#952d1fe436b2ca0e0041dd41e28fde650c4ebc14"
+  integrity sha512-pblc0YcqZspD+uRAnS71pAejvYdxHb4Lwz9zoQqpl2DQzMJUyCNF4c0YZo3sk4Mg1HjcgLarFgoYJjzu/Ik0bQ==
   dependencies:
     "@dhis2/prop-types" "^3.1.2"
-    "@dhis2/ui-constants" "10.17.0"
+    "@dhis2/ui-constants" "10.23.0"
+    "@dhis2/ui-icons" "10.23.0"
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
@@ -3298,18 +3413,13 @@
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
-"@dhis2-ui/text-area@10.17.0":
-  version "10.17.0"
-  resolved "https://registry.yarnpkg.com/@dhis2-ui/text-area/-/text-area-10.17.0.tgz#fd2979d698146b0f4e77ba88750ea599ade4d19e"
-  integrity sha512-kfUlkoVInWyENi7rvYaOU26CpdsiP42/zjpPESd+LhYGXSlO1qeVmi4UhGM/AziORHCdFr2DaEyR39hEf/Jrxg==
+"@dhis2-ui/tag@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2-ui/tag/-/tag-10.23.0.tgz#2efca2de4a6f11ed9471879316f6731b0f144f5e"
+  integrity sha512-7eAYcw0mZc3gAH9YDrbm6yYThVCGzqbwHudHpmTMhaXtNK82XgYosOXt/KASgW6BKdllERkk5REP+8EUH7b5iA==
   dependencies:
-    "@dhis2-ui/box" "10.17.0"
-    "@dhis2-ui/field" "10.17.0"
-    "@dhis2-ui/loader" "10.17.0"
-    "@dhis2-ui/status-icon" "10.17.0"
     "@dhis2/prop-types" "^3.1.2"
-    "@dhis2/ui-constants" "10.17.0"
-    "@dhis2/ui-icons" "10.17.0"
+    "@dhis2/ui-constants" "10.23.0"
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
@@ -3328,15 +3438,18 @@
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
-"@dhis2-ui/tooltip@10.17.0":
-  version "10.17.0"
-  resolved "https://registry.yarnpkg.com/@dhis2-ui/tooltip/-/tooltip-10.17.0.tgz#0df67c237c5503a503c5d6dce9b44d5f661f2d4a"
-  integrity sha512-7K/QXbl7ehJV3MhkZ/PtPEoVO2y/1Jr8z0/SEt0osddwCzf3amlYMSsE6s8s5r9n7H8KdhADyNLFsxhS/xTLXQ==
+"@dhis2-ui/text-area@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2-ui/text-area/-/text-area-10.23.0.tgz#8f429ee674183ff67832dca35b2cedc474174ed7"
+  integrity sha512-Qhl+NHHE1PvzHBPfImmqPHB8vcrNe49+2YXcakPLh9Kp8EwcfG7AG6nFNK0CQoj4qxto/gk4dAjEUv5P7goZeg==
   dependencies:
-    "@dhis2-ui/popper" "10.17.0"
-    "@dhis2-ui/portal" "10.17.0"
+    "@dhis2-ui/box" "10.23.0"
+    "@dhis2-ui/field" "10.23.0"
+    "@dhis2-ui/loader" "10.23.0"
+    "@dhis2-ui/status-icon" "10.23.0"
     "@dhis2/prop-types" "^3.1.2"
-    "@dhis2/ui-constants" "10.17.0"
+    "@dhis2/ui-constants" "10.23.0"
+    "@dhis2/ui-icons" "10.23.0"
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
@@ -3352,19 +3465,15 @@
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
-"@dhis2-ui/transfer@10.17.0":
-  version "10.17.0"
-  resolved "https://registry.yarnpkg.com/@dhis2-ui/transfer/-/transfer-10.17.0.tgz#574d4703b41a93595b68047c9d4019c311560f7f"
-  integrity sha512-OAV2Gtejr9E56PUhNni5fcjfUEr9DdKaYZSoAORWnYO/aL/kY5nULYIhzWyifa34/fhKTj0wkVtP5AWllf4ugA==
+"@dhis2-ui/tooltip@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2-ui/tooltip/-/tooltip-10.23.0.tgz#ae5b689a47537c8c5e61942aaa57b276be5f553a"
+  integrity sha512-tl8ciPSHZPIs7/lXll0/Fyx5ceWPsxuqfDuo74ytRZ5Oh2HqPHO04bQsnJ+SAj9Fwxba6wcx/snWw1y16Lj6ig==
   dependencies:
-    "@dhis2-ui/button" "10.17.0"
-    "@dhis2-ui/field" "10.17.0"
-    "@dhis2-ui/input" "10.17.0"
-    "@dhis2-ui/intersection-detector" "10.17.0"
-    "@dhis2-ui/loader" "10.17.0"
-    "@dhis2-ui/tooltip" "10.17.0"
+    "@dhis2-ui/popper" "10.23.0"
+    "@dhis2-ui/portal" "10.23.0"
     "@dhis2/prop-types" "^3.1.2"
-    "@dhis2/ui-constants" "10.17.0"
+    "@dhis2/ui-constants" "10.23.0"
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
@@ -3385,13 +3494,20 @@
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
-"@dhis2-ui/user-avatar@10.17.0":
-  version "10.17.0"
-  resolved "https://registry.yarnpkg.com/@dhis2-ui/user-avatar/-/user-avatar-10.17.0.tgz#6fe036010fd66207b98cc00cc8fac0059e4d157a"
-  integrity sha512-Guoc/1ms6gpMq1vHDoBs7c2JvYWP0xRKEuYJMHKFN3mEkoQIdRCcrpbej67b/4ufoDWpjOVGpsZ4HGil4SmfJg==
+"@dhis2-ui/transfer@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2-ui/transfer/-/transfer-10.23.0.tgz#2e42899e0d15d1cc730cbaacd238250269012bb5"
+  integrity sha512-t3llrYaGqWM+BXQKtzKM0KrI55/hwketXLSWHGle08GFJksR05JpRxMRPllTXVKxYN9OFKiNdy5Lt/Q56qxJKg==
   dependencies:
+    "@dhis2-ui/button" "10.23.0"
+    "@dhis2-ui/field" "10.23.0"
+    "@dhis2-ui/input" "10.23.0"
+    "@dhis2-ui/intersection-detector" "10.23.0"
+    "@dhis2-ui/loader" "10.23.0"
+    "@dhis2-ui/tooltip" "10.23.0"
     "@dhis2/prop-types" "^3.1.2"
-    "@dhis2/ui-constants" "10.17.0"
+    "@dhis2/ui-constants" "10.23.0"
+    "@dnd-kit/core" "^6.3.1"
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
@@ -3402,6 +3518,16 @@
   dependencies:
     "@dhis2/prop-types" "^3.1.2"
     "@dhis2/ui-constants" "10.20.0"
+    classnames "^2.3.1"
+    prop-types "^15.7.2"
+
+"@dhis2-ui/user-avatar@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2-ui/user-avatar/-/user-avatar-10.23.0.tgz#c9f281a891af615461004bb0fd4f9f8d29f2776f"
+  integrity sha512-3KP37K1b62VqRdIn98aFSVNffo2b45vLwI1zKCCH4Nhz/iSbiP2FUoyE3nc0juqX0XKiGQVcfKg6fQerLJ8FNQ==
+  dependencies:
+    "@dhis2/prop-types" "^3.1.2"
+    "@dhis2/ui-constants" "10.23.0"
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
@@ -3681,25 +3807,12 @@
   dependencies:
     prop-types "^15.7.2"
 
-"@dhis2/ui-forms@10.17.0":
-  version "10.17.0"
-  resolved "https://registry.yarnpkg.com/@dhis2/ui-forms/-/ui-forms-10.17.0.tgz#fbd42b05dabfa853be1dde2257c7ffe2bcbcccde"
-  integrity sha512-0rOkRE+wja5H7zeBMoY+7q6/PJv3H+b5ACQEFScA918Pwl/cbkfhlB48G8mlV4lLJUu04NZs/jobTq668vWjeA==
+"@dhis2/ui-constants@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2/ui-constants/-/ui-constants-10.23.0.tgz#12003f56f164657b967b3bc3e98a5800201ee467"
+  integrity sha512-jv+xx6nef5R1Vmbi2qacdkNkxfr9L5Y4o6b4XRT/FMbVkx+0J12q1rlkvfvZ8A3EyhoxTXyxZbMGwcjrchYhLQ==
   dependencies:
-    "@dhis2-ui/button" "10.17.0"
-    "@dhis2-ui/checkbox" "10.17.0"
-    "@dhis2-ui/field" "10.17.0"
-    "@dhis2-ui/file-input" "10.17.0"
-    "@dhis2-ui/input" "10.17.0"
-    "@dhis2-ui/radio" "10.17.0"
-    "@dhis2-ui/select" "10.17.0"
-    "@dhis2-ui/switch" "10.17.0"
-    "@dhis2-ui/text-area" "10.17.0"
-    "@dhis2/prop-types" "^3.1.2"
-    classnames "^2.3.1"
-    final-form "^4.20.2"
     prop-types "^15.7.2"
-    react-final-form "^6.5.3"
 
 "@dhis2/ui-forms@10.20.0":
   version "10.20.0"
@@ -3721,6 +3834,26 @@
     prop-types "^15.7.2"
     react-final-form "^6.5.3"
 
+"@dhis2/ui-forms@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2/ui-forms/-/ui-forms-10.23.0.tgz#fdc7ceff236afea3ac3c51314e765c0fe8d98631"
+  integrity sha512-lSOJGigSZhRj8ypntG534TTH7irxk874l4tO0WElScvha/klmuVtE3Qrfv4q4S6bIsbhvAu0h4F8rvFq3xjB0g==
+  dependencies:
+    "@dhis2-ui/button" "10.23.0"
+    "@dhis2-ui/checkbox" "10.23.0"
+    "@dhis2-ui/field" "10.23.0"
+    "@dhis2-ui/file-input" "10.23.0"
+    "@dhis2-ui/input" "10.23.0"
+    "@dhis2-ui/radio" "10.23.0"
+    "@dhis2-ui/select" "10.23.0"
+    "@dhis2-ui/switch" "10.23.0"
+    "@dhis2-ui/text-area" "10.23.0"
+    "@dhis2/prop-types" "^3.1.2"
+    classnames "^2.3.1"
+    final-form "^4.20.2"
+    prop-types "^15.7.2"
+    react-final-form "^6.5.3"
+
 "@dhis2/ui-icons@10.17.0":
   version "10.17.0"
   resolved "https://registry.yarnpkg.com/@dhis2/ui-icons/-/ui-icons-10.17.0.tgz#164efacc9c279bc4e6fa236bb81f0479ac3636aa"
@@ -3731,60 +3864,10 @@
   resolved "https://registry.yarnpkg.com/@dhis2/ui-icons/-/ui-icons-10.20.0.tgz#31f99d3aed39560455ec8230a206b285af3385ec"
   integrity sha512-oQ/0UeK6X31Nr5lErwQ3jm8hKEGXfaDVMARBChfdF/NR2Mb95XKih7O2esDPy/h8NBKQ7bl+J/cevaZ+37jn0A==
 
-"@dhis2/ui@^10.17.0":
-  version "10.17.0"
-  resolved "https://registry.yarnpkg.com/@dhis2/ui/-/ui-10.17.0.tgz#05bc05d27a2eb6c786c60619968200df6bc43c5a"
-  integrity sha512-EsxTCqwqKWuraJmHTJfgcFJKBuEvNDud8CeEeGEjADz5NT42obv24pWeEkTMa64K57TdyKPw3UiAP9x0uw83nA==
-  dependencies:
-    "@dhis2-ui/alert" "10.17.0"
-    "@dhis2-ui/box" "10.17.0"
-    "@dhis2-ui/button" "10.17.0"
-    "@dhis2-ui/calendar" "10.17.0"
-    "@dhis2-ui/card" "10.17.0"
-    "@dhis2-ui/center" "10.17.0"
-    "@dhis2-ui/checkbox" "10.17.0"
-    "@dhis2-ui/chip" "10.17.0"
-    "@dhis2-ui/cover" "10.17.0"
-    "@dhis2-ui/css" "10.17.0"
-    "@dhis2-ui/divider" "10.17.0"
-    "@dhis2-ui/field" "10.17.0"
-    "@dhis2-ui/file-input" "10.17.0"
-    "@dhis2-ui/header-bar" "10.17.0"
-    "@dhis2-ui/help" "10.17.0"
-    "@dhis2-ui/input" "10.17.0"
-    "@dhis2-ui/intersection-detector" "10.17.0"
-    "@dhis2-ui/label" "10.17.0"
-    "@dhis2-ui/layer" "10.17.0"
-    "@dhis2-ui/legend" "10.17.0"
-    "@dhis2-ui/loader" "10.17.0"
-    "@dhis2-ui/logo" "10.17.0"
-    "@dhis2-ui/menu" "10.17.0"
-    "@dhis2-ui/modal" "10.17.0"
-    "@dhis2-ui/node" "10.17.0"
-    "@dhis2-ui/notice-box" "10.17.0"
-    "@dhis2-ui/organisation-unit-tree" "10.17.0"
-    "@dhis2-ui/pagination" "10.17.0"
-    "@dhis2-ui/popover" "10.17.0"
-    "@dhis2-ui/popper" "10.17.0"
-    "@dhis2-ui/portal" "10.17.0"
-    "@dhis2-ui/radio" "10.17.0"
-    "@dhis2-ui/required" "10.17.0"
-    "@dhis2-ui/segmented-control" "10.17.0"
-    "@dhis2-ui/select" "10.17.0"
-    "@dhis2-ui/selector-bar" "10.17.0"
-    "@dhis2-ui/sharing-dialog" "10.17.0"
-    "@dhis2-ui/switch" "10.17.0"
-    "@dhis2-ui/tab" "10.17.0"
-    "@dhis2-ui/table" "10.17.0"
-    "@dhis2-ui/tag" "10.17.0"
-    "@dhis2-ui/text-area" "10.17.0"
-    "@dhis2-ui/tooltip" "10.17.0"
-    "@dhis2-ui/transfer" "10.17.0"
-    "@dhis2-ui/user-avatar" "10.17.0"
-    "@dhis2/ui-constants" "10.17.0"
-    "@dhis2/ui-forms" "10.17.0"
-    "@dhis2/ui-icons" "10.17.0"
-    prop-types "^15.7.2"
+"@dhis2/ui-icons@10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2/ui-icons/-/ui-icons-10.23.0.tgz#d2c54f9a8fbe733aa8b1e349b2395bd0d7bc17b8"
+  integrity sha512-bjo+KurZSKAL6vpBHefc8yDPR+d3eozM+Cy7+gkR9ItHb7zqnrUCxnTVMgnOcllt3mjpw+ux/3I2QfOKuCZHng==
 
 "@dhis2/ui@^10.19.3":
   version "10.20.0"
@@ -3839,6 +3922,61 @@
     "@dhis2/ui-constants" "10.20.0"
     "@dhis2/ui-forms" "10.20.0"
     "@dhis2/ui-icons" "10.20.0"
+    prop-types "^15.7.2"
+
+"@dhis2/ui@^10.23.0":
+  version "10.23.0"
+  resolved "https://registry.yarnpkg.com/@dhis2/ui/-/ui-10.23.0.tgz#63d675768f589bdaf07e72d938272b292e4ac5f1"
+  integrity sha512-FiJGFTb+QubCvBgrslqrjTJREsJcMoerCfDpzjITXdhh4Nxi56YyU6M0INdn/JHeHIoFJB9qc/yCPbfruk2x7w==
+  dependencies:
+    "@dhis2-ui/alert" "10.23.0"
+    "@dhis2-ui/box" "10.23.0"
+    "@dhis2-ui/button" "10.23.0"
+    "@dhis2-ui/calendar" "10.23.0"
+    "@dhis2-ui/card" "10.23.0"
+    "@dhis2-ui/center" "10.23.0"
+    "@dhis2-ui/checkbox" "10.23.0"
+    "@dhis2-ui/chip" "10.23.0"
+    "@dhis2-ui/cover" "10.23.0"
+    "@dhis2-ui/css" "10.23.0"
+    "@dhis2-ui/divider" "10.23.0"
+    "@dhis2-ui/field" "10.23.0"
+    "@dhis2-ui/file-input" "10.23.0"
+    "@dhis2-ui/header-bar" "10.23.0"
+    "@dhis2-ui/help" "10.23.0"
+    "@dhis2-ui/input" "10.23.0"
+    "@dhis2-ui/intersection-detector" "10.23.0"
+    "@dhis2-ui/label" "10.23.0"
+    "@dhis2-ui/layer" "10.23.0"
+    "@dhis2-ui/legend" "10.23.0"
+    "@dhis2-ui/loader" "10.23.0"
+    "@dhis2-ui/logo" "10.23.0"
+    "@dhis2-ui/menu" "10.23.0"
+    "@dhis2-ui/modal" "10.23.0"
+    "@dhis2-ui/node" "10.23.0"
+    "@dhis2-ui/notice-box" "10.23.0"
+    "@dhis2-ui/organisation-unit-tree" "10.23.0"
+    "@dhis2-ui/pagination" "10.23.0"
+    "@dhis2-ui/popover" "10.23.0"
+    "@dhis2-ui/popper" "10.23.0"
+    "@dhis2-ui/portal" "10.23.0"
+    "@dhis2-ui/radio" "10.23.0"
+    "@dhis2-ui/required" "10.23.0"
+    "@dhis2-ui/segmented-control" "10.23.0"
+    "@dhis2-ui/select" "10.23.0"
+    "@dhis2-ui/selector-bar" "10.23.0"
+    "@dhis2-ui/sharing-dialog" "10.23.0"
+    "@dhis2-ui/switch" "10.23.0"
+    "@dhis2-ui/tab" "10.23.0"
+    "@dhis2-ui/table" "10.23.0"
+    "@dhis2-ui/tag" "10.23.0"
+    "@dhis2-ui/text-area" "10.23.0"
+    "@dhis2-ui/tooltip" "10.23.0"
+    "@dhis2-ui/transfer" "10.23.0"
+    "@dhis2-ui/user-avatar" "10.23.0"
+    "@dhis2/ui-constants" "10.23.0"
+    "@dhis2/ui-forms" "10.23.0"
+    "@dhis2/ui-icons" "10.23.0"
     prop-types "^15.7.2"
 
 "@dnd-kit/accessibility@^3.1.1":

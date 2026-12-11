@@ -7,6 +7,7 @@ import { useWindowedOptions } from './useWindowedOptions';
 type Option = {
     value: any;
     label: string;
+    icon: React.ReactNode;
 };
 
 type Props = {
