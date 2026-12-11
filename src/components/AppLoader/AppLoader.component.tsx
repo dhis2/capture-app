@@ -2,6 +2,7 @@ import React, { useCallback, useMemo, useEffect } from 'react';
 import log from 'loglevel';
 import i18n from '@dhis2/d2-i18n';
 import { useDataEngine, useConfig, useTimeZoneConversion } from '@dhis2/app-runtime';
+import { useQueryClient } from '@tanstack/react-query';
 import { LoadingMaskForPage } from 'capture-core/components/LoadingMasks';
 import { DisplayException } from 'capture-core/utils/exceptions';
 import { useNavigate } from 'capture-core/utils/routing';
@@ -24,6 +25,7 @@ type Props = {
 
 const useApiUtils = () => {
     const dataEngine = useDataEngine();
+    const queryClient = useQueryClient();
     // We need the ABSOLUTE base url for the instance when building the IndexedDB caches
     // The baseUrl of the root object returned by useConfig is not reliable here as it returns a relative url for:
     // some backend versions (v41 and below) / app-shell versions
@@ -34,6 +36,7 @@ const useApiUtils = () => {
     return useMemo(() => ({
         querySingleResource: makeQuerySingleResource(dataEngine.query.bind(dataEngine)),
         mutate: dataEngine.mutate.bind(dataEngine),
+        queryClient,
         // UPDATE 2025.08.28: This is actually getting the RELATIVE api path in a prod enviroment.
         // When we update app-runtime, it will probably get the absolute path for backend versions 42 and above.
         // This is used in the epics for making api requests, so should not matter if absolute or relative,
@@ -43,7 +46,7 @@ const useApiUtils = () => {
         serverVersion,
         absoluteBaseUrl,
         fromClientDate,
-    }), [dataEngine, serverVersion, absoluteBaseUrl, fromClientDate]);
+    }), [dataEngine, queryClient, serverVersion, absoluteBaseUrl, fromClientDate]);
 };
 
 export const AppLoader = (props: Props) => {
@@ -52,6 +55,7 @@ export const AppLoader = (props: Props) => {
     const {
         querySingleResource,
         mutate,
+        queryClient,
         absoluteApiPath,
         serverVersion,
         absoluteBaseUrl,
@@ -81,6 +85,7 @@ export const AppLoader = (props: Props) => {
                 navigate, {
                     querySingleResource,
                     mutate,
+                    queryClient,
                     absoluteApiPath,
                     serverVersion,
                     fromClientDate,
@@ -107,6 +112,7 @@ export const AppLoader = (props: Props) => {
         onRunApp,
         querySingleResource,
         mutate,
+        queryClient,
         absoluteApiPath,
         navigate,
         serverVersion,
