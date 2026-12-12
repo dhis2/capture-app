@@ -9,7 +9,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: i18next-conv\n"
-"POT-Creation-Date: 2026-10-03T19:52:00.618Z\n"
+"POT-Creation-Date: 2026-12-01T14:13:26.019Z\n"
 "PO-Revision-Date: 2019-06-27 07:31+0000\n"
 "Last-Translator: Namwan Chanthavisouk, 2026\n"
 "Language-Team: Lao (https://app.transifex.com/hisp-uio/teams/100509/lo/)\n"
@@ -146,6 +146,9 @@ msgstr "ພື້ນທີ່"
 msgid "Coordinate"
 msgstr "ເສັ້ນສະແດງ"
 
+msgid "Choose an {{orgUnitLabel}} to see the available options"
+msgstr ""
+
 msgid "{{eventLabel}} - {{categoryDisplayName}}"
 msgstr ""
 
@@ -178,12 +181,24 @@ msgstr "{{ stageName }} - ສະຖານະ"
 msgid "A date in the future is not allowed"
 msgstr "ບໍ່ອະນຸຍາດໃຫ້ຕື່ມວັນທີໃນອະນາຄົດ"
 
+msgid "Please provide a valid {{orgUnitLabel}}"
+msgstr ""
+
+msgid "The selected {{orgUnitLabel}} can't collect data for {{programName}}"
+msgstr ""
+
 msgid ""
 "Saving a new {{enrollmentLabel}} in {{programName}} in {{orgUnitName}}."
 msgstr ""
 
+msgid "Saving a new {{enrollmentLabel}} in {{programName}}."
+msgstr ""
+
 msgid "Saving a {{trackedEntityName}} in {{programName}} in {{orgUnitName}}."
 msgstr "ບັນທຶກ {{trackedEntityName}} ໃນ {{programName}} ໃນ {{orgUnitName}}"
+
+msgid "Saving a {{trackedEntityName}} in {{programName}}."
+msgstr ""
 
 msgid "Cancel"
 msgstr "ຍົກເລີກ"
@@ -244,9 +259,6 @@ msgstr "ສໍາເລັດແລ້ວ"
 
 msgid ""
 "Please add or cancel the {{noteLabel}} before saving the {{eventLabel}}"
-msgstr ""
-
-msgid "Please provide a valid {{orgUnitLabel}}"
 msgstr ""
 
 msgid "Save and add another"
@@ -325,6 +337,9 @@ msgstr "ໃນ"
 msgid "Enroll in a program by selecting a program from the top bar."
 msgstr "ລົງທະບຽນໂປແກຼມໂດຍການເລືອກໂປແກຼມຈາກແຖບດ້ານເທິງ."
 
+msgid "Registration"
+msgstr "ລົງທະບຽນ"
+
 msgid "An error has occurred. See log for details"
 msgstr "ພົບຂໍ້​ຜິດ​ພາດ​. ເບິ່ງບັນທຶກສໍາລັບລາຍລະອຽດ"
 
@@ -336,9 +351,17 @@ msgid ""
 "{{eventsLabel}} as well?"
 msgstr ""
 
+msgid "The following {{eventsLabel}} will be completed{{escape}}"
+msgstr ""
+
 msgid "{{count}} {{eventLabel}} in {{programStageName}}"
 msgid_plural "{{count}} {{eventLabel}} in {{programStageName}}"
 msgstr[0] ""
+
+msgid ""
+"The following {{eventsLabel}} will not be completed due to lack of "
+"access{{escape}}"
+msgstr ""
 
 msgid "Yes, complete {{enrollmentLabel}} and {{eventsLabel}}"
 msgstr ""
@@ -398,6 +421,18 @@ msgid "Do you want to create another {{eventLabel}}?"
 msgstr ""
 
 msgid "Yes, create new {{eventLabel}}"
+msgstr ""
+
+msgid "The following errors were found{{escape}}"
+msgstr ""
+
+msgid "The following error was found{{escape}}"
+msgstr ""
+
+msgid "The following warnings were found{{escape}}"
+msgstr ""
+
+msgid "The following warning was found{{escape}}"
 msgstr ""
 
 msgid "Back to form"
@@ -897,9 +932,6 @@ msgstr ""
 "ທ່ານບໍ່ໄດ້ຮັບອະນຸຍາດການເຂົ້າເຖິງເພື່ອສ້າງ {{trackedEntityName}} "
 "ກັບຕົວເລືອກປັດຈຸບັນ"
 
-msgid "Choose an {{orgUnitLabel}} to start reporting"
-msgstr ""
-
 msgid "Choose the {{missingCategories}} to start reporting"
 msgstr "ເລືອກ {{missingCategories}} ເພື່ອເລີ່ມການລາຍງານ"
 
@@ -935,17 +967,8 @@ msgstr "ເຊື່ອມ"
 msgid "Save as new {{trackedEntityName}}"
 msgstr "ບັນທຶກເປັນອັນໃໝ່ {{trackedEntityName}}"
 
-msgid "Some programs are being filtered."
-msgstr "ບາງໂປແກຼມກໍາລັງຖືກກັ່ນຕອງ."
-
-msgid "Show all"
-msgstr "ສະແດງທັງໝົດ"
-
 msgid "Program"
 msgstr "ສາຍງານ"
-
-msgid "Registration"
-msgstr "ລົງທະບຽນ"
 
 msgid "Search results"
 msgstr "ຜົນການຄົ້ນຫາ"
@@ -1055,6 +1078,9 @@ msgstr ""
 msgid "Could not retrieve metadata. Please try again later."
 msgstr "ບໍ່ສາມາດດຶງຂໍ້ມູນ metadata ໄດ້. ກະລຸນາລອງໃໝ່ໃນພາຍຫຼັງ."
 
+msgid "Choose an {{orgUnitLabel}} to start reporting"
+msgstr ""
+
 msgid "The {{enrollmentLabel}} {{eventLabel}} data could not be found"
 msgstr ""
 
@@ -1118,6 +1144,9 @@ msgstr ""
 msgid "This tracked entity is deactivated"
 msgstr ""
 
+msgid "You only have view access to the selected category combination"
+msgstr ""
+
 msgid "Add {{relationshipLabel}}"
 msgstr ""
 
@@ -1144,6 +1173,9 @@ msgstr "ລົບການເລືອກ"
 
 msgid "No programs available."
 msgstr "ບໍ່ພົບໂປແກຼມນີ້"
+
+msgid "Show all"
+msgstr "ສະແດງທັງໝົດ"
 
 msgid "Search for a program"
 msgstr "ຄົ້ນຫາໂປແກຼມ"
@@ -1380,6 +1412,9 @@ msgstr "ໂອນ"
 
 msgid "An error occurred while transferring ownership"
 msgstr "ເກີດຄວາມຜິດພາດໃນຂະນະທີ່ໂອນສິດ"
+
+msgid "Edit {{label}}"
+msgstr ""
 
 msgid "Existing dates for auto-generated {{eventsLabel}} will not be updated."
 msgstr ""
@@ -1919,6 +1954,16 @@ msgstr ""
 msgid "You do not have access to delete {{eventsLabel}}"
 msgstr ""
 
+msgid "{{count}} {{eventLabel}} deleted."
+msgid_plural "{{count}} {{eventLabel}} deleted."
+msgstr[0] ""
+
+msgid ""
+"{{count}} {{eventLabel}} could not be deleted. Please see the details below."
+msgid_plural ""
+"{{count}} {{eventLabel}} could not be deleted. Please see the details below."
+msgstr[0] ""
+
 msgid "Delete {{eventsLabel}}"
 msgstr "ລຶບ {{eventsLabel}}"
 
@@ -1928,12 +1973,10 @@ msgstr ""
 msgid "Are you sure you want to delete the selected {{eventsLabel}}?"
 msgstr ""
 
-msgid "Error deleting {{eventsLabel}}"
+msgid "Some {{eventsLabel}} could not be deleted"
 msgstr ""
 
-msgid ""
-"There was an error while deleting the {{eventsLabel}}. Please see the "
-"details below."
+msgid "Error deleting {{eventsLabel}}"
 msgstr ""
 
 msgid "An error occurred while deleting the {{eventsLabel}}"
@@ -2009,9 +2052,26 @@ msgstr ""
 msgid "You do not have access to delete {{enrollmentsLabel}}"
 msgstr ""
 
+msgid "{{count}} {{enrollmentLabel}} deleted."
+msgid_plural "{{count}} {{enrollmentLabel}} deleted."
+msgstr[0] ""
+
+msgid ""
+"{{count}} {{enrollmentLabel}} could not be deleted. Please see the details "
+"below."
+msgid_plural ""
+"{{count}} {{enrollmentLabel}} could not be deleted. Please see the details "
+"below."
+msgstr[0] ""
+
 msgid ""
 "An error occurred while loading the selected {{enrollmentsLabel}}. Please "
 "try again."
+msgstr ""
+
+msgid ""
+"Please select which {{enrollmentLabel}} statuses you want to "
+"delete{{escape}}"
 msgstr ""
 
 msgid "Active {{enrollmentsLabel}} ({{count}})"
@@ -2026,12 +2086,10 @@ msgid "Cancelled {{enrollmentsLabel}} ({{count}})"
 msgid_plural "Cancelled {{enrollmentsLabel}} ({{count}})"
 msgstr[0] ""
 
-msgid "Error deleting {{enrollmentsLabel}}"
+msgid "Some {{enrollmentsLabel}} could not be deleted"
 msgstr ""
 
-msgid ""
-"There was an error while deleting the {{enrollmentsLabel}}. Please see the "
-"details below."
+msgid "Error deleting {{enrollmentsLabel}}"
 msgstr ""
 
 msgid "Delete selected {{enrollmentsLabel}}"
@@ -2206,9 +2264,6 @@ msgstr "ບໍ່ສາມາດເພີ່ມລາຍຊື່ການເຮ
 
 msgid "Could not delete working list"
 msgstr "ບໍ່ສາມາດລົບລາຍຊື່ການເຮັດວຽກໄດ້"
-
-msgid "Search failed. Please try again."
-msgstr ""
 
 msgid "Error saving tracked entity instance"
 msgstr "ເກີດຄວາມຜິດພາດໃນການບັນທຶກການຕິດຕາມລາຍບຸກຄົນ"
