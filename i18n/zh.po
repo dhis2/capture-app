@@ -8,7 +8,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: i18next-conv\n"
-"POT-Creation-Date: 2026-10-05T10:05:05.847Z\n"
+"POT-Creation-Date: 2026-12-01T14:13:26.019Z\n"
 "PO-Revision-Date: 2019-06-27 07:31+0000\n"
 "Last-Translator: easylin <lin_xd@126.com>, 2026\n"
 "Language-Team: Chinese (https://app.transifex.com/hisp-uio/teams/100509/zh/)\n"
@@ -143,6 +143,9 @@ msgstr "面积"
 msgid "Coordinate"
 msgstr "坐标"
 
+msgid "Choose an {{orgUnitLabel}} to see the available options"
+msgstr ""
+
 msgid "{{eventLabel}} - {{categoryDisplayName}}"
 msgstr "{{eventLabel}} -{{categoryDisplayName}}"
 
@@ -175,13 +178,25 @@ msgstr "{{ stageName }} - 状态"
 msgid "A date in the future is not allowed"
 msgstr "不允许将来的日期"
 
+msgid "Please provide a valid {{orgUnitLabel}}"
+msgstr "请提供一个有效的{{orgUnitLabel}}"
+
+msgid "The selected {{orgUnitLabel}} can't collect data for {{programName}}"
+msgstr ""
+
 msgid ""
 "Saving a new {{enrollmentLabel}} in {{programName}} in {{orgUnitName}}."
 msgstr ""
 "将一个新的{{enrollmentLabel}} 文件保存到{{programName}} 目录下（路径：{{orgUnitName}} ）。"
 
+msgid "Saving a new {{enrollmentLabel}} in {{programName}}."
+msgstr ""
+
 msgid "Saving a {{trackedEntityName}} in {{programName}} in {{orgUnitName}}."
 msgstr "在 {{orgUnitName}} 的 {{programName}} 中保存 {{trackedEntityName}}。"
+
+msgid "Saving a {{trackedEntityName}} in {{programName}}."
+msgstr ""
 
 msgid "Cancel"
 msgstr "取消"
@@ -243,9 +258,6 @@ msgstr "已完成"
 msgid ""
 "Please add or cancel the {{noteLabel}} before saving the {{eventLabel}}"
 msgstr "请在保存前添加或取消{{noteLabel}} 。{{eventLabel}}"
-
-msgid "Please provide a valid {{orgUnitLabel}}"
-msgstr "请提供一个有效的{{orgUnitLabel}}"
 
 msgid "Save and add another"
 msgstr "保存并另外添加"
@@ -323,6 +335,9 @@ msgstr " 在"
 msgid "Enroll in a program by selecting a program from the top bar."
 msgstr "通过从顶部栏中选择一个项目来登记"
 
+msgid "Registration"
+msgstr "注册"
+
 msgid "An error has occurred. See log for details"
 msgstr "发生了错误。查看日志以获取详细信息"
 
@@ -334,9 +349,17 @@ msgid ""
 "{{eventsLabel}} as well?"
 msgstr "您是否还想完成“{{enrollmentLabel}} ”以及所有正在进行的“{{eventsLabel}} ”？"
 
+msgid "The following {{eventsLabel}} will be completed{{escape}}"
+msgstr "以下{{eventsLabel}} 将完成{{escape}}"
+
 msgid "{{count}} {{eventLabel}} in {{programStageName}}"
 msgid_plural "{{count}} {{eventLabel}} in {{programStageName}}"
 msgstr[0] "{{count}} {{eventsLabel}} 在{{programStageName}}"
+
+msgid ""
+"The following {{eventsLabel}} will not be completed due to lack of "
+"access{{escape}}"
+msgstr "由于无法进入，以下{{eventsLabel}} 将无法完成{{escape}}"
 
 msgid "Yes, complete {{enrollmentLabel}} and {{eventsLabel}}"
 msgstr "是的，请访问{{enrollmentLabel}} 并{{eventsLabel}}"
@@ -395,6 +418,18 @@ msgstr "你想再创建一个{{eventLabel}} 吗？"
 
 msgid "Yes, create new {{eventLabel}}"
 msgstr "是的，创建新条目{{eventLabel}}"
+
+msgid "The following errors were found{{escape}}"
+msgstr "发现了以下错误{{escape}}"
+
+msgid "The following error was found{{escape}}"
+msgstr "发现以下错误{{escape}}"
+
+msgid "The following warnings were found{{escape}}"
+msgstr "发现了以下警告{{escape}}"
+
+msgid "The following warning was found{{escape}}"
+msgstr "发现了以下警告{{escape}}"
 
 msgid "Back to form"
 msgstr "回到表单"
@@ -893,9 +928,6 @@ msgid ""
 "selections"
 msgstr "您没有权限在当前选择中创建{{trackedEntityName}} "
 
-msgid "Choose an {{orgUnitLabel}} to start reporting"
-msgstr "选择一个{{orgUnitLabel}} 以开始生成报告"
-
 msgid "Choose the {{missingCategories}} to start reporting"
 msgstr "选择{{missingCategories}}开始报告"
 
@@ -931,17 +963,8 @@ msgstr "链接"
 msgid "Save as new {{trackedEntityName}}"
 msgstr "另存为新的{{trackedEntityName}}"
 
-msgid "Some programs are being filtered."
-msgstr "有些项目已经被过滤了"
-
-msgid "Show all"
-msgstr "显示全部"
-
 msgid "Program"
 msgstr "项目"
-
-msgid "Registration"
-msgstr "注册"
 
 msgid "Search results"
 msgstr "搜索结果"
@@ -1051,6 +1074,9 @@ msgstr "搜索表单 丢失。详见日志"
 msgid "Could not retrieve metadata. Please try again later."
 msgstr "无法检索元数据。请稍后再试。"
 
+msgid "Choose an {{orgUnitLabel}} to start reporting"
+msgstr "选择一个{{orgUnitLabel}} 以开始生成报告"
+
 msgid "The {{enrollmentLabel}} {{eventLabel}} data could not be found"
 msgstr "无法找到{{enrollmentLabel}} {{eventLabel}} 数据 "
 
@@ -1143,6 +1169,9 @@ msgstr "清空选项"
 
 msgid "No programs available."
 msgstr "无可用项目"
+
+msgid "Show all"
+msgstr "显示全部"
 
 msgid "Search for a program"
 msgstr "搜索项目"
@@ -1923,6 +1952,16 @@ msgstr "在完成操作时发生错误{{eventsLabel}}"
 msgid "You do not have access to delete {{eventsLabel}}"
 msgstr "您无权删除{{eventsLabel}}"
 
+msgid "{{count}} {{eventLabel}} deleted."
+msgid_plural "{{count}} {{eventLabel}} deleted."
+msgstr[0] ""
+
+msgid ""
+"{{count}} {{eventLabel}} could not be deleted. Please see the details below."
+msgid_plural ""
+"{{count}} {{eventLabel}} could not be deleted. Please see the details below."
+msgstr[0] ""
+
 msgid "Delete {{eventsLabel}}"
 msgstr "删除{{eventsLabel}}"
 
@@ -1932,13 +1971,11 @@ msgstr "这是无法挽回的。"
 msgid "Are you sure you want to delete the selected {{eventsLabel}}?"
 msgstr "您确定要删除所选的{{eventsLabel}} 吗？"
 
+msgid "Some {{eventsLabel}} could not be deleted"
+msgstr ""
+
 msgid "Error deleting {{eventsLabel}}"
 msgstr "删除时出错{{eventsLabel}}"
-
-msgid ""
-"There was an error while deleting the {{eventsLabel}}. Please see the "
-"details below."
-msgstr "删除{{eventsLabel}} 时发生错误。请参阅以下详细信息。"
 
 msgid "An error occurred while deleting the {{eventsLabel}}"
 msgstr "删除时发生错误：{{eventsLabel}}"
@@ -2013,10 +2050,27 @@ msgstr "完成时发生了一个未知错误{{enrollmentsLabel}}"
 msgid "You do not have access to delete {{enrollmentsLabel}}"
 msgstr "您无权删除{{enrollmentsLabel}}"
 
+msgid "{{count}} {{enrollmentLabel}} deleted."
+msgid_plural "{{count}} {{enrollmentLabel}} deleted."
+msgstr[0] ""
+
+msgid ""
+"{{count}} {{enrollmentLabel}} could not be deleted. Please see the details "
+"below."
+msgid_plural ""
+"{{count}} {{enrollmentLabel}} could not be deleted. Please see the details "
+"below."
+msgstr[0] ""
+
 msgid ""
 "An error occurred while loading the selected {{enrollmentsLabel}}. Please "
 "try again."
 msgstr "加载所选的{{enrollmentsLabel}} 时发生错误。请重试。"
+
+msgid ""
+"Please select which {{enrollmentLabel}} statuses you want to "
+"delete{{escape}}"
+msgstr "请选择您要删除的{{enrollmentLabel}} 状态{{escape}}"
 
 msgid "Active {{enrollmentsLabel}} ({{count}})"
 msgid_plural "Active {{enrollmentsLabel}} ({{count}})"
@@ -2030,13 +2084,11 @@ msgid "Cancelled {{enrollmentsLabel}} ({{count}})"
 msgid_plural "Cancelled {{enrollmentsLabel}} ({{count}})"
 msgstr[0] "已取消{{enrollmentsLabel}} ({{count}})"
 
+msgid "Some {{enrollmentsLabel}} could not be deleted"
+msgstr ""
+
 msgid "Error deleting {{enrollmentsLabel}}"
 msgstr "删除时出错{{enrollmentsLabel}}"
-
-msgid ""
-"There was an error while deleting the {{enrollmentsLabel}}. Please see the "
-"details below."
-msgstr "删除{{enrollmentsLabel}} 时发生错误。请参阅以下详细信息。"
 
 msgid "Delete selected {{enrollmentsLabel}}"
 msgstr "删除所选内容{{enrollmentsLabel}}"
@@ -2210,9 +2262,6 @@ msgstr "不能添加工作列表"
 
 msgid "Could not delete working list"
 msgstr "不能删除工作列表"
-
-msgid "Search failed. Please try again."
-msgstr "搜索失败。请重试。"
 
 msgid "Error saving tracked entity instance"
 msgstr "保存跟踪的实体实例时出错"

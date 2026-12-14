@@ -9,7 +9,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: i18next-conv\n"
-"POT-Creation-Date: 2026-10-03T19:52:00.618Z\n"
+"POT-Creation-Date: 2026-12-01T14:13:26.019Z\n"
 "PO-Revision-Date: 2019-06-27 07:31+0000\n"
 "Last-Translator: Yury Rogachev <yury@dhis2.org>, 2026\n"
 "Language-Team: Russian (https://app.transifex.com/hisp-uio/teams/100509/ru/)\n"
@@ -148,6 +148,9 @@ msgstr "Участок"
 msgid "Coordinate"
 msgstr "Координата"
 
+msgid "Choose an {{orgUnitLabel}} to see the available options"
+msgstr ""
+
 msgid "{{eventLabel}} - {{categoryDisplayName}}"
 msgstr ""
 
@@ -182,12 +185,24 @@ msgstr "{{ stageName }} - Статус"
 msgid "A date in the future is not allowed"
 msgstr "Дата в будущем не допускается"
 
+msgid "Please provide a valid {{orgUnitLabel}}"
+msgstr ""
+
+msgid "The selected {{orgUnitLabel}} can't collect data for {{programName}}"
+msgstr ""
+
 msgid ""
 "Saving a new {{enrollmentLabel}} in {{programName}} in {{orgUnitName}}."
 msgstr ""
 
+msgid "Saving a new {{enrollmentLabel}} in {{programName}}."
+msgstr ""
+
 msgid "Saving a {{trackedEntityName}} in {{programName}} in {{orgUnitName}}."
 msgstr "{{programName}}: Сохранение {{trackedEntityName}} в {{orgUnitName}}."
+
+msgid "Saving a {{trackedEntityName}} in {{programName}}."
+msgstr ""
 
 msgid "Cancel"
 msgstr "Отменить"
@@ -250,9 +265,6 @@ msgstr "Завершен/а/о"
 
 msgid ""
 "Please add or cancel the {{noteLabel}} before saving the {{eventLabel}}"
-msgstr ""
-
-msgid "Please provide a valid {{orgUnitLabel}}"
 msgstr ""
 
 msgid "Save and add another"
@@ -334,6 +346,9 @@ msgstr "в"
 msgid "Enroll in a program by selecting a program from the top bar."
 msgstr "Зарегистрировать в программе, выбрав ее на верхней панели."
 
+msgid "Registration"
+msgstr "Регистрация"
+
 msgid "An error has occurred. See log for details"
 msgstr "Произошла ошибка. Подробности в лог-файле"
 
@@ -345,12 +360,20 @@ msgid ""
 "{{eventsLabel}} as well?"
 msgstr ""
 
+msgid "The following {{eventsLabel}} will be completed{{escape}}"
+msgstr ""
+
 msgid "{{count}} {{eventLabel}} in {{programStageName}}"
 msgid_plural "{{count}} {{eventLabel}} in {{programStageName}}"
 msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 msgstr[3] ""
+
+msgid ""
+"The following {{eventsLabel}} will not be completed due to lack of "
+"access{{escape}}"
+msgstr ""
 
 msgid "Yes, complete {{enrollmentLabel}} and {{eventsLabel}}"
 msgstr ""
@@ -413,6 +436,18 @@ msgid "Do you want to create another {{eventLabel}}?"
 msgstr ""
 
 msgid "Yes, create new {{eventLabel}}"
+msgstr ""
+
+msgid "The following errors were found{{escape}}"
+msgstr ""
+
+msgid "The following error was found{{escape}}"
+msgstr ""
+
+msgid "The following warnings were found{{escape}}"
+msgstr ""
+
+msgid "The following warning was found{{escape}}"
 msgstr ""
 
 msgid "Back to form"
@@ -917,9 +952,6 @@ msgid ""
 "selections"
 msgstr ""
 
-msgid "Choose an {{orgUnitLabel}} to start reporting"
-msgstr ""
-
 msgid "Choose the {{missingCategories}} to start reporting"
 msgstr "Выберите {{missingCategories}}, чтобы начать ввод данных."
 
@@ -955,17 +987,8 @@ msgstr "Создать связку"
 msgid "Save as new {{trackedEntityName}}"
 msgstr "Сохранить как новый/ую/ое {{trackedEntityName}}"
 
-msgid "Some programs are being filtered."
-msgstr "Некоторые программы фильтруются."
-
-msgid "Show all"
-msgstr "Показать все"
-
 msgid "Program"
 msgstr "Программа"
-
-msgid "Registration"
-msgstr "Регистрация"
 
 msgid "Search results"
 msgstr "Результаты поиска"
@@ -1081,6 +1104,9 @@ msgstr ""
 msgid "Could not retrieve metadata. Please try again later."
 msgstr "Не удалось получить метаданные. Повторите попытку позже."
 
+msgid "Choose an {{orgUnitLabel}} to start reporting"
+msgstr ""
+
 msgid "The {{enrollmentLabel}} {{eventLabel}} data could not be found"
 msgstr ""
 
@@ -1144,6 +1170,9 @@ msgstr ""
 msgid "This tracked entity is deactivated"
 msgstr ""
 
+msgid "You only have view access to the selected category combination"
+msgstr ""
+
 msgid "Add {{relationshipLabel}}"
 msgstr ""
 
@@ -1170,6 +1199,9 @@ msgstr "Очистить выбор"
 
 msgid "No programs available."
 msgstr "Нет доступных программ"
+
+msgid "Show all"
+msgstr "Показать все"
 
 msgid "Search for a program"
 msgstr "Поиск программы"
@@ -1411,6 +1443,9 @@ msgstr "Передать"
 
 msgid "An error occurred while transferring ownership"
 msgstr "Произошла ошибка при передаче права собственности"
+
+msgid "Edit {{label}}"
+msgstr ""
 
 msgid "Existing dates for auto-generated {{eventsLabel}} will not be updated."
 msgstr ""
@@ -1963,6 +1998,22 @@ msgstr ""
 msgid "You do not have access to delete {{eventsLabel}}"
 msgstr ""
 
+msgid "{{count}} {{eventLabel}} deleted."
+msgid_plural "{{count}} {{eventLabel}} deleted."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+
+msgid ""
+"{{count}} {{eventLabel}} could not be deleted. Please see the details below."
+msgid_plural ""
+"{{count}} {{eventLabel}} could not be deleted. Please see the details below."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+
 msgid "Delete {{eventsLabel}}"
 msgstr "Удалить {{eventsLabel}}"
 
@@ -1972,12 +2023,10 @@ msgstr ""
 msgid "Are you sure you want to delete the selected {{eventsLabel}}?"
 msgstr ""
 
-msgid "Error deleting {{eventsLabel}}"
+msgid "Some {{eventsLabel}} could not be deleted"
 msgstr ""
 
-msgid ""
-"There was an error while deleting the {{eventsLabel}}. Please see the "
-"details below."
+msgid "Error deleting {{eventsLabel}}"
 msgstr ""
 
 msgid "An error occurred while deleting the {{eventsLabel}}"
@@ -2062,9 +2111,32 @@ msgstr ""
 msgid "You do not have access to delete {{enrollmentsLabel}}"
 msgstr ""
 
+msgid "{{count}} {{enrollmentLabel}} deleted."
+msgid_plural "{{count}} {{enrollmentLabel}} deleted."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+
+msgid ""
+"{{count}} {{enrollmentLabel}} could not be deleted. Please see the details "
+"below."
+msgid_plural ""
+"{{count}} {{enrollmentLabel}} could not be deleted. Please see the details "
+"below."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+msgstr[3] ""
+
 msgid ""
 "An error occurred while loading the selected {{enrollmentsLabel}}. Please "
 "try again."
+msgstr ""
+
+msgid ""
+"Please select which {{enrollmentLabel}} statuses you want to "
+"delete{{escape}}"
 msgstr ""
 
 msgid "Active {{enrollmentsLabel}} ({{count}})"
@@ -2088,12 +2160,10 @@ msgstr[1] ""
 msgstr[2] ""
 msgstr[3] ""
 
-msgid "Error deleting {{enrollmentsLabel}}"
+msgid "Some {{enrollmentsLabel}} could not be deleted"
 msgstr ""
 
-msgid ""
-"There was an error while deleting the {{enrollmentsLabel}}. Please see the "
-"details below."
+msgid "Error deleting {{enrollmentsLabel}}"
 msgstr ""
 
 msgid "Delete selected {{enrollmentsLabel}}"
@@ -2274,9 +2344,6 @@ msgstr "Невозможно добавить рабочий список"
 
 msgid "Could not delete working list"
 msgstr "Невозможно удалить рабочий список"
-
-msgid "Search failed. Please try again."
-msgstr ""
 
 msgid "Error saving tracked entity instance"
 msgstr "Ошибка при сохранении отслеживаемого объекта"
