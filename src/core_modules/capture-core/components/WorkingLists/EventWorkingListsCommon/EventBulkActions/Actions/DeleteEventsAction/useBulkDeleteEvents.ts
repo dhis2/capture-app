@@ -30,7 +30,7 @@ export const useBulkDeleteEvents = ({
 
     const mutationFn = useCallback(
         () => dataEngine.mutate({
-            resource: 'tracker?async=false&importStrategy=DELETE',
+            resource: 'tracker?async=false&importStrategy=DELETE&atomicMode=OBJECT',
             type: 'create',
             data: {
                 events: Object.keys(selectedRows).map(id => ({ event: id })),

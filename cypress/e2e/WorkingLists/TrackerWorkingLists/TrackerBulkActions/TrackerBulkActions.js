@@ -305,7 +305,7 @@ When('you deselect completed enrollments', () => {
 When('you confirm deleting 2 active enrollments', () => {
     cy.intercept({
         method: 'POST',
-        url: '**/tracker?async=false&importStrategy=DELETE',
+        url: '**/tracker?async=false&importStrategy=DELETE&atomicMode=OBJECT',
     }, {
         statusCode: 200,
         body: {},
@@ -333,7 +333,7 @@ Then('the bulk delete enrollments modal should close', () => {
 When('you confirm deleting 3 enrollments', () => {
     cy.intercept({
         method: 'POST',
-        url: '**/tracker?async=false&importStrategy=DELETE',
+        url: '**/tracker?async=false&importStrategy=DELETE&atomicMode=OBJECT',
     }, {
         statusCode: 200,
         body: {},

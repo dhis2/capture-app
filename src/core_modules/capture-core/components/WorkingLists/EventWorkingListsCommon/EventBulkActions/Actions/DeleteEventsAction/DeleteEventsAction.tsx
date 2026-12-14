@@ -27,6 +27,29 @@ const getTooltipContent = (
     return '';
 };
 
+const getDeleteResultText = (
+    deletedCount: number,
+    failedCount: number,
+    eventLabel: string,
+    eventsLabel: string,
+) => {
+    const deletedText = i18n.t('{{count}} {{eventLabel}} deleted.', {
+        count: deletedCount,
+        eventLabel,
+        eventsLabel,
+        defaultValue: '{{count}} {{eventLabel}} deleted.',
+        defaultValue_plural: '{{count}} {{eventsLabel}} deleted.',
+    });
+    const failedText = i18n.t('{{count}} {{eventLabel}} could not be deleted. Please see the details below.', {
+        count: failedCount,
+        eventLabel,
+        eventsLabel,
+        defaultValue: '{{count}} {{eventLabel}} could not be deleted. Please see the details below.',
+        defaultValue_plural: '{{count}} {{eventsLabel}} could not be deleted. Please see the details below.',
+    });
+    return `${deletedText} ${failedText}`;
+};
+
 export const DeleteEventsAction = ({
     selectedRows,
     stageDataWriteAccess,
@@ -38,7 +61,7 @@ export const DeleteEventsAction = ({
 }: Props) => {
     const [isModalOpen, setIsModalOpen] = useState(false);
     const { orgUnitId } = useLocationQuery();
-    const { eventsLabel } = useTermLabel([LabelKeys.eventPlural], { stageId });
+    const { eventLabel, eventsLabel } = useTermLabel([LabelKeys.eventSingular, LabelKeys.eventPlural], { stageId });
     const tooltipContent = getTooltipContent(stageDataWriteAccess, bulkDataEntryIsActive, eventsLabel);
     const disabled = !stageDataWriteAccess || Boolean(bulkDataEntryIsActive);
 
@@ -64,6 +87,8 @@ export const DeleteEventsAction = ({
     );
 
     const closeModal = () => setIsModalOpen(false);
+    const deletedCount = validationError?.stats?.deleted ?? 0;
+    const failedCount = new Set(validationError?.validationReport.errorReports.map(e => e.uid)).size;
 
     return (
         <>
@@ -117,11 +142,10 @@ export const DeleteEventsAction = ({
 
             {isModalOpen && validationError && (
                 <BulkActionErrorModal
-                    title={i18n.t('Error deleting {{eventsLabel}}', { eventsLabel })}
-                    introText={i18n.t(
-                        'There was an error while deleting the {{eventsLabel}}. Please see the details below.',
-                        { eventsLabel },
-                    )}
+                    title={deletedCount > 0
+                        ? i18n.t('Some {{eventsLabel}} could not be deleted', { eventsLabel })
+                        : i18n.t('Error deleting {{eventsLabel}}', { eventsLabel })}
+                    introText={getDeleteResultText(deletedCount, failedCount, eventLabel, eventsLabel)}
                     errorReports={validationError.validationReport.errorReports}
                     getRecordHref={getRecordHref}
                     onClose={closeModal}

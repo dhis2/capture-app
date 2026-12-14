@@ -8,7 +8,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: i18next-conv\n"
-"POT-Creation-Date: 2026-10-03T19:52:00.618Z\n"
+"POT-Creation-Date: 2026-12-01T14:13:26.019Z\n"
 "PO-Revision-Date: 2019-06-27 07:31+0000\n"
 "Last-Translator: Em Le <em.hispvietnam@gmail.com>, 2026\n"
 "Language-Team: Vietnamese (https://app.transifex.com/hisp-uio/teams/100509/vi/)\n"
@@ -145,6 +145,9 @@ msgstr "Khu vực"
 msgid "Coordinate"
 msgstr "Tọa độ"
 
+msgid "Choose an {{orgUnitLabel}} to see the available options"
+msgstr ""
+
 msgid "{{eventLabel}} - {{categoryDisplayName}}"
 msgstr ""
 
@@ -179,13 +182,25 @@ msgstr "{{ stageName }}-Tình trạng"
 msgid "A date in the future is not allowed"
 msgstr "Không được phép nhập ngày trong tương lai"
 
+msgid "Please provide a valid {{orgUnitLabel}}"
+msgstr ""
+
+msgid "The selected {{orgUnitLabel}} can't collect data for {{programName}}"
+msgstr ""
+
 msgid ""
 "Saving a new {{enrollmentLabel}} in {{programName}} in {{orgUnitName}}."
+msgstr ""
+
+msgid "Saving a new {{enrollmentLabel}} in {{programName}}."
 msgstr ""
 
 msgid "Saving a {{trackedEntityName}} in {{programName}} in {{orgUnitName}}."
 msgstr ""
 "Lưu một {{trackedEntityName}} trong {{programName}} tại {{orgUnitName}}"
+
+msgid "Saving a {{trackedEntityName}} in {{programName}}."
+msgstr ""
 
 msgid "Cancel"
 msgstr "Hủy"
@@ -248,9 +263,6 @@ msgstr "Đã hoàn tất"
 
 msgid ""
 "Please add or cancel the {{noteLabel}} before saving the {{eventLabel}}"
-msgstr ""
-
-msgid "Please provide a valid {{orgUnitLabel}}"
 msgstr ""
 
 msgid "Save and add another"
@@ -330,6 +342,9 @@ msgid "Enroll in a program by selecting a program from the top bar."
 msgstr ""
 "Đăng ký chương trình bằng cách chọn một chương trình từ thanh trên cùng."
 
+msgid "Registration"
+msgstr "Đăng ký"
+
 msgid "An error has occurred. See log for details"
 msgstr "Một lỗi đã xảy ra. Xem nhật ký để biết chi tiết"
 
@@ -341,9 +356,17 @@ msgid ""
 "{{eventsLabel}} as well?"
 msgstr ""
 
+msgid "The following {{eventsLabel}} will be completed{{escape}}"
+msgstr ""
+
 msgid "{{count}} {{eventLabel}} in {{programStageName}}"
 msgid_plural "{{count}} {{eventLabel}} in {{programStageName}}"
 msgstr[0] ""
+
+msgid ""
+"The following {{eventsLabel}} will not be completed due to lack of "
+"access{{escape}}"
+msgstr ""
 
 msgid "Yes, complete {{enrollmentLabel}} and {{eventsLabel}}"
 msgstr ""
@@ -404,6 +427,18 @@ msgid "Do you want to create another {{eventLabel}}?"
 msgstr ""
 
 msgid "Yes, create new {{eventLabel}}"
+msgstr ""
+
+msgid "The following errors were found{{escape}}"
+msgstr ""
+
+msgid "The following error was found{{escape}}"
+msgstr ""
+
+msgid "The following warnings were found{{escape}}"
+msgstr ""
+
+msgid "The following warning was found{{escape}}"
 msgstr ""
 
 msgid "Back to form"
@@ -908,9 +943,6 @@ msgid ""
 msgstr ""
 "Bạn không có quyền tạo một {{trackedEntityName}} cho lựa chọn hiện tại"
 
-msgid "Choose an {{orgUnitLabel}} to start reporting"
-msgstr ""
-
 msgid "Choose the {{missingCategories}} to start reporting"
 msgstr "Chọn {{missingCategories}} để bắt đầu báo cáo"
 
@@ -948,17 +980,8 @@ msgstr "Liên kết"
 msgid "Save as new {{trackedEntityName}}"
 msgstr "Lưu {{trackedEntityName}} mới"
 
-msgid "Some programs are being filtered."
-msgstr "Chương trình đang được lọc"
-
-msgid "Show all"
-msgstr "Hiển thị tất cả"
-
 msgid "Program"
 msgstr "Chương trình"
-
-msgid "Registration"
-msgstr "Đăng ký"
 
 msgid "Search results"
 msgstr "Kết quả tìm kiếm"
@@ -1068,6 +1091,9 @@ msgstr ""
 msgid "Could not retrieve metadata. Please try again later."
 msgstr "Không thể lấy thông tin dữ liệu mô tả. Hãy thử lại sau."
 
+msgid "Choose an {{orgUnitLabel}} to start reporting"
+msgstr ""
+
 msgid "The {{enrollmentLabel}} {{eventLabel}} data could not be found"
 msgstr ""
 
@@ -1131,6 +1157,9 @@ msgstr ""
 msgid "This tracked entity is deactivated"
 msgstr ""
 
+msgid "You only have view access to the selected category combination"
+msgstr ""
+
 msgid "Add {{relationshipLabel}}"
 msgstr ""
 
@@ -1157,6 +1186,9 @@ msgstr "Bỏ chọn"
 
 msgid "No programs available."
 msgstr "Không có chương trình"
+
+msgid "Show all"
+msgstr "Hiển thị tất cả"
 
 msgid "Search for a program"
 msgstr "Tìm kiếm một chương trình"
@@ -1401,6 +1433,9 @@ msgstr "Chuyển"
 
 msgid "An error occurred while transferring ownership"
 msgstr "Lỗi khi chuyển sở hữu"
+
+msgid "Edit {{label}}"
+msgstr ""
 
 msgid "Existing dates for auto-generated {{eventsLabel}} will not be updated."
 msgstr ""
@@ -1942,6 +1977,16 @@ msgstr ""
 msgid "You do not have access to delete {{eventsLabel}}"
 msgstr ""
 
+msgid "{{count}} {{eventLabel}} deleted."
+msgid_plural "{{count}} {{eventLabel}} deleted."
+msgstr[0] ""
+
+msgid ""
+"{{count}} {{eventLabel}} could not be deleted. Please see the details below."
+msgid_plural ""
+"{{count}} {{eventLabel}} could not be deleted. Please see the details below."
+msgstr[0] ""
+
 msgid "Delete {{eventsLabel}}"
 msgstr "Xóa {{eventsLabel}}"
 
@@ -1951,12 +1996,10 @@ msgstr ""
 msgid "Are you sure you want to delete the selected {{eventsLabel}}?"
 msgstr ""
 
-msgid "Error deleting {{eventsLabel}}"
+msgid "Some {{eventsLabel}} could not be deleted"
 msgstr ""
 
-msgid ""
-"There was an error while deleting the {{eventsLabel}}. Please see the "
-"details below."
+msgid "Error deleting {{eventsLabel}}"
 msgstr ""
 
 msgid "An error occurred while deleting the {{eventsLabel}}"
@@ -2032,9 +2075,26 @@ msgstr ""
 msgid "You do not have access to delete {{enrollmentsLabel}}"
 msgstr ""
 
+msgid "{{count}} {{enrollmentLabel}} deleted."
+msgid_plural "{{count}} {{enrollmentLabel}} deleted."
+msgstr[0] ""
+
+msgid ""
+"{{count}} {{enrollmentLabel}} could not be deleted. Please see the details "
+"below."
+msgid_plural ""
+"{{count}} {{enrollmentLabel}} could not be deleted. Please see the details "
+"below."
+msgstr[0] ""
+
 msgid ""
 "An error occurred while loading the selected {{enrollmentsLabel}}. Please "
 "try again."
+msgstr ""
+
+msgid ""
+"Please select which {{enrollmentLabel}} statuses you want to "
+"delete{{escape}}"
 msgstr ""
 
 msgid "Active {{enrollmentsLabel}} ({{count}})"
@@ -2049,12 +2109,10 @@ msgid "Cancelled {{enrollmentsLabel}} ({{count}})"
 msgid_plural "Cancelled {{enrollmentsLabel}} ({{count}})"
 msgstr[0] ""
 
-msgid "Error deleting {{enrollmentsLabel}}"
+msgid "Some {{enrollmentsLabel}} could not be deleted"
 msgstr ""
 
-msgid ""
-"There was an error while deleting the {{enrollmentsLabel}}. Please see the "
-"details below."
+msgid "Error deleting {{enrollmentsLabel}}"
 msgstr ""
 
 msgid "Delete selected {{enrollmentsLabel}}"
@@ -2229,9 +2287,6 @@ msgstr "Không thể thêm danh sách làm việc"
 
 msgid "Could not delete working list"
 msgstr "Không thể xóa danh sách làm việc"
-
-msgid "Search failed. Please try again."
-msgstr ""
 
 msgid "Error saving tracked entity instance"
 msgstr "Lỗi khi lưu cá thể"

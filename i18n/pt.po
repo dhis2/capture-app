@@ -21,7 +21,7 @@
 msgid ""
 msgstr ""
 "Project-Id-Version: i18next-conv\n"
-"POT-Creation-Date: 2026-10-05T10:05:05.847Z\n"
+"POT-Creation-Date: 2026-12-01T14:13:26.019Z\n"
 "PO-Revision-Date: 2019-06-27 07:31+0000\n"
 "Last-Translator: Edvin Stava, 2026\n"
 "Language-Team: Portuguese (https://app.transifex.com/hisp-uio/teams/100509/pt/)\n"
@@ -158,6 +158,9 @@ msgstr "Área"
 msgid "Coordinate"
 msgstr "Coordenada"
 
+msgid "Choose an {{orgUnitLabel}} to see the available options"
+msgstr ""
+
 msgid "{{eventLabel}} - {{categoryDisplayName}}"
 msgstr ""
 
@@ -190,13 +193,25 @@ msgstr "{{ stageName }} - Estado"
 msgid "A date in the future is not allowed"
 msgstr "Uma data no futuro não é permitida"
 
+msgid "Please provide a valid {{orgUnitLabel}}"
+msgstr ""
+
+msgid "The selected {{orgUnitLabel}} can't collect data for {{programName}}"
+msgstr ""
+
 msgid ""
 "Saving a new {{enrollmentLabel}} in {{programName}} in {{orgUnitName}}."
+msgstr ""
+
+msgid "Saving a new {{enrollmentLabel}} in {{programName}}."
 msgstr ""
 
 msgid "Saving a {{trackedEntityName}} in {{programName}} in {{orgUnitName}}."
 msgstr ""
 "Gravar um {{trackedEntityName}} em {{programName}} em {{orgUnitName}}."
+
+msgid "Saving a {{trackedEntityName}} in {{programName}}."
+msgstr ""
 
 msgid "Cancel"
 msgstr "Cancelar"
@@ -259,9 +274,6 @@ msgstr "Concluído"
 
 msgid ""
 "Please add or cancel the {{noteLabel}} before saving the {{eventLabel}}"
-msgstr ""
-
-msgid "Please provide a valid {{orgUnitLabel}}"
 msgstr ""
 
 msgid "Save and add another"
@@ -343,6 +355,9 @@ msgid "Enroll in a program by selecting a program from the top bar."
 msgstr ""
 "Inscreva-se em um programa seleccionando um programa na barra superior."
 
+msgid "Registration"
+msgstr "Registo"
+
 msgid "An error has occurred. See log for details"
 msgstr "Ocorreu um erro. Veja o log para detalhes"
 
@@ -354,11 +369,19 @@ msgid ""
 "{{eventsLabel}} as well?"
 msgstr ""
 
+msgid "The following {{eventsLabel}} will be completed{{escape}}"
+msgstr ""
+
 msgid "{{count}} {{eventLabel}} in {{programStageName}}"
 msgid_plural "{{count}} {{eventLabel}} in {{programStageName}}"
 msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
+
+msgid ""
+"The following {{eventsLabel}} will not be completed due to lack of "
+"access{{escape}}"
+msgstr ""
 
 msgid "Yes, complete {{enrollmentLabel}} and {{eventsLabel}}"
 msgstr ""
@@ -421,6 +444,18 @@ msgid "Do you want to create another {{eventLabel}}?"
 msgstr ""
 
 msgid "Yes, create new {{eventLabel}}"
+msgstr ""
+
+msgid "The following errors were found{{escape}}"
+msgstr ""
+
+msgid "The following error was found{{escape}}"
+msgstr ""
+
+msgid "The following warnings were found{{escape}}"
+msgstr ""
+
+msgid "The following warning was found{{escape}}"
 msgstr ""
 
 msgid "Back to form"
@@ -719,7 +754,7 @@ msgid "{{start}} days in the past to {{end}} days in the future"
 msgstr ""
 
 msgid "{{from}} to {{to}}"
-msgstr ""
+msgstr "{{from}} a {{to}}"
 
 msgid "greater than or equal to {{value}}"
 msgstr ""
@@ -923,9 +958,6 @@ msgid ""
 msgstr ""
 "Com base na selecções, não tem acesso para criar um {{trackedEntityName}} "
 
-msgid "Choose an {{orgUnitLabel}} to start reporting"
-msgstr ""
-
 msgid "Choose the {{missingCategories}} to start reporting"
 msgstr "Escolha as {{missingCategories}} para começar a relatar"
 
@@ -963,17 +995,8 @@ msgstr "Ligação"
 msgid "Save as new {{trackedEntityName}}"
 msgstr "Gravar como novo {{trackedEntityName}}"
 
-msgid "Some programs are being filtered."
-msgstr "Alguns programas estão sendo filtrados."
-
-msgid "Show all"
-msgstr "Mostrar tudo"
-
 msgid "Program"
 msgstr "Programa"
-
-msgid "Registration"
-msgstr "Registo"
 
 msgid "Search results"
 msgstr "Procurar Resultados"
@@ -1089,6 +1112,9 @@ msgstr ""
 "Não foi possível extrair os metadados. Por favor, tente novamente mais "
 "tarde."
 
+msgid "Choose an {{orgUnitLabel}} to start reporting"
+msgstr ""
+
 msgid "The {{enrollmentLabel}} {{eventLabel}} data could not be found"
 msgstr ""
 
@@ -1181,6 +1207,9 @@ msgstr "Limpar seleção"
 
 msgid "No programs available."
 msgstr "Nenhum programa disponível."
+
+msgid "Show all"
+msgstr "Mostrar tudo"
 
 msgid "Search for a program"
 msgstr "Procurar um programa"
@@ -1972,6 +2001,20 @@ msgstr ""
 msgid "You do not have access to delete {{eventsLabel}}"
 msgstr ""
 
+msgid "{{count}} {{eventLabel}} deleted."
+msgid_plural "{{count}} {{eventLabel}} deleted."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid ""
+"{{count}} {{eventLabel}} could not be deleted. Please see the details below."
+msgid_plural ""
+"{{count}} {{eventLabel}} could not be deleted. Please see the details below."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
 msgid "Delete {{eventsLabel}}"
 msgstr "Eliminar {{eventsLabel}}"
 
@@ -1981,12 +2024,10 @@ msgstr ""
 msgid "Are you sure you want to delete the selected {{eventsLabel}}?"
 msgstr ""
 
-msgid "Error deleting {{eventsLabel}}"
+msgid "Some {{eventsLabel}} could not be deleted"
 msgstr ""
 
-msgid ""
-"There was an error while deleting the {{eventsLabel}}. Please see the "
-"details below."
+msgid "Error deleting {{eventsLabel}}"
 msgstr ""
 
 msgid "An error occurred while deleting the {{eventsLabel}}"
@@ -2068,9 +2109,30 @@ msgstr ""
 msgid "You do not have access to delete {{enrollmentsLabel}}"
 msgstr ""
 
+msgid "{{count}} {{enrollmentLabel}} deleted."
+msgid_plural "{{count}} {{enrollmentLabel}} deleted."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
+msgid ""
+"{{count}} {{enrollmentLabel}} could not be deleted. Please see the details "
+"below."
+msgid_plural ""
+"{{count}} {{enrollmentLabel}} could not be deleted. Please see the details "
+"below."
+msgstr[0] ""
+msgstr[1] ""
+msgstr[2] ""
+
 msgid ""
 "An error occurred while loading the selected {{enrollmentsLabel}}. Please "
 "try again."
+msgstr ""
+
+msgid ""
+"Please select which {{enrollmentLabel}} statuses you want to "
+"delete{{escape}}"
 msgstr ""
 
 msgid "Active {{enrollmentsLabel}} ({{count}})"
@@ -2091,12 +2153,10 @@ msgstr[0] ""
 msgstr[1] ""
 msgstr[2] ""
 
-msgid "Error deleting {{enrollmentsLabel}}"
+msgid "Some {{enrollmentsLabel}} could not be deleted"
 msgstr ""
 
-msgid ""
-"There was an error while deleting the {{enrollmentsLabel}}. Please see the "
-"details below."
+msgid "Error deleting {{enrollmentsLabel}}"
 msgstr ""
 
 msgid "Delete selected {{enrollmentsLabel}}"
@@ -2275,9 +2335,6 @@ msgstr "Não foi possível adicionar lista de trabalho"
 
 msgid "Could not delete working list"
 msgstr "Não foi possível excluir a lista de trabalho"
-
-msgid "Search failed. Please try again."
-msgstr ""
 
 msgid "Error saving tracked entity instance"
 msgstr "Erro ao gravar instância de entidade rastreada"

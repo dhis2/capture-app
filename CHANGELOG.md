@@ -1,3 +1,25 @@
+## [107.10.3](https://github.com/dhis2/capture-app/compare/v107.10.2...v107.10.3) (2026-12-14)
+
+
+### Bug Fixes
+
+* **translations:** sync translations from transifex (master) ([#4876](https://github.com/dhis2/capture-app/issues/4876)) ([7d55fd8](https://github.com/dhis2/capture-app/commit/7d55fd827539d247d4649f25a2208c7234dee89f))
+
+## [107.10.2](https://github.com/dhis2/capture-app/compare/v107.10.1...v107.10.2) (2026-12-10)
+
+
+### Bug Fixes
+
+* [DHIS2-22727] reinstate deprecated orgUnitId prop for plugins ([#4875](https://github.com/dhis2/capture-app/issues/4875)) ([1c7c580](https://github.com/dhis2/capture-app/commit/1c7c5800d1e4a78b82d9e879242a74e633cc0ce6))
+
+## [107.10.1](https://github.com/dhis2/capture-app/compare/v107.10.0...v107.10.1) (2026-12-08)
+
+
+### Bug Fixes
+
+* [DHIS2-20068] Values missing in Form Field Plugins ([#4745](https://github.com/dhis2/capture-app/issues/4745)) ([c969ab2](https://github.com/dhis2/capture-app/commit/c969ab2027cbd5cddf0745037bb14e5a6042a87e))
+* [DHIS2-22212] Delete valid items in bulk delete when some fail ([#4859](https://github.com/dhis2/capture-app/issues/4859)) ([c151a17](https://github.com/dhis2/capture-app/commit/c151a17e86f0b7355f1bc7ae34bef495e704e47b))
+
 # [107.10.0](https://github.com/dhis2/capture-app/compare/v107.9.10...v107.10.0) (2026-12-07)
 
 
