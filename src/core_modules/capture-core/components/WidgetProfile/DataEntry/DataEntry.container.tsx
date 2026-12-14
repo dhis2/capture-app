@@ -1,6 +1,6 @@
 import { v4 as uuid } from 'uuid';
-import React, { useState, useCallback, useMemo } from 'react';
-import { useDispatch } from 'react-redux';
+import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import { useDispatch, useSelector } from 'react-redux';
 import { useDataEngine } from '@dhis2/app-runtime';
 import log from 'loglevel';
 import { pipe } from 'capture-core-utils';
@@ -22,7 +22,6 @@ export const DataEntry = ({
     ownerOrgUnitId,
     onCancel,
     onDisable,
-    onEnable,
     clientAttributesWithSubvalues,
     userRoles,
     modalState,
@@ -42,6 +41,10 @@ export const DataEntry = ({
     const querySingleResource = makeQuerySingleResource(dataEngine.query.bind(dataEngine));
     const dispatch = useDispatch();
     const [saveAttempted, setSaveAttempted] = useState(false);
+    const [pendingSave, setPendingSave] = useState(false);
+    const inProgressList = useSelector(
+        (state: any) => state.dataEntriesInProgressList[`${dataEntryId}-${itemId}`] ?? [],
+    );
 
     const onGetValidationContext = useCallback(
         () => ({
@@ -95,17 +98,15 @@ export const DataEntry = ({
     const onUpdateFormField = useCallback(
         (innerAction: any) => {
             const uid = uuid();
-            onDisable();
             dispatch(startRunRulesPostUpdateField(dataEntryId, itemId, uid));
 
             getUpdateFieldActions({ context, querySingleResource, onGetValidationContext, innerAction, uid }).then(
                 (actions) => {
-                    onEnable();
-                    return dispatch(actions);
+                    dispatch(actions);
                 },
             );
         },
-        [dispatch, querySingleResource, context, onGetValidationContext, onDisable, onEnable],
+        [dispatch, querySingleResource, context, onGetValidationContext],
     );
     const onUpdateFormFieldAsync = useCallback(
         (innerAction: any) => {
@@ -114,39 +115,53 @@ export const DataEntry = ({
         [dispatch],
     );
 
-    const onSave = useCallback(() => {
-        setSaveAttempted(true);
-        if (formValidated) {
-            onDisable();
-            dispatch(setTeiModalError(false));
-            dispatch(
-                updateTeiRequest({
-                    itemId,
-                    dataEntryId,
-                    ownerOrgUnitId,
-                    trackedEntityInstanceId,
-                    trackedEntityTypeId: programAPI.trackedEntityType.id,
-                    onSaveExternal,
-                    onSaveSuccessActionType,
-                    onSaveErrorActionType,
-                    formFoundation,
-                }),
-            );
-        }
+    const handleSave = useCallback(() => {
+        onDisable();
+        dispatch(setTeiModalError(false));
+        dispatch(
+            updateTeiRequest({
+                itemId,
+                dataEntryId,
+                ownerOrgUnitId,
+                trackedEntityInstanceId,
+                trackedEntityTypeId: programAPI.trackedEntityType.id,
+                onSaveExternal,
+                onSaveSuccessActionType,
+                onSaveErrorActionType,
+                formFoundation,
+            }),
+        );
     }, [
         dispatch,
-        itemId,
-        dataEntryId,
         ownerOrgUnitId,
         trackedEntityInstanceId,
         programAPI,
-        formValidated,
         formFoundation,
         onSaveExternal,
         onSaveSuccessActionType,
         onSaveErrorActionType,
         onDisable,
     ]);
+
+    useEffect(() => {
+        if (pendingSave && inProgressList.length === 0) {
+            setPendingSave(false);
+            handleSave();
+        }
+    }, [pendingSave, inProgressList, handleSave]);
+
+    const handleSaveAttempt = useCallback(() => {
+        setSaveAttempted(true);
+
+        if (!formValidated) return;
+
+        if (inProgressList.length > 0) {
+            onDisable();
+            setPendingSave(true);
+            return;
+        }
+        handleSave();
+    }, [formValidated, inProgressList, onDisable, handleSave]);
 
     if (Object.entries(formFoundation).length === 0) {
         return null;
@@ -174,7 +189,7 @@ export const DataEntry = ({
         <DataEntryComponent
             dataEntryId={dataEntryId}
             onCancel={onCancel}
-            onSave={onSave}
+            onSave={handleSaveAttempt}
             saveAttempted={saveAttempted}
             trackedEntityName={trackedEntityName}
             formFoundation={formFoundation}
