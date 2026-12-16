@@ -1,4 +1,4 @@
-import { of } from 'rxjs';
+import { of, from } from 'rxjs';
 import { ofType } from 'redux-observable';
 import { filter, switchMap } from 'rxjs/operators';
 import log from 'loglevel';
@@ -17,6 +17,7 @@ import {
     type TrackerProgram,
 } from '../../../../metaData';
 import { findModes } from '../findModes';
+import { isProgramOrganisationUnit } from '../../../../utils/cachedDataQueries';
 
 function getTrackerProgram(suggestedProgramId: string) {
     let trackerProgram: TrackerProgram | null = null;
@@ -34,41 +35,38 @@ function getTrackerProgram(suggestedProgramId: string) {
     return trackerProgram;
 }
 
-function getOrgUnitId(suggestedOrgUnitId: string, trackerProgram: TrackerProgram | null) {
-    let orgUnitId;
-    if (trackerProgram) {
-        orgUnitId = trackerProgram.organisationUnits[suggestedOrgUnitId] ? suggestedOrgUnitId : null;
-    } else {
-        orgUnitId = suggestedOrgUnitId;
-    }
-    return orgUnitId;
-}
-
-export const openNewRelationshipRegisterTeiEpic = (action$: Observable<any>, store: any) =>
+export const openNewRelationshipRegisterTeiEpic = (action$: Observable<any>, store: any, { queryClient }) =>
     action$.pipe(
         ofType(newRelationshipActionTypes.SELECT_FIND_MODE),
         filter((action: any) => action.payload.findMode && action.payload.findMode === findModes.TEI_REGISTER),
         switchMap(() => {
             const state = store.value;
             const selectedRelationshipType = state.newRelationship.selectedRelationshipType;
-            const { programId: suggestedProgramId } = selectedRelationshipType.to;
-            const { orgUnitId: suggestedOrgUnitId } = state.currentSelections;
+            const { programId } = selectedRelationshipType.to;
+            const { orgUnitId } = state.currentSelections;
 
             let trackerProgram: TrackerProgram | null = null;
-            if (suggestedProgramId) {
+            if (programId) {
                 try {
-                    trackerProgram = getTrackerProgram(suggestedProgramId);
+                    trackerProgram = getTrackerProgram(programId);
                 } catch (error) {
                     return Promise.resolve(initializeRegisterTeiFailed(String(error)));
                 }
             }
-            const orgUnitId = getOrgUnitId(suggestedOrgUnitId, trackerProgram);
 
-            if (!orgUnitId) {
-                return Promise.resolve(initializeRegisterTei(trackerProgram && trackerProgram.id));
+            if (!trackerProgram) {
+                return orgUnitId ?
+                    of(initializeRegisterTei(null, state.organisationUnits[orgUnitId])) :
+                    of(initializeRegisterTei(null));
             }
-            const orgUnit = state
-                .organisationUnits[orgUnitId];
 
-            return of(initializeRegisterTei(suggestedProgramId, orgUnit));
+            return from(isProgramOrganisationUnit({
+                queryClient,
+                programId,
+                orgUnitId,
+            }).then(isProgramOrgUnit =>
+                (isProgramOrgUnit ?
+                    initializeRegisterTei(programId, state.organisationUnits[orgUnitId]) :
+                    initializeRegisterTei(programId)),
+            ));
         }));
