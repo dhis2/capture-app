@@ -10,7 +10,6 @@ import {
     type Category,
 } from '../../../../metaData';
 import { extractCustomLabels } from '../../../../customLabels';
-import { getUserMetadataStorageController, USER_METADATA_STORES } from '../../../../storageControllers';
 import { SearchGroupFactory } from '../../../common/factory';
 import { buildIcon } from '../../../common/helpers';
 import { EnrollmentFactory } from '../enrollment';
@@ -195,10 +194,6 @@ export class ProgramFactory {
 
             program.enrollment = await this.enrollmentFactory.build(cachedProgram, program.searchGroups);
         }
-        program.organisationUnits = (await getUserMetadataStorageController().get(
-            USER_METADATA_STORES.ORGANISATION_UNITS_BY_PROGRAM,
-            program.id,
-        ))?.organisationUnits;
         program.icon = buildIcon(cachedProgram.style);
         program.displayFrontPageList = cachedProgram.displayFrontPageList;
         program.onlyEnrollOnce = cachedProgram.onlyEnrollOnce;

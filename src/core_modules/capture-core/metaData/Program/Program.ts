@@ -34,7 +34,6 @@ export class Program {
     constructor(initFn?: (_this: Program) => void) {
         this.programRules = [];
         this.programRuleVariables = [];
-        this.organisationUnits = {};
         this._stages = new Map();
         this._organisationUnits = {};
         this._customLabels = {};
@@ -73,13 +72,6 @@ export class Program {
     }
     get shortName(): string {
         return this._shortName;
-    }
-
-    set organisationUnits(organisationUnits: any | undefined) {
-        this._organisationUnits = organisationUnits || {};
-    }
-    get organisationUnits(): any {
-        return this._organisationUnits;
     }
 
     set categoryCombination(categoryCombination: CategoryCombination | null) {
