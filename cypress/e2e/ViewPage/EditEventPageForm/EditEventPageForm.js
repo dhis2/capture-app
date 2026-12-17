@@ -66,6 +66,47 @@ Then(/^you are redirected to the main page and the event status (.*) is displaye
 });
 
 
+When(/^you click (Mark complete|Mark incomplete) in the event overflow menu$/, (label) => {
+    cy.get('[data-test="event-program-event-overflow-button"]').click();
+    cy.get('[data-test="event-program-event-overflow-menu"]')
+        .contains(label)
+        .click();
+});
+
+Then(/^the event overflow menu shows (Mark complete|Mark incomplete)$/, (label) => {
+    cy.get('[data-test="event-program-event-overflow-button"]').click();
+    cy.get('[data-test="event-program-event-overflow-menu"]')
+        .contains(label)
+        .should('exist');
+    cy.get('[data-test="event-program-event-overflow-button"]').click();
+});
+
+And('you go back to the main page using the breadcrumb', () => {
+    cy.get('[data-test="event-breadcrumb-mainPage-item"]').click();
+});
+
+When(/^you click (Mark complete|Mark incomplete) in the row menu of the first event in the list$/, (label) => {
+    cy.get('[data-test="online-list-table"]').within(() => {
+        cy.get('[data-test="dhis2-uicore-tablebody"]')
+            .find('tr')
+            .eq(0)
+            .find('[data-test="row-menu-toggle"]')
+            .click();
+    });
+    cy.get('[data-test="row-menu-popper"]')
+        .contains(label)
+        .click();
+});
+
+Then(/^the first event in the list has the status (.*)$/, (status) => {
+    cy.get('[data-test="online-list-table"]').within(() => {
+        cy.get('[data-test="dhis2-uicore-tablebody"]')
+            .find('tr')
+            .eq(0)
+            .contains(status);
+    });
+});
+
 Given(/^you land on the view event page with event id: (.*)$/, (eventId) => {
     cy.visit(`/#/viewEvent?viewEventId=${eventId}`);
 });

@@ -7,7 +7,7 @@ type InputQueryArgs = {
 };
 
 const LISTING_FIELDS =
-    'event,program,programStage,status,occurredAt,orgUnit,'
+    'event,program,programStage,status,occurredAt,completedAt,orgUnit,'
     + 'assignedUser[uid,username,firstName,surname],'
     + 'dataValues[dataElement,value]';
 
@@ -203,7 +203,7 @@ export const getEventListData = async ({
             record: columnKeys.reduce((acc, columnId) => {
                 acc[columnId] = record[columnId];
                 return acc;
-            }, {}),
+            }, { completedAt: record.completedAt }), // not a column, kept for the row menu expiry check
         }));
 
     return {
