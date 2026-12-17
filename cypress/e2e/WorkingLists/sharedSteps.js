@@ -254,8 +254,6 @@ Then('you see the new sharing settings', () => {
         cy.contains('Close').click();
     });
     cy.get('[data-test="list-view-menu-button"]').click();
-    cy.contains('Delete view').click();
-    cy.contains('Confirm').click();
 });
 
 When(/^you open the More filters menu on the (event|tracker) working list$/, (listType) => {
