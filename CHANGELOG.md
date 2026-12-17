@@ -1,3 +1,10 @@
+## [107.10.4](https://github.com/dhis2/capture-app/compare/v107.10.3...v107.10.4) (2026-12-17)
+
+
+### Bug Fixes
+
+* [DHIS2-22638] run rules after saving enrollment event ([#4867](https://github.com/dhis2/capture-app/issues/4867)) ([8c88509](https://github.com/dhis2/capture-app/commit/8c88509c7960a97f72a39db0b80b6c7b524c008a))
+
 ## [107.10.3](https://github.com/dhis2/capture-app/compare/v107.10.2...v107.10.3) (2026-12-14)
 
 
