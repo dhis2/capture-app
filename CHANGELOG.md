@@ -1,3 +1,17 @@
+## [107.10.5](https://github.com/dhis2/capture-app/compare/v107.10.4...v107.10.5) (2026-12-21)
+
+
+### Bug Fixes
+
+* **translations:** sync translations from transifex (master) ([#4883](https://github.com/dhis2/capture-app/issues/4883)) ([985eca5](https://github.com/dhis2/capture-app/commit/985eca54ff292bdd8e872c8ec7a8effc3a092a1e))
+
+## [107.10.4](https://github.com/dhis2/capture-app/compare/v107.10.3...v107.10.4) (2026-12-17)
+
+
+### Bug Fixes
+
+* [DHIS2-22638] run rules after saving enrollment event ([#4867](https://github.com/dhis2/capture-app/issues/4867)) ([8c88509](https://github.com/dhis2/capture-app/commit/8c88509c7960a97f72a39db0b80b6c7b524c008a))
+
 ## [107.10.3](https://github.com/dhis2/capture-app/compare/v107.10.2...v107.10.3) (2026-12-14)
 
 

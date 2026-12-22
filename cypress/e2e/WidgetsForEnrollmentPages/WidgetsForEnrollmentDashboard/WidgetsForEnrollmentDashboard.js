@@ -25,7 +25,8 @@ When('the user clicks the save button', () => {
         url: '**/tracker?async=false',
     }).as('postTrackedEntityInstance');
     cy.get('[data-test="modal-edit-profile"]').within(() => {
-        cy.get('[data-test="dhis2-uicore-button"]').eq(1).click();
+        cy.wait(500);
+        cy.contains('[data-test="dhis2-uicore-button"]', 'Save changes').click();
     });
     cy.wait('@postTrackedEntityInstance');
 });
