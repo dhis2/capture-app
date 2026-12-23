@@ -3276,62 +3276,62 @@
     "@dhis2/pwa" "12.12.0"
     moment "^2.24.0"
 
-"@dhis2/app-runtime@^3.17.4", "@dhis2/app-runtime@^3.17.6":
-  version "3.17.6"
-  resolved "https://registry.yarnpkg.com/@dhis2/app-runtime/-/app-runtime-3.17.6.tgz#43df0532ff347afafbeed342166246e8972efdc1"
-  integrity sha512-vn77Yb0XzBBDDGwMLdU3YewcsFegWg2FCMA32MQcDoTkaYH2MuAcb/K7iSHDtbaJdm4IJOMo9kiNxga8mzjUMg==
+"@dhis2/app-runtime@^3.17.4", "@dhis2/app-runtime@^3.18.0":
+  version "3.18.0"
+  resolved "https://registry.yarnpkg.com/@dhis2/app-runtime/-/app-runtime-3.18.0.tgz#88d2ef7512f47a0c65c38e1d18936ba54a1d0f6e"
+  integrity sha512-oORdVuzMnNfocNRnyQ8BCwm4KAQFqpEcL/hkUv+u0wfBQUyYAFFekWgzuFz3kchrwXcK9CyPN9ltz5Oua1vQZw==
   dependencies:
-    "@dhis2/app-service-alerts" "3.17.6"
-    "@dhis2/app-service-config" "3.17.6"
-    "@dhis2/app-service-data" "3.17.6"
-    "@dhis2/app-service-offline" "3.17.6"
-    "@dhis2/app-service-plugin" "3.17.6"
-    "@dhis2/app-service-user" "3.17.6"
+    "@dhis2/app-service-alerts" "3.18.0"
+    "@dhis2/app-service-config" "3.18.0"
+    "@dhis2/app-service-data" "3.18.0"
+    "@dhis2/app-service-offline" "3.18.0"
+    "@dhis2/app-service-plugin" "3.18.0"
+    "@dhis2/app-service-user" "3.18.0"
     prop-types "^15.7.2"
 
-"@dhis2/app-service-alerts@3.17.6":
-  version "3.17.6"
-  resolved "https://registry.yarnpkg.com/@dhis2/app-service-alerts/-/app-service-alerts-3.17.6.tgz#59fc7834c322e778d94595d3d87c15009c6e2e1b"
-  integrity sha512-mTrxVgZtl1UwxPU9fPjUJGatHqJNWopdEJdegbYmL4oR+COoZ+WQ+pchHRMoeolmiUqkCt8z/yM3iDc613nH2A==
-  dependencies:
-    prop-types "^15.7.2"
-
-"@dhis2/app-service-config@3.17.6":
-  version "3.17.6"
-  resolved "https://registry.yarnpkg.com/@dhis2/app-service-config/-/app-service-config-3.17.6.tgz#d46c432d54a35aac34625ef81d50229f8c64b182"
-  integrity sha512-s05uy9R1MLREb7O92AuH/ty+o+J2fyMExsg4gaWVsrwuMb6dr/pePdxt45zsOf0u/96Vc8S6xg/H25LuIXQoWw==
+"@dhis2/app-service-alerts@3.18.0":
+  version "3.18.0"
+  resolved "https://registry.yarnpkg.com/@dhis2/app-service-alerts/-/app-service-alerts-3.18.0.tgz#907d920da71c0a7d3fd0524af8d9025828da6df0"
+  integrity sha512-6T1t7HAUrLpxmT9ES6uP+NpaUymc/ZWAf8iVFrchzi66xGcI3CNRfBBfkAAkBPh5/MroV83qnwWBU7jaj0orJg==
   dependencies:
     prop-types "^15.7.2"
 
-"@dhis2/app-service-data@3.17.6":
-  version "3.17.6"
-  resolved "https://registry.yarnpkg.com/@dhis2/app-service-data/-/app-service-data-3.17.6.tgz#85fa04ec0eb58bde75b50f6c10bee74442682ae1"
-  integrity sha512-Lu80InsNs1/1DFvmvHlP6ErcGObGDL8tmWxPML8Jc+PwJpTr9d8eGEXjCkP90gKeNcWWQ+Wg0wjoABZdd105Zg==
+"@dhis2/app-service-config@3.18.0":
+  version "3.18.0"
+  resolved "https://registry.yarnpkg.com/@dhis2/app-service-config/-/app-service-config-3.18.0.tgz#0c4877ef67cbad72284ca7e68c2f8f67f6d48925"
+  integrity sha512-FlvrN7gN9mXb0t4Z1baK55Rs6dBImIWuolQr7xTOTsCK6jz9iVDO0SJTWYi4wHsMCO0pgW2khhu7+NlRJ2yI3Q==
   dependencies:
-    "@dhis2/data-engine" "3.17.6"
+    prop-types "^15.7.2"
+
+"@dhis2/app-service-data@3.18.0":
+  version "3.18.0"
+  resolved "https://registry.yarnpkg.com/@dhis2/app-service-data/-/app-service-data-3.18.0.tgz#f905353527777a6cd36ef73e9a87e46f43046e5b"
+  integrity sha512-4L+TkCd+ZiuNP04ECxHu41fFIspd+ZjUo5Nw64RNzr0XzK7Ir3j4rJ2lL00CqH6J/ql5tNyynzm7qA1uOQDeUQ==
+  dependencies:
+    "@dhis2/data-engine" "3.18.0"
     "@tanstack/react-query" "^4.36.1"
     prop-types "^15.7.2"
 
-"@dhis2/app-service-offline@3.17.6":
-  version "3.17.6"
-  resolved "https://registry.yarnpkg.com/@dhis2/app-service-offline/-/app-service-offline-3.17.6.tgz#bc0a3b17801f12ddbe5efcbbe6009d3f65480ab9"
-  integrity sha512-kR85PJdNQFsusA4PM5JBrbsZqQuvE4BqmZu11BHxzz4dVQ7fyVVVUUPdrQfIBnXgk6L/SY7pCaZOKvET6ysY+Q==
+"@dhis2/app-service-offline@3.18.0":
+  version "3.18.0"
+  resolved "https://registry.yarnpkg.com/@dhis2/app-service-offline/-/app-service-offline-3.18.0.tgz#6fd5d374d6114c4a501b09c9876a406c9a8dd476"
+  integrity sha512-gzxrC7ltF9TFhIrDcX4pLCAX+0HfH8hf/A09iJ0VeKooQtHoeYqD6/UWsU2u/J5S7yqBp6oxc2cEd50jqKi3vg==
   dependencies:
     lodash "^4.17.21"
     prop-types "^15.7.2"
 
-"@dhis2/app-service-plugin@3.17.6":
-  version "3.17.6"
-  resolved "https://registry.yarnpkg.com/@dhis2/app-service-plugin/-/app-service-plugin-3.17.6.tgz#3868d20f9ff6521e15d91311743a1c515c7dfd2a"
-  integrity sha512-nrr8bHyTeDQnzsW5NVPg6RZ7CJljzSjRmH99/H+Lfk/ehJSxvrZRI8huT3Yde6Vqg8yTJve6s91mV7TTdRBlLg==
+"@dhis2/app-service-plugin@3.18.0":
+  version "3.18.0"
+  resolved "https://registry.yarnpkg.com/@dhis2/app-service-plugin/-/app-service-plugin-3.18.0.tgz#3ff607e425d7a521f7b5c7de98b14919159bf857"
+  integrity sha512-hQAa1ghPft1bjgpPFluV0sYpUNgWjG5TJ+YHz508Cm8bM9XjqfUVlO2U9Vf2AH5dTQ2PXOxPJC1D1vD+NylUVA==
   dependencies:
     post-robot "^10.0.46"
     prop-types "^15.7.2"
 
-"@dhis2/app-service-user@3.17.6":
-  version "3.17.6"
-  resolved "https://registry.yarnpkg.com/@dhis2/app-service-user/-/app-service-user-3.17.6.tgz#bf750d53f03d415d2210d7b77ecf04712a1b4ccc"
-  integrity sha512-SxZmtLrtOaFGEUzJgJSDGR2wECLQ39luCnxBJG0G7BWeDpabgc/D19wKrkP730qwdcNn96GO6v3FqVf64b/h5g==
+"@dhis2/app-service-user@3.18.0":
+  version "3.18.0"
+  resolved "https://registry.yarnpkg.com/@dhis2/app-service-user/-/app-service-user-3.18.0.tgz#27e821768336c830129b02350be452173f970825"
+  integrity sha512-RRojTuxySTU5YnQ2pDe7HHu5qt+gcGmcnHQi97UacA6yQpHMnEWhltPUgf+MQ+nWQ0NtpUFMZY3A5m5iEHziWQ==
   dependencies:
     prop-types "^15.7.2"
 
@@ -3494,12 +3494,7 @@
     markdown-it "^8.4.2"
     prop-types "^15.6.2"
 
-"@dhis2/data-engine@3.17.6":
-  version "3.17.6"
-  resolved "https://registry.yarnpkg.com/@dhis2/data-engine/-/data-engine-3.17.6.tgz#d5525cd214f1ef2d9dce7cc5d9c7bba1fe173192"
-  integrity sha512-+UJ3H+PFWPpUDlOkmzxw749Dv6lGjdJJfLTYS/cJQXjMnBH6PndtDAFKqEWY06ISizd9MI7Q1FAMSZpsBq5kzg==
-
-"@dhis2/data-engine@^3.18.0":
+"@dhis2/data-engine@3.18.0", "@dhis2/data-engine@^3.18.0":
   version "3.18.0"
   resolved "https://registry.yarnpkg.com/@dhis2/data-engine/-/data-engine-3.18.0.tgz#17efac215c0ca0a141ef916e74e19ddf7b3dc4cd"
   integrity sha512-Z8aEXfx812shxoWnmXfu6/wPJWlgQHSs7OE96OrZX0a0+/mz3GHge6xwUg4ha/UaJmBwC1rvuKu5GMeFQgxqZg==
