@@ -19,6 +19,7 @@ export type EventWorkingListsViewMenuSetupOutputProps = RestProps & {
     customListViewMenuContents: CustomMenuContents,
     allRowsAreSelected: boolean,
     customUpdateTrigger?: string | null,
+    onRefreshList: () => void,
     onRowSelect: (id: string) => void,
     onSelectAll: (rows: Array<string>) => void,
     selectionInProgress: boolean,
