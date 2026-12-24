@@ -11,15 +11,20 @@ Here are some details for developers who want to develop a bulk data entry plugi
 The plugin receives the following props:
 
 ```ts
-type BulkDataEntryPluginProps = {|
-    pluginSource: string,    
-    configKey: string,  
-    dataKey?: string,        
-    onComplete: () => void,
-    onDefer: () => void,
-    trackedEntityIds?: Array<string>,
-|};
+type BulkDataEntryPluginProps = {
+    configKey: string; // the configKey of the selected configuration in capture/bulkDataEntry
+    dataKey?: string; // the dataKey of the selected configuration, if set
+    onComplete: () => Promise<void>;
+    onDefer: () => void;
+    trackedEntityIds?: Array<string>; // tracked entities selected in the working list, if any
+};
 ```
+
+`pluginSource` is used by Capture to load the plugin and is not passed to it. `trackedEntityIds` can be empty or `undefined` when the plugin is opened from the bulk data entry widget rather than from a working list selection.
+
+### Sizing
+
+Capture sizes the plugin to fill the available width and height of the page content area, so build a full-height layout (for example a flex column with a scrolling body) rather than relying on the content height.
 
 ### Exiting the Plugin
 
@@ -32,6 +37,7 @@ onDefer();
 ### Closing the Plugin
 
 To ensure proper cleanup and resource management, use the `onComplete` function provided as a prop to close the plugin. This will clear the selected configuration from `IndexedDB`.
+`onComplete` returns a promise; save any changes first, then await it.
 ```ts
-onComplete();
+await onComplete();
 ```
