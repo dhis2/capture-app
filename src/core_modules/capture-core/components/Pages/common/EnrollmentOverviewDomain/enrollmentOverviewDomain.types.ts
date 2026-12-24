@@ -13,3 +13,12 @@ export type WidgetEffects = {
     errors?: Array<Message> | null;
     indicators?: Array<IndicatorWidgetData> | null;
 };
+
+export type AskToCreateNewPayload = {
+    enrollmentId: string;
+    programId: string;
+    teiId: string;
+    orgUnitId?: string;
+    stageId: string;
+    availableProgramStageIds: Array<string>;
+};
