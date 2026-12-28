@@ -1,3 +1,10 @@
+## [107.10.6](https://github.com/dhis2/capture-app/compare/v107.10.5...v107.10.6) (2026-12-28)
+
+
+### Bug Fixes
+
+* **translations:** sync translations from transifex (master) ([#4890](https://github.com/dhis2/capture-app/issues/4890)) ([4dbb46f](https://github.com/dhis2/capture-app/commit/4dbb46ffd5dcc7c2c799915cf05364ec0b2dd778))
+
 ## [107.10.5](https://github.com/dhis2/capture-app/compare/v107.10.4...v107.10.5) (2026-12-21)
 
 
