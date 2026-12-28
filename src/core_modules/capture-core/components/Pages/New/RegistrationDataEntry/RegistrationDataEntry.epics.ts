@@ -116,6 +116,7 @@ export const completeSavingNewTrackedEntityInstanceWithEnrollmentEpic = (
                 teiId,
                 orgUnitId,
                 programId,
+                enrollmentId,
             }));
         }),
     );
