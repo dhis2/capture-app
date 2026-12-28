@@ -5,15 +5,15 @@
 # Philip Larsen Donnelly, 2026
 # Nadiia <semchuk@aph.org.ua>, 2026
 # Yury Rogachev <yury@dhis2.org>, 2026
-# Mykhailo Siusko <m.siusko@redcross.org.ua>, 2026
 # Éva Tamási, 2026
+# Mykhailo Siusko <m.siusko@redcross.org.ua>, 2026
 # 
 msgid ""
 msgstr ""
 "Project-Id-Version: i18next-conv\n"
 "POT-Creation-Date: 2026-12-01T14:13:26.019Z\n"
 "PO-Revision-Date: 2019-06-27 07:31+0000\n"
-"Last-Translator: Éva Tamási, 2026\n"
+"Last-Translator: Mykhailo Siusko <m.siusko@redcross.org.ua>, 2026\n"
 "Language-Team: Ukrainian (https://app.transifex.com/hisp-uio/teams/100509/uk/)\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=utf-8\n"
@@ -962,10 +962,10 @@ msgid "New {{enrollmentLabel}} in program{{escape}} {{programName}}"
 msgstr ""
 
 msgid "Save {{trackedEntityTypeName}}"
-msgstr ""
+msgstr "Зберегти {{trackedEntityTypeName}}"
 
 msgid "Save {{trackedEntityName}}"
-msgstr ""
+msgstr "Зберегти {{trackedEntityName}}"
 
 msgid ""
 "Enter details now is not available when creating a {{relationshipLabel}}"
@@ -1619,7 +1619,7 @@ msgid "Indicators"
 msgstr "Показники"
 
 msgid "Save {{noteLabel}}"
-msgstr ""
+msgstr "Зберегти {{noteLabel}}"
 
 msgid "Edit {{trackedEntityName}}"
 msgstr "Відредагуйте{{trackedEntityName}}"

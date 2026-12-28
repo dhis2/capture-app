@@ -144,7 +144,7 @@ msgid "Coordinate"
 msgstr "坐标"
 
 msgid "Choose an {{orgUnitLabel}} to see the available options"
-msgstr ""
+msgstr "选择一款{{orgUnitLabel}} ，查看可选型号"
 
 msgid "{{eventLabel}} - {{categoryDisplayName}}"
 msgstr "{{eventLabel}} -{{categoryDisplayName}}"
@@ -182,7 +182,7 @@ msgid "Please provide a valid {{orgUnitLabel}}"
 msgstr "请提供一个有效的{{orgUnitLabel}}"
 
 msgid "The selected {{orgUnitLabel}} can't collect data for {{programName}}"
-msgstr ""
+msgstr "所选的{{orgUnitLabel}} 无法为以下内容收集数据 ：{{programName}}"
 
 msgid ""
 "Saving a new {{enrollmentLabel}} in {{programName}} in {{orgUnitName}}."
@@ -190,13 +190,13 @@ msgstr ""
 "将一个新的{{enrollmentLabel}} 文件保存到{{programName}} 目录下（路径：{{orgUnitName}} ）。"
 
 msgid "Saving a new {{enrollmentLabel}} in {{programName}}."
-msgstr ""
+msgstr "将新的{{enrollmentLabel}} 文件保存到{{programName}} 目录中。"
 
 msgid "Saving a {{trackedEntityName}} in {{programName}} in {{orgUnitName}}."
 msgstr "在 {{orgUnitName}} 的 {{programName}} 中保存 {{trackedEntityName}}。"
 
 msgid "Saving a {{trackedEntityName}} in {{programName}}."
-msgstr ""
+msgstr "将{{trackedEntityName}} 保存到{{programName}} 中。"
 
 msgid "Cancel"
 msgstr "取消"
@@ -1954,13 +1954,13 @@ msgstr "您无权删除{{eventsLabel}}"
 
 msgid "{{count}} {{eventLabel}} deleted."
 msgid_plural "{{count}} {{eventLabel}} deleted."
-msgstr[0] ""
+msgstr[0] "{{count}} {{eventsLabel}} 已删除。"
 
 msgid ""
 "{{count}} {{eventLabel}} could not be deleted. Please see the details below."
 msgid_plural ""
 "{{count}} {{eventLabel}} could not be deleted. Please see the details below."
-msgstr[0] ""
+msgstr[0] "{{count}} {{eventsLabel}} 无法删除。详情请见下文。"
 
 msgid "Delete {{eventsLabel}}"
 msgstr "删除{{eventsLabel}}"
@@ -1972,7 +1972,7 @@ msgid "Are you sure you want to delete the selected {{eventsLabel}}?"
 msgstr "您确定要删除所选的{{eventsLabel}} 吗？"
 
 msgid "Some {{eventsLabel}} could not be deleted"
-msgstr ""
+msgstr "无法删除部分{{eventsLabel}} "
 
 msgid "Error deleting {{eventsLabel}}"
 msgstr "删除时出错{{eventsLabel}}"
@@ -2052,7 +2052,7 @@ msgstr "您无权删除{{enrollmentsLabel}}"
 
 msgid "{{count}} {{enrollmentLabel}} deleted."
 msgid_plural "{{count}} {{enrollmentLabel}} deleted."
-msgstr[0] ""
+msgstr[0] "{{count}} {{enrollmentsLabel}} 已删除。"
 
 msgid ""
 "{{count}} {{enrollmentLabel}} could not be deleted. Please see the details "
@@ -2060,7 +2060,7 @@ msgid ""
 msgid_plural ""
 "{{count}} {{enrollmentLabel}} could not be deleted. Please see the details "
 "below."
-msgstr[0] ""
+msgstr[0] "{{count}} {{enrollmentsLabel}} 无法删除。详情请见下文。"
 
 msgid ""
 "An error occurred while loading the selected {{enrollmentsLabel}}. Please "
@@ -2085,7 +2085,7 @@ msgid_plural "Cancelled {{enrollmentsLabel}} ({{count}})"
 msgstr[0] "已取消{{enrollmentsLabel}} ({{count}})"
 
 msgid "Some {{enrollmentsLabel}} could not be deleted"
-msgstr ""
+msgstr "无法删除部分{{enrollmentsLabel}} 文件"
 
 msgid "Error deleting {{enrollmentsLabel}}"
 msgstr "删除时出错{{enrollmentsLabel}}"
