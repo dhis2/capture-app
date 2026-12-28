@@ -1,3 +1,10 @@
+## [107.10.7](https://github.com/dhis2/capture-app/compare/v107.10.6...v107.10.7) (2026-12-28)
+
+
+### Bug Fixes
+
+* [DHIS2-22675] open the new enrollment after enrolling a person again ([#4877](https://github.com/dhis2/capture-app/issues/4877)) ([48856f3](https://github.com/dhis2/capture-app/commit/48856f3592b3d29da52f4607433c0bfbc7d4f6bc))
+
 ## [107.10.6](https://github.com/dhis2/capture-app/compare/v107.10.5...v107.10.6) (2026-12-28)
 
 
