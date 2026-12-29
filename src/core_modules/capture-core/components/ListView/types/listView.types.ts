@@ -58,11 +58,12 @@ export type CustomMenuContents = Array<CustomMenuContent>;
 export type CustomRowMenuContent = {
     key: string;
     clickHandler?: (rowData: DataSourceItem) => any;
-    icon?: ReactNode;
-    label: string;
+    icon?: ReactNode | ((rowData: DataSourceItem) => ReactNode);
+    label: string | ((rowData: DataSourceItem) => string);
     tooltipContent?: (rowData: DataSourceItem) => string | null;
     tooltipEnabled?: (rowData: DataSourceItem) => boolean;
     disabled?: (rowData: DataSourceItem) => boolean;
+    hidden?: (rowData: DataSourceItem) => boolean;
 };
 export type CustomRowMenuContents = Array<CustomRowMenuContent>;
 

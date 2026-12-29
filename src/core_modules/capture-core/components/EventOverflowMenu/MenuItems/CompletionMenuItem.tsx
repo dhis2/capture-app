@@ -19,7 +19,7 @@ import {
 } from '../../Pages/common/EnrollmentOverviewDomain';
 import { LabelKeys, useTermLabel } from '../../../customLabels';
 
-const updateEventStatus = async (
+export const updateEventStatus = async (
     dataEngine: any,
     eventId: string,
     targetStatus: string,

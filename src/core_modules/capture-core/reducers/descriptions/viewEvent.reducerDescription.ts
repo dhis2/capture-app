@@ -164,6 +164,15 @@ export const viewEventPageDesc = createReducerDescription({
             eventHasChanged: true,
         };
     },
+    [viewEventActionTypes.EVENT_STATUS_UPDATED]: (state, action) => {
+        if (action.payload.eventId !== state.eventId) {
+            return state;
+        }
+        return {
+            ...state,
+            eventHasChanged: true,
+        };
+    },
     [viewEventActionTypes.ASSIGNEE_SET]: setAssignee,
     [viewEventActionTypes.ASSIGNEE_SAVE_FAILED]: setAssignee,
     [enrollmentEditEventActionTypes.ASSIGNEE_SET]: setAssignee,

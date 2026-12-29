@@ -8,7 +8,7 @@ const isSkippableStatus = (status?: string) =>
     || status === eventStatuses.SKIPPED
     || status === eventStatuses.OVERDUE;
 
-const isCompletableStatus = (status?: string) =>
+export const isCompletableStatus = (status?: string) =>
     status === eventStatuses.ACTIVE || status === eventStatuses.COMPLETED;
 
 type Props = {
