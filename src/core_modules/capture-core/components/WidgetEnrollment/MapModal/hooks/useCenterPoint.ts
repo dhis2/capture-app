@@ -1,4 +1,5 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useState, useEffect } from 'react';
+import L from 'leaflet';
 import { useApiMetadataQuery } from 'capture-core/utils/reactQueryHelpers';
 
 const DEFAULT_CENTER: [number, number] = [51.505, -0.09];
@@ -15,15 +16,11 @@ type OrgUnitData = {
     };
 };
 
-const convertToClientCoordinates = ({ coordinates, type }: GeometryData): [number, number] => {
-    switch (type) {
-    case 'Point':
-        return [coordinates[1], coordinates[0]];
-    case 'Polygon':
-        return coordinates[0][0];
-    default:
-        return DEFAULT_CENTER;
-    }
+const getGeometryCenter = ({ coordinates, type }: GeometryData): [number, number] => {
+    const bounds = L.geoJSON({ type, coordinates }).getBounds();
+    if (!bounds.isValid()) return DEFAULT_CENTER;
+    const { lat, lng } = bounds.getCenter();
+    return [lat, lng];
 };
 
 export const useCenterPoint = (orgUnitId: string, storedCenter: [number, number] | null | undefined) => {
@@ -39,13 +36,23 @@ export const useCenterPoint = (orgUnitId: string, storedCenter: [number, number]
     const queryOptions = { enabled: !storedCenter && Boolean(orgUnitId) };
     const { data, isInitialLoading } = useApiMetadataQuery(queryKey, queryFn, queryOptions);
 
+    useEffect(() => {
+        if (data) {
+            const { geometry, parent } = data as OrgUnitData;
+            if (!geometry && parent?.id) {
+                setOrgUnitKey(parent.id);
+            }
+        }
+    }, [data]);
+
     const center = useMemo(() => {
         if (data) {
             const { geometry, parent } = data as OrgUnitData;
             if (geometry) {
-                return convertToClientCoordinates(geometry);
-            } else if (parent?.id) {
-                setOrgUnitKey(parent.id);
+                return getGeometryCenter(geometry);
+            }
+            if (parent?.id) {
+                return undefined;
             }
             return DEFAULT_CENTER;
         }
