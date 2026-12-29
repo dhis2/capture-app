@@ -1,6 +1,6 @@
 import React, { useMemo, useState, useEffect } from 'react';
 import type { ComponentType } from 'react';
-import { ceil } from 'lodash/fp';
+import L from 'leaflet';
 import { useApiMetadataQuery } from 'capture-core/utils/reactQueryHelpers';
 
 type Props = {
@@ -9,43 +9,11 @@ type Props = {
 
 const DEFAULT_CENTER = [51.505, -0.09];
 
-const convertToClientCoordinates = ({ coordinates, type }: { coordinates: any[], type: string }) => {
-    switch (type) {
-    case 'Point':
-        return [coordinates[1], coordinates[0]];
-    case 'Polygon': {
-        // Calculate a center point by finding the min and max values for longitude and latitude
-        // and getting the mean of those values
-        const { minLatitude, maxLatitude, minLongitude, maxLongitude } = coordinates[0]
-            .reduce((accExtremes, [iLongitude, iLatitude]) => {
-                if (iLatitude > accExtremes.maxLatitude) {
-                    accExtremes.maxLatitude = iLatitude;
-                } else if (iLatitude < accExtremes.minLatitude) {
-                    accExtremes.minLatitude = iLatitude;
-                }
-
-                if (iLongitude > accExtremes.maxLongitude) {
-                    accExtremes.maxLongitude = iLongitude;
-                } else if (iLongitude < accExtremes.minLongitude) {
-                    accExtremes.minLongitude = iLongitude;
-                }
-
-                return accExtremes;
-            }, {
-                minLatitude: coordinates[0][0][1],
-                maxLatitude: coordinates[0][0][1],
-                minLongitude: coordinates[0][0][0],
-                maxLongitude: coordinates[0][0][0],
-            });
-
-        const latitude = ceil((maxLatitude + minLatitude) / 2, 6);
-        const longitude = ceil((maxLongitude + minLongitude) / 2, 6);
-
-        return [latitude, longitude];
-    }
-    default:
-        return DEFAULT_CENTER;
-    }
+const getGeometryCenter = ({ coordinates, type }: { coordinates: any[], type: string }) => {
+    const bounds = L.geoJSON({ type, coordinates }).getBounds();
+    if (!bounds.isValid()) return DEFAULT_CENTER;
+    const { lat, lng } = bounds.getCenter();
+    return [lat, lng];
 };
 
 const getCenterPoint = (InnerComponent: ComponentType<any>) => ({ orgUnitId, ...passOnProps }: Props) => {
@@ -83,7 +51,7 @@ const getCenterPoint = (InnerComponent: ComponentType<any>) => ({ orgUnitId, ...
         }
         if (data) {
             if (data.geometry) {
-                return convertToClientCoordinates(data.geometry);
+                return getGeometryCenter(data.geometry);
             }
             if (data.parent) {
                 return null;
