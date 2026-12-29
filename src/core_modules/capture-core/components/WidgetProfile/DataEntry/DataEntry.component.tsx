@@ -27,6 +27,7 @@ export const DataEntryComponent = ({
     program,
 }: PlainProps) => {
     const { enrollmentLabel } = getTermLabelFromProgram([LabelKeys.enrollmentSingular], { program });
+
     return (
         <DataEntryModalWrapper
             onClose={onCancel}
