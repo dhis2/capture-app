@@ -280,19 +280,6 @@
     "@babel/traverse" "^7.29.17"
     semver "^6.3.1"
 
-"@babel/helper-create-class-features-plugin@^7.29.7":
-  version "7.29.7"
-  resolved "https://registry.yarnpkg.com/@babel/helper-create-class-features-plugin/-/helper-create-class-features-plugin-7.29.7.tgz#6eddf286f2ec418f740c91d60a83347c55838ddd"
-  integrity sha512-IY3ZD9Tmooqr3TUhc3DUWxiuo8xx1DWLhd5M7hQ+ZWJamqM2BbalrBJb2MisSLoYorOj75U03qULCxQTY9r3hg==
-  dependencies:
-    "@babel/helper-annotate-as-pure" "^7.29.7"
-    "@babel/helper-member-expression-to-functions" "^7.29.7"
-    "@babel/helper-optimise-call-expression" "^7.29.7"
-    "@babel/helper-replace-supers" "^7.29.7"
-    "@babel/helper-skip-transparent-expression-wrappers" "^7.29.7"
-    "@babel/traverse" "^7.29.7"
-    semver "^6.3.1"
-
 "@babel/helper-create-class-features-plugin@^8.1.5":
   version "8.1.8"
   resolved "https://registry.yarnpkg.com/@babel/helper-create-class-features-plugin/-/helper-create-class-features-plugin-8.1.8.tgz#509b46197a7690f8f288758111f6f49d2bbc426b"
@@ -377,14 +364,6 @@
     "@babel/traverse" "^7.29.17"
     "@babel/types" "^7.29.17"
 
-"@babel/helper-member-expression-to-functions@^7.29.7":
-  version "7.29.7"
-  resolved "https://registry.yarnpkg.com/@babel/helper-member-expression-to-functions/-/helper-member-expression-to-functions-7.29.7.tgz#8dbdb3ce0b5c487e1aec10e13c9a43a500814df8"
-  integrity sha512-j+7JYmk1JYDtACIGj0QJqqWZjoUpMoEikQGADMaHgCMCSDqd2+P32rfcibUNrGOMWrlzK1WJBdxrB3JJQZwWtg==
-  dependencies:
-    "@babel/traverse" "^7.29.7"
-    "@babel/types" "^7.29.7"
-
 "@babel/helper-member-expression-to-functions@^8.1.5", "@babel/helper-member-expression-to-functions@^8.1.8":
   version "8.1.8"
   resolved "https://registry.yarnpkg.com/@babel/helper-member-expression-to-functions/-/helper-member-expression-to-functions-8.1.8.tgz#653d154a7ca1a2fccefa3fefb5367f6e9928a158"
@@ -461,13 +440,6 @@
   dependencies:
     "@babel/types" "^7.29.17"
 
-"@babel/helper-optimise-call-expression@^7.29.7":
-  version "7.29.7"
-  resolved "https://registry.yarnpkg.com/@babel/helper-optimise-call-expression/-/helper-optimise-call-expression-7.29.7.tgz#77b0b5b94f1997fa9d6e3125f445227b1faf9d85"
-  integrity sha512-+kmGVjcT9RGYzoDwdwEqEvGgKe3BYq+O1iGzjFubaNgZHwYHP6lsF2Yghf4kEuv9BV7tYDZ913aBW9am6YKong==
-  dependencies:
-    "@babel/types" "^7.29.7"
-
 "@babel/helper-optimise-call-expression@^8.1.5":
   version "8.1.5"
   resolved "https://registry.yarnpkg.com/@babel/helper-optimise-call-expression/-/helper-optimise-call-expression-8.1.5.tgz#17c5e56c0a41cf4a6440f52c12eeb36a09d7f948"
@@ -522,15 +494,6 @@
     "@babel/helper-optimise-call-expression" "^7.29.17"
     "@babel/traverse" "^7.29.17"
 
-"@babel/helper-replace-supers@^7.29.7":
-  version "7.29.7"
-  resolved "https://registry.yarnpkg.com/@babel/helper-replace-supers/-/helper-replace-supers-7.29.7.tgz#bc3c3964329043c79112e513c1b198f16589ac21"
-  integrity sha512-atfGXWSeCiF4DnKZIfmJfQRkSw9b9gNNXR1kqKjbhG4pGYCOnkp8OcTB8E3NXjBu8NpheSnOeNKz8KT7UNFTmQ==
-  dependencies:
-    "@babel/helper-member-expression-to-functions" "^7.29.7"
-    "@babel/helper-optimise-call-expression" "^7.29.7"
-    "@babel/traverse" "^7.29.7"
-
 "@babel/helper-replace-supers@^8.1.5":
   version "8.1.5"
   resolved "https://registry.yarnpkg.com/@babel/helper-replace-supers/-/helper-replace-supers-8.1.5.tgz#3753edac28642474bc3cacb3d50a2ead9ae7c9ea"
@@ -547,14 +510,6 @@
   dependencies:
     "@babel/traverse" "^7.29.17"
     "@babel/types" "^7.29.17"
-
-"@babel/helper-skip-transparent-expression-wrappers@^7.29.7":
-  version "7.29.7"
-  resolved "https://registry.yarnpkg.com/@babel/helper-skip-transparent-expression-wrappers/-/helper-skip-transparent-expression-wrappers-7.29.7.tgz#50c95c7e4c4f54936cfa0116428edc559862d551"
-  integrity sha512-brcMGQaVzIeUb+6/bs1Av0f8YuNNjKY2JyvfRCsFuFsdKccEQ5Ges2y74D74NZ1Rz8lKJ9ksJkfqwQFJ/iNEyQ==
-  dependencies:
-    "@babel/traverse" "^7.29.7"
-    "@babel/types" "^7.29.7"
 
 "@babel/helper-skip-transparent-expression-wrappers@^8.1.5", "@babel/helper-skip-transparent-expression-wrappers@^8.1.8":
   version "8.1.8"
@@ -842,14 +797,7 @@
   dependencies:
     "@babel/helper-plugin-utils" "^7.8.0"
 
-"@babel/plugin-syntax-flow@^7.24.7":
-  version "7.27.1"
-  resolved "https://registry.yarnpkg.com/@babel/plugin-syntax-flow/-/plugin-syntax-flow-7.27.1.tgz#6c83cf0d7d635b716827284b7ecd5aead9237662"
-  integrity sha512-p9OkPbZ5G7UT1MofwYFigGebnrzGJacoBSQM0/6bi/PUMVE+qlWDD/OalvQKbwgQzU6dl0xAv6r4X7Jme0RYxA==
-  dependencies:
-    "@babel/helper-plugin-utils" "^7.27.1"
-
-"@babel/plugin-syntax-flow@^7.29.7":
+"@babel/plugin-syntax-flow@^7.24.7", "@babel/plugin-syntax-flow@^7.29.7":
   version "7.29.7"
   resolved "https://registry.yarnpkg.com/@babel/plugin-syntax-flow/-/plugin-syntax-flow-7.29.7.tgz#3f3278c11c896c43bf8098250819785fd1231881"
   integrity sha512-ajMX6QPcyomotqwpzhkYGxcK2i/us0rs1Qo9QvUpa+Fca0FTmqrzKrctoIYLMxcOhGZldGT/BAVkRGTWBiR8gQ==
@@ -1068,15 +1016,7 @@
   dependencies:
     "@babel/helper-plugin-utils" "^8.1.5"
 
-"@babel/plugin-transform-class-properties@^7.24.7", "@babel/plugin-transform-class-properties@^7.27.1":
-  version "7.29.7"
-  resolved "https://registry.yarnpkg.com/@babel/plugin-transform-class-properties/-/plugin-transform-class-properties-7.29.7.tgz#034897b8a21beec163332fac2de235b14409abdf"
-  integrity sha512-GtcpjFvanPfzNQi3eTitsCqtRRmmqzpy/A+yhTR1HaZo1Ly3EA8ZXxlPyHdR8/IuRMYc3E4wdGBewB2QKQjAaA==
-  dependencies:
-    "@babel/helper-create-class-features-plugin" "^7.29.7"
-    "@babel/helper-plugin-utils" "^7.29.7"
-
-"@babel/plugin-transform-class-properties@^7.29.17":
+"@babel/plugin-transform-class-properties@^7.24.7", "@babel/plugin-transform-class-properties@^7.27.1", "@babel/plugin-transform-class-properties@^7.29.17":
   version "7.29.17"
   resolved "https://registry.yarnpkg.com/@babel/plugin-transform-class-properties/-/plugin-transform-class-properties-7.29.17.tgz#d3676f097169241506c30190dc0e2dc36a396e2c"
   integrity sha512-bAPPnc6aGv3QzTkKV97Kodh2cruhycr0B9bFq8AGsQm81PyCSG+lcBCmdRtYAhvpKz+xno7REssecXrmrk6qbA==
@@ -1479,14 +1419,7 @@
   dependencies:
     "@babel/helper-plugin-utils" "^8.1.5"
 
-"@babel/plugin-transform-nullish-coalescing-operator@^7.24.7", "@babel/plugin-transform-nullish-coalescing-operator@^7.27.1":
-  version "7.29.7"
-  resolved "https://registry.yarnpkg.com/@babel/plugin-transform-nullish-coalescing-operator/-/plugin-transform-nullish-coalescing-operator-7.29.7.tgz#8a54cdf88c3f50433a6173117a286195b67714cc"
-  integrity sha512-idmp1dFaekP9GbcMvG24Kvw2BfhFZjHnNJCkV4WuIY4PskJzwI3f1N5OdgYke38T7rftO6ERulFRn2cFeZwRkg==
-  dependencies:
-    "@babel/helper-plugin-utils" "^7.29.7"
-
-"@babel/plugin-transform-nullish-coalescing-operator@^7.29.17":
+"@babel/plugin-transform-nullish-coalescing-operator@^7.24.7", "@babel/plugin-transform-nullish-coalescing-operator@^7.27.1", "@babel/plugin-transform-nullish-coalescing-operator@^7.29.17":
   version "7.29.17"
   resolved "https://registry.yarnpkg.com/@babel/plugin-transform-nullish-coalescing-operator/-/plugin-transform-nullish-coalescing-operator-7.29.17.tgz#5fcdc39bf3de7d80403a68db78ff09494f57806c"
   integrity sha512-hFUy6UxMqhaJSSaSKlBOPreiWWQQV0/W03nS3WSqe14LwLpbeZcvF/HTSC32Njd61JbJS9nGnadGqQB7qPeIVQ==
@@ -1565,15 +1498,7 @@
   dependencies:
     "@babel/helper-plugin-utils" "^8.1.5"
 
-"@babel/plugin-transform-optional-chaining@^7.24.7", "@babel/plugin-transform-optional-chaining@^7.27.1":
-  version "7.29.7"
-  resolved "https://registry.yarnpkg.com/@babel/plugin-transform-optional-chaining/-/plugin-transform-optional-chaining-7.29.7.tgz#b84a1b574b3c73001023092567e16c492b720e51"
-  integrity sha512-6GM1dhvK3gNODkXcEcMCOLEDCLSoZ/sBbro2Ax8HURyasQ4NshagQixkRFdh5niI6E4gmA/jYI/4aT7rRos3ZQ==
-  dependencies:
-    "@babel/helper-plugin-utils" "^7.29.7"
-    "@babel/helper-skip-transparent-expression-wrappers" "^7.29.7"
-
-"@babel/plugin-transform-optional-chaining@^7.29.17":
+"@babel/plugin-transform-optional-chaining@^7.24.7", "@babel/plugin-transform-optional-chaining@^7.27.1", "@babel/plugin-transform-optional-chaining@^7.29.17":
   version "7.29.17"
   resolved "https://registry.yarnpkg.com/@babel/plugin-transform-optional-chaining/-/plugin-transform-optional-chaining-7.29.17.tgz#a86e3e3c1d9dd1e3187bcdd14826ff113049c80d"
   integrity sha512-RY0fenokpzl4GF1zXdWd1c7gPvInnbIQBh9SGlp3VJrcbZ12ZRXijlMMtehTpFsPum/m+7T9j6ZjIBMN9b1KhQ==
@@ -1604,15 +1529,7 @@
     "@babel/helper-plugin-utils" "^8.1.5"
     "@babel/helper-skip-transparent-expression-wrappers" "^8.1.8"
 
-"@babel/plugin-transform-private-methods@^7.24.7", "@babel/plugin-transform-private-methods@^7.27.1":
-  version "7.29.7"
-  resolved "https://registry.yarnpkg.com/@babel/plugin-transform-private-methods/-/plugin-transform-private-methods-7.29.7.tgz#cea8bd3ab99533892897a02999d5b752584ad145"
-  integrity sha512-/6Rz4DK1ETDEM/bWHsPHcaEe7ZaT1EqSXjtSP/L0DijOYuaUhiRiOKcwpZ8P7zR4xXEHc2ITdiCgBm9Tpyv9ug==
-  dependencies:
-    "@babel/helper-create-class-features-plugin" "^7.29.7"
-    "@babel/helper-plugin-utils" "^7.29.7"
-
-"@babel/plugin-transform-private-methods@^7.29.17":
+"@babel/plugin-transform-private-methods@^7.24.7", "@babel/plugin-transform-private-methods@^7.27.1", "@babel/plugin-transform-private-methods@^7.29.17":
   version "7.29.17"
   resolved "https://registry.yarnpkg.com/@babel/plugin-transform-private-methods/-/plugin-transform-private-methods-7.29.17.tgz#cc22539948c080f5d0655c7272e324263f64afed"
   integrity sha512-pvDf/4JPHHI+qCf/An3PNpqWgPi5nrMTJhF1VQ6TwehNSx8UUALYkeVPoW3mVSdWi88up+OwKCrP3P1EZXY0OA==
@@ -1628,16 +1545,7 @@
     "@babel/helper-create-class-features-plugin" "^8.1.5"
     "@babel/helper-plugin-utils" "^8.1.5"
 
-"@babel/plugin-transform-private-property-in-object@^7.27.1":
-  version "7.29.7"
-  resolved "https://registry.yarnpkg.com/@babel/plugin-transform-private-property-in-object/-/plugin-transform-private-property-in-object-7.29.7.tgz#4a2f6be5aba47be7afbdb4cd7903c46edf3a7661"
-  integrity sha512-+BNo06dnrzdNNqCm1X6YUaVv0DKk8Q+JYcoZfOkLhYWNCXzlwTSRq8zGWayT1csjcpNXV9CQTBRRbmTLZac5cA==
-  dependencies:
-    "@babel/helper-annotate-as-pure" "^7.29.7"
-    "@babel/helper-create-class-features-plugin" "^7.29.7"
-    "@babel/helper-plugin-utils" "^7.29.7"
-
-"@babel/plugin-transform-private-property-in-object@^7.29.17":
+"@babel/plugin-transform-private-property-in-object@^7.27.1", "@babel/plugin-transform-private-property-in-object@^7.29.17":
   version "7.29.17"
   resolved "https://registry.yarnpkg.com/@babel/plugin-transform-private-property-in-object/-/plugin-transform-private-property-in-object-7.29.17.tgz#749e73ced17028e829e4c345bda703aa9753d6fd"
   integrity sha512-aL+JlLI+FjgHpMVd6NIMPHKBfEcwA7rfD53knSIUVc4RfqTArr/WyGd7AFEGuew/VgJPJZZThgxDqy0HKFmSRw==
@@ -3268,12 +3176,12 @@
     classnames "^2.3.1"
     prop-types "^15.7.2"
 
-"@dhis2/app-adapter@12.12.0":
-  version "12.12.0"
-  resolved "https://registry.yarnpkg.com/@dhis2/app-adapter/-/app-adapter-12.12.0.tgz#04ff1f6a5df39884e632e5c42c2faf2e3ac5d0d8"
-  integrity sha512-W/RHdWBebhHjVHsKIWWkGC8+eBtFL304BPgCJmVl4mSC8Ktr+KtXhz2te7Tw0pctpXkUSINk0RprPBhtpFoktg==
+"@dhis2/app-adapter@12.12.1":
+  version "12.12.1"
+  resolved "https://registry.yarnpkg.com/@dhis2/app-adapter/-/app-adapter-12.12.1.tgz#3543784c4bc52c9621e719c28f4b7ae4be909274"
+  integrity sha512-07NbVGnRuuk/D3TD9dgGTfhil2ZzRzky9l5R9QjZmQRK+gQSibmmc9uRJDyYCYonk4TCkM65g8z65CcLJ3456A==
   dependencies:
-    "@dhis2/pwa" "12.12.0"
+    "@dhis2/pwa" "12.12.1"
     moment "^2.24.0"
 
 "@dhis2/app-runtime@^3.17.4", "@dhis2/app-runtime@^3.18.0":
@@ -3335,15 +3243,15 @@
   dependencies:
     prop-types "^15.7.2"
 
-"@dhis2/app-shell@12.12.0":
-  version "12.12.0"
-  resolved "https://registry.yarnpkg.com/@dhis2/app-shell/-/app-shell-12.12.0.tgz#cb8e0e87f91f9c9fedfa434fd6fbd9dedd7bbd0b"
-  integrity sha512-HjnNgN6e2X78i5vyQX2BRGmsYff3JARfBivBvrVpEIv08EFFeNrXpdzk10dzduhD1DAPCWNI3KSGmLyhXAX9Pg==
+"@dhis2/app-shell@12.12.1":
+  version "12.12.1"
+  resolved "https://registry.yarnpkg.com/@dhis2/app-shell/-/app-shell-12.12.1.tgz#56a2c887812d0dad403a2c6c0410b5d925397d06"
+  integrity sha512-TVWpljJpGWnU2kDUBQQQHhPFE6obB19C10Vp9mA6i5Dch8Gcnnb3UwTK4VnT2L+DZqG6weiA5YRftLzVfH774Q==
   dependencies:
-    "@dhis2/app-adapter" "12.12.0"
+    "@dhis2/app-adapter" "12.12.1"
     "@dhis2/app-runtime" "^3.17.4"
     "@dhis2/d2-i18n" "^1.2.0"
-    "@dhis2/pwa" "12.12.0"
+    "@dhis2/pwa" "12.12.1"
     "@dhis2/ui" "^10.19.3"
     classnames "^2.2.6"
     moment "^2.29.1"
@@ -3354,10 +3262,10 @@
     styled-jsx "^4.0.1"
     typeface-roboto "^0.0.75"
 
-"@dhis2/cli-app-scripts@^12.11.10":
-  version "12.12.0"
-  resolved "https://registry.yarnpkg.com/@dhis2/cli-app-scripts/-/cli-app-scripts-12.12.0.tgz#eecbfeb55e868b045e16fdb09bc8798bb6b757f2"
-  integrity sha512-DlCPEmoGHvoGUrRd7trVdDiNpEh/2zmuAEidTOpcxJTRdw/uvL5gZ86TZ+IxskRJmIlyZPpgI8ZE28k6MutIzQ==
+"@dhis2/cli-app-scripts@^12.12.1":
+  version "12.12.1"
+  resolved "https://registry.yarnpkg.com/@dhis2/cli-app-scripts/-/cli-app-scripts-12.12.1.tgz#2184d2f817a6d5e472a5a3d9a185a337315a3326"
+  integrity sha512-9jlUoYdGclcvBDL3MzSXWVJdHHfVmC5Ba1am6sQ4Ico95GIXfBKXVyqbp3COI8ACZJSdjK9+Si+p44MUVxrllQ==
   dependencies:
     "@babel/core" "^7.27.4"
     "@babel/plugin-syntax-dynamic-import" "^7.8.3"
@@ -3370,7 +3278,7 @@
     "@babel/preset-env" "^7.27.2"
     "@babel/preset-react" "^7.0.0"
     "@babel/preset-typescript" "^7.27.1"
-    "@dhis2/app-shell" "12.12.0"
+    "@dhis2/app-shell" "12.12.1"
     "@dhis2/cli-helpers-engine" "^3.2.2"
     "@jest/core" "^27.0.6"
     "@pmmmwh/react-refresh-webpack-plugin" "^0.5.4"
@@ -3513,10 +3421,10 @@
   resolved "https://registry.yarnpkg.com/@dhis2/prop-types/-/prop-types-3.1.2.tgz#65b8ad2da8cd2f72bc8b951049a6c9d1b97af3e9"
   integrity sha512-eM0jjLOWvtXWqSFp5YC4DHFpkP8Y1D2eUwGV7MBWjni+o27oesVan+oT7WHeOeLdlAd4acRJrnaaAyB4Ck1wGQ==
 
-"@dhis2/pwa@12.12.0":
-  version "12.12.0"
-  resolved "https://registry.yarnpkg.com/@dhis2/pwa/-/pwa-12.12.0.tgz#413152e0bf78f598c63ac5f1ea8d89b1ca39de4e"
-  integrity sha512-0YgqIjlEFmNXmgqsJiUHoy0C3gW0BXtabpa/dkkabZg5jK6UYriVU3rEDDrGiuEhLfGWYpnHLBLmx14iAgiHSw==
+"@dhis2/pwa@12.12.1":
+  version "12.12.1"
+  resolved "https://registry.yarnpkg.com/@dhis2/pwa/-/pwa-12.12.1.tgz#c79986c63ccbb56e6be4f645680a488b14cf8677"
+  integrity sha512-vpt9CHlrs8F3Pc6FM91J0GyaTlF6w/8Xf8kIMa02Irrob5qokZUTPT8m2ZjnOA7d3rU9jjyZk8nniVQ4wgS8Hg==
   dependencies:
     idb "^6.0.0"
     workbox-precaching "^7.1.0"
